@@ -73,6 +73,15 @@
   [hidden] {
     display: none !important;
   }
+
+  /* Instant zero-flicker bilingual language switching */
+  html[data-lang="ja"] [data-lang-en] {
+    display: none !important;
+  }
+
+  html[data-lang="en"] [data-lang-ja] {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -138,8 +147,8 @@
     --radius-lg: 16px;
     --radius-pill: 999px;
 
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-display: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Outfit", "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
     --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
@@ -485,8 +494,26 @@ html:active-view-transition-type(backward)::view-transition-new(stage-pane) {
     }
 
     .mobile-menu-bar {
-      padding: 0 0.75rem;
-      gap: 0.38rem;
+      padding: 0 0.6rem;
+      gap: 0.3rem;
+    }
+
+    .mobile-menu-bar .btn-sm {
+      padding: 0.3rem 0.5rem;
+      font-size: 0.72rem;
+    }
+
+    .mobile-menu-bar .hud-pill {
+      padding: 0.2rem 0.42rem;
+      font-size: 0.66rem;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-menu-bar .lang-btn {
+      padding: 0.18rem 0.36rem;
+      font-size: 0.66rem;
     }
   }
 }
@@ -540,6 +567,48 @@ html:active-view-transition-type(backward)::view-transition-new(stage-pane) {
     border-color: var(--accent-blue-border);
     color: var(--accent-blue-dark);
     font-weight: 700;
+  }
+
+  /* Segmented Language Switcher (EN / 日本語) */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.2rem 0.48rem;
+    border-radius: 5px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .lang-btn:hover:not([aria-pressed="true"]) {
+    color: var(--ink-primary);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--accent-blue);
+    color: #ffffff;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .lang-btn:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 1px;
   }
 
   /* Sidebar Stage Links */
@@ -1403,6 +1472,12 @@ html:active-view-transition-type(backward)::view-transition-new(stage-pane) {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+  }
+
+  .nb-illustration figcaption > span:last-child,
+  .step-figure figcaption > span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* Privacy-Preserving YouTube Video Facade */

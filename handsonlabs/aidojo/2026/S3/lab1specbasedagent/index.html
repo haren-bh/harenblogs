@@ -1,16 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spec-Driven AI Agent Development with Antigravity CLI | AI Dojo Hands-On Lab</title>
-  <meta name="description" content="Step-by-step hands-on lab guide to Spec-Driven AI Agent Development with Antigravity CLI (agy), Agents CLI, and Google ADK—building SpecEngine v2 on Google Cloud.">
+  <meta name="description" content="Step-by-step hands-on lab guide to Spec-Driven AI Agent Development with Antigravity CLI (agy), Agents CLI, and Google ADK—building SpecEngine v2 on Google Cloud. (English / 日本語)">
   <link rel="icon" href="data:,">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111315'/%3E%3Cpath d='M16 6l9 5.2v9.6L16 26l-9-5.2v-9.6L16 6zm0 3.2L10 12.7l6 3.5 6-3.5-6-3.5zm-6.8 6.1v5.6l5.8 3.4v-5.6l-5.8-3.4zm13.6 0l-5.8 3.4v5.6l5.8-3.4v-5.6z' fill='%23f8fafc'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        var saved = localStorage.getItem('aidojo_s3_lab1_lang_v1');
+        var lang = (q === 'ja' || q === 'en') ? q : ((saved === 'ja' || saved === 'en') ? saved : 'en');
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+      } catch (e) {}
+    })();
+  </script>
   <noscript>
     <style>
       .guide-stage[hidden] { display: flex !important; margin-top: 2rem; }
@@ -25,14 +37,20 @@
     <aside class="left-sidebar" aria-label="Primary Workshop Navigation">
       <div class="sidebar-top">
         <div class="sidebar-top-row">
-          <a href="../../../../../index.html" class="btn btn-sm btn-ghost">&larr; All Blogs</a>
-          <span class="hud-pill tabular">~45 min</span>
+          <a href="../../../../../index.html" class="btn btn-sm btn-ghost">
+            <span data-lang-en>&larr; All Blogs</span><span data-lang-ja>&larr; ブログ一覧</span>
+          </a>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+          </div>
         </div>
         <div class="sidebar-top-row">
           <div class="brand-badge">
             <span class="brand-dot" aria-hidden="true"></span>
             <span>AI DOJO S3 &bull; LAB 1</span>
           </div>
+          <span class="hud-pill tabular"><span data-lang-en>~45 min</span><span data-lang-ja>約45分</span></span>
         </div>
       </div>
 
@@ -47,77 +65,77 @@
       </div>
 
       <div class="sidebar-param-box" role="region" aria-label="Lab Variables Sync">
-        <label for="sidebar-project-id">GCP Project ID (Auto-Sync)</label>
-        <input type="text" id="sidebar-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" spellcheck="false">
-        <label for="sidebar-bucket-name">GCS Bucket Name</label>
-        <input type="text" id="sidebar-bucket-name" class="text-input" data-bucket-input placeholder="e.g. my-specengine-bucket" spellcheck="false">
+        <label for="sidebar-project-id"><span data-lang-en>GCP Project ID (Auto-Sync)</span><span data-lang-ja>GCP プロジェクト ID（自動同期）</span></label>
+        <input type="text" id="sidebar-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" data-placeholder-en="e.g. specengine-lab-123" data-placeholder-ja="例: specengine-lab-123" spellcheck="false">
+        <label for="sidebar-bucket-name"><span data-lang-en>GCS Bucket Name</span><span data-lang-ja>GCS バケット名</span></label>
+        <input type="text" id="sidebar-bucket-name" class="text-input" data-bucket-input placeholder="e.g. my-specengine-bucket" data-placeholder-en="e.g. my-specengine-bucket" data-placeholder-ja="例: my-specengine-bucket" spellcheck="false">
       </div>
 
       <div class="sidebar-nav-wrap">
-        <div class="sidebar-section-label">Lab Stages</div>
+        <div class="sidebar-section-label"><span data-lang-en>Lab Stages</span><span data-lang-ja>ラボのステージ</span></div>
         <nav aria-label="Workshop Stages">
           <ul class="sidebar-stage-list">
             <li>
               <a href="#overview" class="step-node is-active" data-stage-nav="overview" aria-current="page">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="overview">0</span>
-                  <span class="step-node-label">Overview &amp; Architecture</span>
+                  <span class="step-node-label"><span data-lang-en>Overview &amp; Architecture</span><span data-lang-ja>概要とアーキテクチャ</span></span>
                 </span>
-                <span class="step-node-dur">START</span>
+                <span class="step-node-dur"><span data-lang-en>START</span><span data-lang-ja>開始</span></span>
               </a>
             </li>
             <li>
               <a href="#stage-1" class="step-node" data-stage-nav="stage-1">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="stage-1">1</span>
-                  <span class="step-node-label">Cloud Credits &amp; Project</span>
+                  <span class="step-node-label"><span data-lang-en>Cloud Credits &amp; Project</span><span data-lang-ja>クレジットとプロジェクト</span></span>
                 </span>
-                <span class="step-node-dur">5m</span>
+                <span class="step-node-dur"><span data-lang-en>5m</span><span data-lang-ja>5分</span></span>
               </a>
             </li>
             <li>
               <a href="#stage-2" class="step-node" data-stage-nav="stage-2">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="stage-2">2</span>
-                  <span class="step-node-label">Cloud Shell &amp; APIs</span>
+                  <span class="step-node-label"><span data-lang-en>Cloud Shell &amp; APIs</span><span data-lang-ja>Cloud Shell と API</span></span>
                 </span>
-                <span class="step-node-dur">5m</span>
+                <span class="step-node-dur"><span data-lang-en>5m</span><span data-lang-ja>5分</span></span>
               </a>
             </li>
             <li>
               <a href="#stage-3" class="step-node" data-stage-nav="stage-3">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="stage-3">3</span>
-                  <span class="step-node-label">Antigravity CLI &amp; Skill</span>
+                  <span class="step-node-label"><span data-lang-en>Antigravity CLI &amp; Skill</span><span data-lang-ja>Antigravity CLI とスキル</span></span>
                 </span>
-                <span class="step-node-dur">5m</span>
+                <span class="step-node-dur"><span data-lang-en>5m</span><span data-lang-ja>5分</span></span>
               </a>
             </li>
             <li>
               <a href="#stage-4" class="step-node" data-stage-nav="stage-4">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="stage-4">4</span>
-                  <span class="step-node-label">Build SpecEngine</span>
+                  <span class="step-node-label"><span data-lang-en>Build SpecEngine</span><span data-lang-ja>SpecEngine の構築</span></span>
                 </span>
-                <span class="step-node-dur">15m</span>
+                <span class="step-node-dur"><span data-lang-en>15m</span><span data-lang-ja>15分</span></span>
               </a>
             </li>
             <li>
               <a href="#stage-5" class="step-node" data-stage-nav="stage-5">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="stage-5">5</span>
-                  <span class="step-node-label">Tests &amp; Trajectory Eval</span>
+                  <span class="step-node-label"><span data-lang-en>Tests &amp; Trajectory Eval</span><span data-lang-ja>テストとトラジェクトリ評価</span></span>
                 </span>
-                <span class="step-node-dur">10m</span>
+                <span class="step-node-dur"><span data-lang-en>10m</span><span data-lang-ja>10分</span></span>
               </a>
             </li>
             <li>
               <a href="#stage-6" class="step-node" data-stage-nav="stage-6">
                 <span class="step-node-left">
                   <span class="step-node-badge" data-stage-badge="stage-6">6</span>
-                  <span class="step-node-label">Test with ADK Web UI</span>
+                  <span class="step-node-label"><span data-lang-en>Test with ADK Web UI</span><span data-lang-ja>ADK Web UI でのテスト</span></span>
                 </span>
-                <span class="step-node-dur">7m</span>
+                <span class="step-node-dur"><span data-lang-en>7m</span><span data-lang-ja>7分</span></span>
               </a>
             </li>
           </ul>
@@ -125,9 +143,9 @@
       </div>
 
       <div class="sidebar-footer">
-        <button type="button" class="btn btn-sm" data-open-file="template">Starter Spec Files</button>
+        <button type="button" class="btn btn-sm" data-open-file="template"><span data-lang-en>Starter Spec Files</span><span data-lang-ja>スターター仕様書ファイル</span></button>
         <button type="button" class="btn btn-sm btn-ghost" data-toggle-all aria-pressed="false">Show All Stages</button>
-        <div class="sidebar-kbd-hint">Shortcut: Alt + &larr; / &rarr;</div>
+        <div class="sidebar-kbd-hint"><span data-lang-en>Shortcut: Alt + &larr; / &rarr;</span><span data-lang-ja>ショートカット: Alt + &larr; / &rarr;</span></div>
       </div>
     </aside>
 
@@ -135,9 +153,13 @@
     <!-- COMPACT MOBILE STICKY BAR (<= 960px)                                -->
     <!-- =================================================================== -->
     <header class="mobile-menu-bar" aria-label="Mobile Stage Bar">
-      <button type="button" id="drawer-open" class="btn btn-sm btn-primary" aria-expanded="false" aria-controls="mobile-drawer">&#9776; Stages</button>
+      <button type="button" id="drawer-open" class="btn btn-sm btn-primary" aria-expanded="false" aria-controls="mobile-drawer">&#9776; <span data-lang-en>Stages</span><span data-lang-ja>ステージ</span></button>
       <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
-      <button type="button" class="btn btn-sm" data-open-file="template">Specs</button>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+      <button type="button" class="btn btn-sm" data-open-file="template"><span data-lang-en>Specs</span><span data-lang-ja>仕様書</span></button>
     </header>
 
     <!-- =================================================================== -->
@@ -152,30 +174,30 @@
           <!-- 1 & 2: Why Spec-Driven Development Matters + Core CLI Tools -->
           <div class="hero-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">HANDS-ON LAB GUIDE</span>
-              <span class="eyebrow eyebrow--blue">AI DOJO 2026 &bull; SEASON 3</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>HANDS-ON LAB GUIDE</span><span data-lang-ja>ハンズオンラボ ガイド</span></span>
+              <span class="eyebrow eyebrow--blue"><span data-lang-en>AI DOJO 2026 &bull; SEASON 3</span><span data-lang-ja>AI DOJO 2026 &bull; シーズン 3</span></span>
             </div>
 
-            <h1 id="overview-heading" tabindex="-1">Spec-Driven AI Agent Development with Antigravity CLI</h1>
+            <h1 id="overview-heading" tabindex="-1"><span data-lang-en>Spec-Driven AI Agent Development with Antigravity CLI</span><span data-lang-ja>Antigravity CLI を用いた仕様駆動型 AI エージェント開発</span></h1>
 
             <p class="lead-text">
-              Why is <strong>Spec-Driven Development</strong> so important when building AI systems? Jumping straight into coding with a simple one-line prompt forces coding models to guess your business rules, skip edge cases, and stitch together fragile architectures. Instead, take time first to think deliberately about <strong>what needs to be built</strong>—and <strong>use AI tools to design and refine your specifications</strong> before generating code.
+              <span data-lang-en>Why is <strong>Spec-Driven Development</strong> so important when building AI systems? Jumping straight into coding with a simple one-line prompt forces coding models to guess your business rules, skip edge cases, and stitch together fragile architectures. Instead, take time first to think deliberately about <strong>what needs to be built</strong>—and <strong>use AI tools to design and refine your specifications</strong> before generating code.</span><span data-lang-ja>なぜ AI システムを構築する上で<strong>仕様駆動開発（Spec-Driven Development）</strong>がそれほど重要なのでしょうか。1 行のシンプルなプロンプトだけですぐにコーディングを始めてしまうと、コーディングモデルはビジネスルールを推測し、エッジケースを見落とし、脆弱なアーキテクチャをつなぎ合わせることになってしまいます。代わりに、まず<strong>何を作るべきか</strong>をじっくりと考え、コードを生成する前に <strong>AI ツールを活用して仕様書を設計・洗練させる</strong>時間を取ることが重要です。</span>
             </p>
 
             <div>
-              <h2 style="font-size:1.12rem;">Why Use AI Tools to Develop Your Specifications?</h2>
+              <h2 style="font-size:1.12rem;"><span data-lang-en>Why Use AI Tools to Develop Your Specifications?</span><span data-lang-ja>なぜ仕様書作成に AI ツールを活用するのか</span></h2>
               <ul class="simple-bullets" style="margin-top:0.55rem;">
-                <li><strong>Comprehensive — You Won't Miss Basic Details:</strong> AI helps you systematically think through user actors, explicit in-scope vs. out-of-scope boundaries, data schemas, API error cases, and verification scenarios that are easy to overlook manually.</li>
-                <li><strong>Access to Global Best Practices:</strong> You immediately draw on proven architectural patterns, security standards, and up-to-date engineering conventions from around the world rather than reinventing designs from scratch.</li>
-                <li><strong>Incorporate Difficult Technical Requirements Easily:</strong> Complex engineering mechanisms—such as bounded multi-agent verification loops, SSRF network protection, deterministic rubric scoring, and real-time token streaming—can be articulated clearly inside your spec so the coding agent implements them accurately on the first pass.</li>
+                <li><span data-lang-en><strong>Comprehensive — You Won't Miss Basic Details:</strong> AI helps you systematically think through user actors, explicit in-scope vs. out-of-scope boundaries, data schemas, API error cases, and verification scenarios that are easy to overlook manually.</span><span data-lang-ja><strong>網羅性 — 基本的な要件を見落とさない：</strong>手作業では見落としがちなユーザーアクター、明確なスコープ内／スコープ外の境界、データスキーマ、API のエラーケース、検証シナリオを、AI とともに体系的に整理できます。</span></li>
+                <li><span data-lang-en><strong>Access to Global Best Practices:</strong> You immediately draw on proven architectural patterns, security standards, and up-to-date engineering conventions from around the world rather than reinventing designs from scratch.</span><span data-lang-ja><strong>グローバルなベストプラクティスへのアクセス：</strong>設計をゼロから考え直すのではなく、世界中で実績のあるアーキテクチャパターン、セキュリティ標準、最新のエンジニアリング規約をすぐに取り入れられます。</span></li>
+                <li><span data-lang-en><strong>Incorporate Difficult Technical Requirements Easily:</strong> Complex engineering mechanisms—such as bounded multi-agent verification loops, SSRF network protection, deterministic rubric scoring, and real-time token streaming—can be articulated clearly inside your spec so the coding agent implements them accurately on the first pass.</span><span data-lang-ja><strong>高度な技術要件も容易に組み込める：</strong>上限付きマルチエージェント検証ループ、SSRF ネットワーク保護、決定論的ルーブリックスコアリング、リアルタイムトークンストリーミングといった複雑なエンジニアリング機構を仕様書内に明確に記述できるため、コーディングエージェントが初回から正確に実装できます。</span></li>
               </ul>
             </div>
 
             <div class="callout callout--info">
-              <strong>Core Tools Used in This Lab:</strong>
+              <strong><span data-lang-en>Core Tools Used in This Lab:</span><span data-lang-ja>このラボで使用する主要ツール：</span></strong>
               <ul class="simple-bullets" style="margin-top:0.45rem;">
-                <li><strong><a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>):</strong> Google's agentic coding CLI that runs directly in your terminal, reads your Markdown specifications, plans multi-file architectures, writes code, and runs tests interactively.</li>
-                <li><strong><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>):</strong> Google's lifecycle toolkit for AI agents that standardizes scaffolding <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Google ADK</a> (<code>GA</code>) projects (<code>scaffold</code>), linting (<code>lint</code>), local interactive debugging (<code>run</code> / <code>playground</code>), and automated trajectory evaluations (<code>eval run</code>).</li>
+                <li><span data-lang-en><strong><a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>):</strong> Google's agentic coding CLI that runs directly in your terminal, reads your Markdown specifications, plans multi-file architectures, writes code, and runs tests interactively.</span><span data-lang-ja><strong><a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>)：</strong>ターミナル上で直接動作する Google のエージェント型コーディング CLI です。Markdown 仕様書を読み込み、複数ファイルにわたるアーキテクチャを設計し、コード記述やテスト実行を対話的に行えます。</span></li>
+                <li><span data-lang-en><strong><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>):</strong> Google's lifecycle toolkit for AI agents that standardizes scaffolding <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Google ADK</a> (<code>GA</code>) projects (<code>scaffold</code>), linting (<code>lint</code>), local interactive debugging (<code>run</code> / <code>playground</code>), and automated trajectory evaluations (<code>eval run</code>).</span><span data-lang-ja><strong><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>)：</strong>Google の AI エージェント向けライフサイクルツールキットです。<a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Google ADK</a> (<code>GA</code>) プロジェクトのスキャフォールド（<code>scaffold</code>）、リント（<code>lint</code>）、ローカルでの対話的デバッグ（<code>run</code> / <code>playground</code>）、自動トラジェクトリ評価（<code>eval run</code>）を標準化します。</span></li>
               </ul>
             </div>
           </div>
@@ -183,42 +205,42 @@
           <!-- 5: Detailed Breakdown of What We Are Building -->
           <div class="content-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--blue">SYSTEM ARCHITECTURE</span>
+              <span class="eyebrow eyebrow--blue"><span data-lang-en>SYSTEM ARCHITECTURE</span><span data-lang-ja>システムアーキテクチャ</span></span>
             </div>
-            <h2>What We Are Building: SpecEngine v2</h2>
+            <h2><span data-lang-en>What We Are Building: SpecEngine v2</span><span data-lang-ja>このラボで構築するもの：SpecEngine v2</span></h2>
             <p class="lead-text">
-              In this lab, you use spec-driven development to build <strong>SpecEngine v2</strong>—a 14-agent Google ADK system that transforms any raw software idea, feature prompt, or attached PDF/website reference into a verified, concise, AI-coder-ready <strong>6-section Markdown specification (<code>specification.md</code>)</strong>, <strong>rendered architecture diagrams (<code>diagrams/*.png</code>)</strong>, and a <strong>styled PDF (<code>specification.pdf</code>)</strong> backed by a session-scoped <strong>Google Cloud Storage (GCS) Blackboard</strong>.
+              <span data-lang-en>In this lab, you use spec-driven development to build <strong>SpecEngine v2</strong>—a 14-agent Google ADK system that transforms any raw software idea, feature prompt, or attached PDF/website reference into a verified, concise, AI-coder-ready <strong>6-section Markdown specification (<code>specification.md</code>)</strong>, <strong>rendered architecture diagrams (<code>diagrams/*.png</code>)</strong>, and a <strong>styled PDF (<code>specification.pdf</code>)</strong> backed by a session-scoped <strong>Google Cloud Storage (GCS) Blackboard</strong>.</span><span data-lang-ja>このラボでは、仕様駆動開発を用いて <strong>SpecEngine v2</strong> を構築します。これは 14 個のエージェントから構成される Google ADK システムで、あらゆるソフトウェアのアイデア、機能プロンプト、添付の PDF や Web サイトの参照情報をもとに、セッションスコープの <strong>Google Cloud Storage (GCS) Blackboard</strong> を基盤として、検証済みかつ簡潔で AI コーダーがすぐに利用できる <strong>6 セクション構成の Markdown 仕様書（<code>specification.md</code>）</strong>、<strong>レンダリング済みアーキテクチャ図（<code>diagrams/*.png</code>）</strong>、および<strong>スタイル付き PDF（<code>specification.pdf</code>）</strong>を生成します。</span>
             </p>
 
             <figure class="nb-illustration">
-              <button type="button" class="zoom-trigger" data-zoom-src="./images/architecture.webp" data-zoom-caption="SpecEngine v2 — Multi-Agent ADK Architecture (RootAgent, 3 Bounded Loops, Antigravity SDK SpecAuthor, Nano Banana 2.1 Publisher, and Session-Scoped GCS Blackboard)">
+              <button type="button" class="zoom-trigger" data-zoom-src="./images/architecture.webp" data-zoom-caption="SpecEngine v2 — Multi-Agent ADK Architecture (RootAgent, 3 Bounded Loops, Antigravity SDK SpecAuthor, Nano Banana 2.1 Publisher, and Session-Scoped GCS Blackboard)" data-zoom-caption-ja="SpecEngine v2 — マルチエージェント ADK アーキテクチャ（RootAgent、3 つの上限付きループ、Antigravity SDK SpecAuthor、Nano Banana 2.1 パブリッシャー、セッションスコープの GCS Blackboard）">
                 <picture>
                   <source srcset="./images/architecture.webp" type="image/webp" width="1376" height="768">
                   <img src="./images/architecture.png" alt="SpecEngine v2 Multi-Agent ADK Architecture diagram showing RootAgent, DataGroundingLoop, SpecCreatorAgent, SpecPublisher, and Session-Scoped GCS Blackboard" width="1376" height="768" fetchpriority="high">
                 </picture>
               </button>
               <figcaption>
-                <span>SpecEngine v2 — Multi-Agent ADK Architecture (<code>RootAgent</code> &rarr; 3 Bounded Loops &harr; Session-Scoped GCS Blackboard)</span>
-                <span>Click to zoom</span>
+                <span><span data-lang-en>SpecEngine v2 — Multi-Agent ADK Architecture (<code>RootAgent</code> &rarr; 3 Bounded Loops &harr; Session-Scoped GCS Blackboard)</span><span data-lang-ja>SpecEngine v2 — マルチエージェント ADK アーキテクチャ（<code>RootAgent</code> &rarr; 3 つの上限付きループ &harr; セッションスコープの GCS Blackboard）</span></span>
+                <span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span>
               </figcaption>
             </figure>
 
             <ul class="simple-bullets">
-              <li><strong>Front-Door Orchestrator (<code>RootAgent</code> on <code>gemini-4-argon</code>):</strong> Enforces a strict <em>Specs-Only Scope Gate</em> (politely declining unrelated questions with zero tool calls), resolves your session GCS bucket in 3-tier priority (prompt &rarr; <code>.env</code>/session &rarr; ask once), and tracks crash-resumable state in <code>manifest.json</code>.</li>
-              <li><strong>Stage 1 &amp; 2 — Verified Research (<code>DataGroundingLoop</code>, Max 3 Loops):</strong> <code>ContextDataEnricher</code> checks your GCS bucket for relevant past specs and safely extracts user-provided URLs/PDFs (with SSRF protection), <code>WebDataEnricher</code> runs live Google Searches (strictly capped at 50 queries), and <code>DataVerifierAgent</code> + <code>DataGroundingGate</code> filter out deprecated libraries before drafting starts.</li>
-              <li><strong>Stage 3 — Iterative Authoring &amp; Verification (<code>SpecCreatorAgent</code>, Max 3 Loops):</strong> <code>SpecAuthor</code> (powered by the isolated <code>google-antigravity</code> Python SDK on <code>gemini-4-argon</code>) streams live Markdown tokens following EARS <code>shall</code> syntax and <code>Given/When/Then</code> tests, while <code>SpecLinter</code> (8 zero-token checks) and <code>SpecRubricVerifier</code> + <code>SpecVerifierGate</code> enforce a <code>&ge; 85/100</code> rubric score with <code>0</code> critical blockers.</li>
-              <li><strong>Stage 4 — Diagram &amp; PDF Publishing (<code>SpecPublisher</code>, Max 3 Loops):</strong> <code>SpecOutputGenerator</code> preserves approved requirement wording verbatim, renders Section 5 Mermaid diagrams into crisp PNGs using <strong>Nano Banana 2.1 (<code>gemini-nano-banana-2.1</code>, <code>GA</code>)</strong>, compiles a pure-Python <code>fpdf2</code> PDF, and verifies structural integrity with <code>SpecOutputVerifier</code> (<code>pypdf</code>).</li>
+              <li><span data-lang-en><strong>Front-Door Orchestrator (<code>RootAgent</code> on <code>gemini-4-argon</code>):</strong> Enforces a strict <em>Specs-Only Scope Gate</em> (politely declining unrelated questions with zero tool calls), resolves your session GCS bucket in 3-tier priority (prompt &rarr; <code>.env</code>/session &rarr; ask once), and tracks crash-resumable state in <code>manifest.json</code>.</span><span data-lang-ja><strong>フロントドア オーケストレーター（<code>gemini-4-argon</code> 上の <code>RootAgent</code>）：</strong>厳格な <em>Specs-Only Scope Gate</em> を適用し（無関係な質問はツール呼び出しゼロで丁寧に辞退）、セッション用 GCS バケットを 3 段階の優先順位（プロンプト &rarr; <code>.env</code>/セッション &rarr; 1 度だけ質問）で解決し、クラッシュから再開可能な状態を <code>manifest.json</code> に記録します。</span></li>
+              <li><span data-lang-en><strong>Stage 1 &amp; 2 — Verified Research (<code>DataGroundingLoop</code>, Max 3 Loops):</strong> <code>ContextDataEnricher</code> checks your GCS bucket for relevant past specs and safely extracts user-provided URLs/PDFs (with SSRF protection), <code>WebDataEnricher</code> runs live Google Searches (strictly capped at 50 queries), and <code>DataVerifierAgent</code> + <code>DataGroundingGate</code> filter out deprecated libraries before drafting starts.</span><span data-lang-ja><strong>ステージ 1 &amp; 2 — 検証済みリサーチ（<code>DataGroundingLoop</code>、最大 3 ループ）：</strong><code>ContextDataEnricher</code> が GCS バケットから関連する過去の仕様書を確認し、ユーザー提供の URL／PDF を安全に抽出します（SSRF 保護付き）。<code>WebDataEnricher</code> がライブ Google 検索を実行し（最大 50 クエリに厳格制限）、<code>DataVerifierAgent</code> と <code>DataGroundingGate</code> が下書き開始前に非推奨ライブラリを除外します。</span></li>
+              <li><span data-lang-en><strong>Stage 3 — Iterative Authoring &amp; Verification (<code>SpecCreatorAgent</code>, Max 3 Loops):</strong> <code>SpecAuthor</code> (powered by the isolated <code>google-antigravity</code> Python SDK on <code>gemini-4-argon</code>) streams live Markdown tokens following EARS <code>shall</code> syntax and <code>Given/When/Then</code> tests, while <code>SpecLinter</code> (8 zero-token checks) and <code>SpecRubricVerifier</code> + <code>SpecVerifierGate</code> enforce a <code>&ge; 85/100</code> rubric score with <code>0</code> critical blockers.</span><span data-lang-ja><strong>ステージ 3 — 反復的な執筆と検証（<code>SpecCreatorAgent</code>、最大 3 ループ）：</strong><code>SpecAuthor</code>（<code>gemini-4-argon</code> 上の分離された <code>google-antigravity</code> Python SDK で動作）が EARS の <code>shall</code> 構文と <code>Given/When/Then</code> テストに従って Markdown トークンをライブストリーミング出力し、<code>SpecLinter</code>（トークン消費ゼロの 8 項目チェック）と <code>SpecRubricVerifier</code> + <code>SpecVerifierGate</code> がルーブリックスコア <code>&ge; 85/100</code> かつ重大ブロッカー <code>0</code> 件を強制します。</span></li>
+              <li><span data-lang-en><strong>Stage 4 — Diagram &amp; PDF Publishing (<code>SpecPublisher</code>, Max 3 Loops):</strong> <code>SpecOutputGenerator</code> preserves approved requirement wording verbatim, renders Section 5 Mermaid diagrams into crisp PNGs using <strong>Nano Banana 2.1 (<code>gemini-nano-banana-2.1</code>, <code>GA</code>)</strong>, compiles a pure-Python <code>fpdf2</code> PDF, and verifies structural integrity with <code>SpecOutputVerifier</code> (<code>pypdf</code>).</span><span data-lang-ja><strong>ステージ 4 — ダイアグラムと PDF の発行（<code>SpecPublisher</code>、最大 3 ループ）：</strong><code>SpecOutputGenerator</code> が承認済みの要件文言を一字一句そのまま保持し、セクション 5 の Mermaid 図を <strong>Nano Banana 2.1（<code>gemini-nano-banana-2.1</code>、<code>GA</code>）</strong>で鮮明な PNG にレンダリングします。さらにピュア Python の <code>fpdf2</code> で PDF をコンパイルし、<code>SpecOutputVerifier</code>（<code>pypdf</code>）で構造的な整合性を検証します。</span></li>
             </ul>
           </div>
 
           <!-- 3: Only the 2 Required Starter Markdown Files (No Line Numbers) -->
           <div class="content-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--emerald">STARTER FILES</span>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STARTER FILES</span><span data-lang-ja>スターターファイル</span></span>
             </div>
-            <h2>Lab Starter Specifications</h2>
+            <h2><span data-lang-en>Lab Starter Specifications</span><span data-lang-ja>ラボ用スターター仕様書</span></h2>
             <p class="lead-text">
-              You only need the two Markdown specification files below. Preview or download them now—in <strong>Stage 2</strong>, you will upload both into Google Cloud Shell Editor so <code>agy</code> can build SpecEngine v2 directly from your specs.
+              <span data-lang-en>You only need the two Markdown specification files below. Preview or download them now—in <strong>Stage 2</strong>, you will upload both into Google Cloud Shell Editor so <code>agy</code> can build SpecEngine v2 directly from your specs.</span><span data-lang-ja>必要なファイルは以下の 2 つの Markdown 仕様書だけです。今すぐプレビューまたはダウンロードしてください。<strong>ステージ 2</strong> で両方とも Google Cloud Shell Editor にアップロードし、<code>agy</code> が仕様書から直接 SpecEngine v2 を構築できるようにします。</span>
             </p>
 
             <div class="starter-grid">
@@ -227,11 +249,11 @@
                   <div class="starter-card-head">
                     <h3>ai_spec_template.md</h3>
                   </div>
-                  <p>Canonical 6-section AI-Coder Software Specification Template defining EARS <code>shall</code> syntax, data/API contracts, <code>Given/When/Then</code> traceability, and Mermaid diagrams.</p>
+                  <p><span data-lang-en>Canonical 6-section AI-Coder Software Specification Template defining EARS <code>shall</code> syntax, data/API contracts, <code>Given/When/Then</code> traceability, and Mermaid diagrams.</span><span data-lang-ja>EARS の <code>shall</code> 構文、データ／API コントラクト、<code>Given/When/Then</code> のトレーサビリティ、Mermaid ダイアグラムを定義する、標準の 6 セクション構成 AI コーダー向けソフトウェア仕様書テンプレートです。</span></p>
                 </div>
                 <div class="starter-card-actions">
-                  <button type="button" class="btn btn-sm" data-open-file="template">Preview</button>
-                  <button type="button" class="btn btn-sm btn-primary" data-download-file="template">Download .md</button>
+                  <button type="button" class="btn btn-sm" data-open-file="template"><span data-lang-en>Preview</span><span data-lang-ja>プレビュー</span></button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="template"><span data-lang-en>Download .md</span><span data-lang-ja>.md をダウンロード</span></button>
                 </div>
               </div>
 
@@ -240,11 +262,11 @@
                   <div class="starter-card-head">
                     <h3>SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md</h3>
                   </div>
-                  <p>Natural-language behavioral and architectural specification defining all 14 agents, bounded verification loops, 50-search cap, 100-point rubric, and GCS Blackboard lifecycle.</p>
+                  <p><span data-lang-en>Natural-language behavioral and architectural specification defining all 14 agents, bounded verification loops, 50-search cap, 100-point rubric, and GCS Blackboard lifecycle.</span><span data-lang-ja>全 14 個のエージェント、上限付き検証ループ、50 回の検索上限、100 点満点のルーブリック、および GCS Blackboard のライフサイクルを定義する、自然言語の振る舞い・アーキテクチャ仕様書です。</span></p>
                 </div>
                 <div class="starter-card-actions">
-                  <button type="button" class="btn btn-sm" data-open-file="guideline">Preview</button>
-                  <button type="button" class="btn btn-sm btn-primary" data-download-file="guideline">Download .md</button>
+                  <button type="button" class="btn btn-sm" data-open-file="guideline"><span data-lang-en>Preview</span><span data-lang-ja>プレビュー</span></button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="guideline"><span data-lang-en>Download .md</span><span data-lang-ja>.md をダウンロード</span></button>
                 </div>
               </div>
             </div>
@@ -253,20 +275,20 @@
           <!-- 4: What You Will Learn (Replaces 7-Stage Roadmap) -->
           <div class="content-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">LEARNING OUTCOMES</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>LEARNING OUTCOMES</span><span data-lang-ja>学習目標</span></span>
             </div>
-            <h2>What You Will Learn</h2>
+            <h2><span data-lang-en>What You Will Learn</span><span data-lang-ja>このラボで学べること</span></h2>
             <ul class="simple-bullets">
-              <li><strong>Spec-Driven Agent Engineering:</strong> How to pair an output contract (<code>ai_spec_template.md</code>) with a behavioral system specification (<code>SpecEngine v2</code>) so coding agents build complex systems cleanly without guesswork.</li>
-              <li><strong>Cloud Shell, <code>agy</code> &amp; <code>agents-cli</code> Workflow:</strong> How to configure Google Cloud credits, Cloud Shell Editor, Vertex AI global endpoints, Application Default Credentials (ADC), Antigravity CLI (<code>agy</code>), and Agents CLI (<code>agents-cli</code>).</li>
-              <li><strong>Deterministic Control Around Probabilistic Agents:</strong> How to combine LLM reasoning and Google Search grounding in Google ADK with programmatic <code>BaseAgent</code> gates, zero-token EARS linting, hard loop/search caps, and resumable Cloud Storage Blackboard state.</li>
-              <li><strong>Multi-SDK Isolation, Multimodal Publishing &amp; Live Streaming:</strong> How to run the <code>google-antigravity</code> Python SDK in an isolated <code>uv</code> subprocess, render architecture diagrams with <code>gemini-nano-banana-2.1</code> into styled pure-Python PDFs, and stream live tokens over Server-Sent Events (SSE).</li>
-              <li><strong>Automated Trajectory Evaluation:</strong> How to verify scope gates, tool usage, and multi-agent handoff compliance systematically with <code>pytest</code>, <code>agents-cli lint</code>, <code>agents-cli eval run</code>, and <code>agents-cli playground</code>.</li>
+              <li><span data-lang-en><strong>Spec-Driven Agent Engineering:</strong> How to pair an output contract (<code>ai_spec_template.md</code>) with a behavioral system specification (<code>SpecEngine v2</code>) so coding agents build complex systems cleanly without guesswork.</span><span data-lang-ja><strong>仕様駆動型エージェントエンジニアリング：</strong>出力コントラクト（<code>ai_spec_template.md</code>）とシステムの振る舞い仕様書（<code>SpecEngine v2</code>）を組み合わせ、コーディングエージェントが推測に頼らず複雑なシステムをクリーンに構築できるようにする方法。</span></li>
+              <li><span data-lang-en><strong>Cloud Shell, <code>agy</code> &amp; <code>agents-cli</code> Workflow:</strong> How to configure Google Cloud credits, Cloud Shell Editor, Vertex AI global endpoints, Application Default Credentials (ADC), Antigravity CLI (<code>agy</code>), and Agents CLI (<code>agents-cli</code>).</span><span data-lang-ja><strong>Cloud Shell、<code>agy</code>、<code>agents-cli</code> のワークフロー：</strong>Google Cloud クレジット、Cloud Shell Editor、Vertex AI グローバルエンドポイント、Application Default Credentials（ADC）、Antigravity CLI（<code>agy</code>）、Agents CLI（<code>agents-cli</code>）の構成方法。</span></li>
+              <li><span data-lang-en><strong>Deterministic Control Around Probabilistic Agents:</strong> How to combine LLM reasoning and Google Search grounding in Google ADK with programmatic <code>BaseAgent</code> gates, zero-token EARS linting, hard loop/search caps, and resumable Cloud Storage Blackboard state.</span><span data-lang-ja><strong>確率的エージェントに対する決定論的制御：</strong>Google ADK における LLM 推論および Google 検索グラウンディングを、プログラムによる <code>BaseAgent</code> ゲート、トークン消費ゼロの EARS リント、厳格なループ／検索上限、再開可能な Cloud Storage Blackboard の状態管理と組み合わせる方法。</span></li>
+              <li><span data-lang-en><strong>Multi-SDK Isolation, Multimodal Publishing &amp; Live Streaming:</strong> How to run the <code>google-antigravity</code> Python SDK in an isolated <code>uv</code> subprocess, render architecture diagrams with <code>gemini-nano-banana-2.1</code> into styled pure-Python PDFs, and stream live tokens over Server-Sent Events (SSE).</span><span data-lang-ja><strong>マルチ SDK の分離、マルチモーダル発行、ライブストリーミング：</strong><code>google-antigravity</code> Python SDK を分離された <code>uv</code> サブプロセスで実行し、<code>gemini-nano-banana-2.1</code> でアーキテクチャ図をレンダリングしてスタイル付きのピュア Python PDF を生成し、Server-Sent Events（SSE）でライブトークンをストリーミングする方法。</span></li>
+              <li><span data-lang-en><strong>Automated Trajectory Evaluation:</strong> How to verify scope gates, tool usage, and multi-agent handoff compliance systematically with <code>pytest</code>, <code>agents-cli lint</code>, <code>agents-cli eval run</code>, and <code>agents-cli playground</code>.</span><span data-lang-ja><strong>自動トラジェクトリ評価：</strong><code>pytest</code>、<code>agents-cli lint</code>、<code>agents-cli eval run</code>、<code>agents-cli playground</code> を用いて、スコープゲート、ツール使用状況、マルチエージェント間のハンドオフ準拠を体系的に検証する方法。</span></li>
             </ul>
 
             <div class="stage-pager">
-              <span style="font-size:0.86rem;color:var(--ink-muted);">Prerequisites: Personal Gmail account &amp; modern browser</span>
-              <a href="#stage-1" class="btn btn-lg btn-primary">Start Lab: Stage 1 &rarr;</a>
+              <span style="font-size:0.86rem;color:var(--ink-muted);"><span data-lang-en>Prerequisites: Personal Gmail account &amp; modern browser</span><span data-lang-ja>前提条件：個人の Gmail アカウントと最新ブラウザ</span></span>
+              <a href="#stage-1" class="btn btn-lg btn-primary"><span data-lang-en>Start Lab: Stage 1 &rarr;</span><span data-lang-ja>ラボを開始：ステージ 1 &rarr;</span></a>
             </div>
           </div>
         </section>
@@ -277,29 +299,29 @@
         <section id="stage-1" class="guide-stage" data-stage="stage-1" aria-labelledby="stage-1-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">STAGE 1 / 6</span>
-              <span class="eyebrow eyebrow--amber">PREPARATION &bull; ~5 MIN</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 1 / 6</span><span data-lang-ja>ステージ 1 / 6</span></span>
+              <span class="eyebrow eyebrow--amber"><span data-lang-en>PREPARATION &bull; ~5 MIN</span><span data-lang-ja>事前準備 &bull; 約 5 分</span></span>
             </div>
-            <h2 id="stage-1-heading" tabindex="-1">Stage 1: Set Up Google Cloud Credits &amp; Create a Project</h2>
-            <p class="lead-text">Redeem your Google Developer Program (GDP) workshop credit using a personal Gmail account and create a fresh billing-linked Google Cloud project.</p>
+            <h2 id="stage-1-heading" tabindex="-1"><span data-lang-en>Stage 1: Set Up Google Cloud Credits &amp; Create a Project</span><span data-lang-ja>ステージ 1：Google Cloud クレジットの設定とプロジェクトの作成</span></h2>
+            <p class="lead-text"><span data-lang-en>Redeem your Google Developer Program (GDP) workshop credit using a personal Gmail account and create a fresh billing-linked Google Cloud project.</span><span data-lang-ja>個人の Gmail アカウントを使って Google Developer Program（GDP）のワークショップ用クレジットを有効化し、課金アカウントに紐づいた新しい Google Cloud プロジェクトを作成します。</span></p>
           </div>
 
           <figure class="nb-illustration">
-            <button type="button" class="zoom-trigger" data-zoom-src="./images/nb_stage1_credits_project.webp" data-zoom-caption="Stage 1 Flow: Claim Developer Program Credit (QR Check) -> Verify Cloud Billing Account -> Create Google Cloud Project">
+            <button type="button" class="zoom-trigger" data-zoom-src="./images/nb_stage1_credits_project.webp" data-zoom-caption="Stage 1 Flow: Claim Developer Program Credit (QR Check) -> Verify Cloud Billing Account -> Create Google Cloud Project" data-zoom-caption-ja="Stage 1 の流れ：Developer Program クレジットの取得（QR 認証） -> Cloud 請求先アカウントの確認 -> Google Cloud プロジェクトの作成">
               <picture>
                 <source srcset="./images/nb_stage1_credits_project.webp" type="image/webp" width="1376" height="768">
                 <img src="./images/nb_stage1_credits_project.png" alt="Diagram showing Stage 1 flow from Developer Program Credit activation to Cloud Billing Account and Google Cloud Project" width="1376" height="768" loading="lazy">
               </picture>
             </button>
             <figcaption>
-              <span>Stage 1 Flow: Redeem Credit &rarr; Link Cloud Billing &rarr; Create Google Cloud Project</span>
-              <span>Click to zoom</span>
+              <span><span data-lang-en>Stage 1 Flow: Redeem Credit &rarr; Link Cloud Billing &rarr; Create Google Cloud Project</span><span data-lang-ja>ステージ 1 の流れ：クレジット有効化 &rarr; Cloud Billing の紐づけ &rarr; Google Cloud プロジェクト作成</span></span>
+              <span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span>
             </figcaption>
           </figure>
 
           <div class="content-card">
-            <h3>Part A: Claim Your Google Cloud Workshop Credits</h3>
-            <p class="lead-text">Watch the short video walkthrough below or follow the numbered steps to activate your workshop credit:</p>
+            <h3><span data-lang-en>Part A: Claim Your Google Cloud Workshop Credits</span><span data-lang-ja>Part A：Google Cloud ワークショップ用クレジットを取得する</span></h3>
+            <p class="lead-text"><span data-lang-en>Watch the short video walkthrough below or follow the numbered steps to activate your workshop credit:</span><span data-lang-ja>以下の短い解説動画をご覧になるか、番号付きの手順に従ってワークショップ用クレジットを有効化してください。</span></p>
 
             <figure class="video-walkthrough">
               <div class="video-embed-frame" data-youtube-facade="-8vowSkN0T0" data-youtube-url="https://youtu.be/-8vowSkN0T0" data-youtube-title="Video walkthrough: Claim GDP Credits (GDPクレジットを有効にする)">
@@ -309,13 +331,13 @@
                     <img src="./images/yt-claim-credits-thumb.jpg" alt="Preview of the Google Builders Hub Claim Your Benefit video walkthrough" width="1280" height="720" loading="lazy">
                   </picture>
                   <span class="video-facade-overlay" aria-hidden="true">
-                    <span class="video-facade-badge">Video Walkthrough &bull; 1:42</span>
+                    <span class="video-facade-badge"><span data-lang-en>Video Walkthrough &bull; 1:42</span><span data-lang-ja>解説動画 &bull; 1:42</span></span>
                     <span class="video-play-icon">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
                       </svg>
                     </span>
-                    <span class="video-facade-title">Claim GDP Credits (<span lang="ja">GDPクレジットを有効にする</span>)</span>
+                    <span class="video-facade-title"><span data-lang-en>Claim GDP Credits (<span lang="ja">GDPクレジットを有効にする</span>)</span><span data-lang-ja>GDP クレジットを有効にする（Claim GDP Credits）</span></span>
                   </span>
                 </button>
                 <noscript>
@@ -330,108 +352,108 @@
                 </noscript>
               </div>
               <figcaption>
-                <span>Google Developer Program (GDP) credit redemption walkthrough</span>
-                <a href="https://youtu.be/-8vowSkN0T0" target="_blank" rel="noopener noreferrer">Watch Claim GDP Credits on YouTube &#8599;</a>
+                <span><span data-lang-en>Google Developer Program (GDP) credit redemption walkthrough</span><span data-lang-ja>Google Developer Program（GDP）クレジット有効化の解説動画</span></span>
+                <a href="https://youtu.be/-8vowSkN0T0" target="_blank" rel="noopener noreferrer"><span data-lang-en>Watch Claim GDP Credits on YouTube &#8599;</span><span data-lang-ja>YouTube で解説動画を視聴 &#8599;</span></a>
               </figcaption>
             </figure>
 
             <ol class="step-list">
               <li class="step-item">
-                <p>Sign in to <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> using your <strong>personal Gmail account</strong> (do not use a corporate or school Google Workspace account when claiming event credits).</p>
+                <p><span data-lang-en>Sign in to <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> using your <strong>personal Gmail account</strong> (do not use a corporate or school Google Workspace account when claiming event credits).</span><span data-lang-ja><strong>個人の Gmail アカウント</strong>を使用して <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> にサインインします（イベント用クレジットの取得には、企業や学校の Google Workspace アカウントを使用しないでください）。</span></p>
               </li>
               <li class="step-item">
-                <p>Open the workshop credit redemption URL shared by your instructor (for example, <code>https://me.developers.google.com/benefits/claim/...</code> or <code>https://g.dev/credits/...</code>), complete your <strong>Google Developer Program</strong> profile if prompted, and click <strong>Claim Credit</strong>.</p>
+                <p><span data-lang-en>Open the workshop credit redemption URL shared by your instructor (for example, <code>https://me.developers.google.com/benefits/claim/...</code> or <code>https://g.dev/credits/...</code>), complete your <strong>Google Developer Program</strong> profile if prompted, and click <strong>Claim Credit</strong>.</span><span data-lang-ja>講師から共有されたワークショップ用クレジット取得 URL（例：<code>https://me.developers.google.com/benefits/claim/...</code> または <code>https://g.dev/credits/...</code>）を開き、プロンプトが表示された場合は <strong>Google Developer Program</strong> のプロフィールを完了してから、<strong>Claim Credit</strong> をクリックします。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step1_claim.webp" data-zoom-caption="Click [Claim Credit] on the Google Developer Program workshop benefit page">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step1_claim.webp" data-zoom-caption="Click [Claim Credit] on the Google Developer Program workshop benefit page" data-zoom-caption-ja="Google Developer Program ワークショップ特典ページで [Claim Credit] をクリック">
                     <picture>
                       <source srcset="./images/credit_step1_claim.webp" type="image/webp" width="1035" height="874">
                       <img src="./images/credit_step1_claim.png" alt="Google Builders Hub page highlighting the Claim Credit button" width="1035" height="874" loading="lazy">
                     </picture>
                   </button>
-                  <figcaption><span>Click <strong>Claim Credit</strong> on the benefit page</span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Click <strong>Claim Credit</strong> on the benefit page</span><span data-lang-ja>特典ページで <strong>Claim Credit</strong> をクリック</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </li>
               <li class="step-item">
-                <p>Scan the on-screen QR code with your phone to complete the reCAPTCHA verification check.</p>
+                <p><span data-lang-en>Scan the on-screen QR code with your phone to complete the reCAPTCHA verification check.</span><span data-lang-ja>画面に表示された QR コードをスマートフォンでスキャンし、reCAPTCHA の認証チェックを完了します。</span></p>
               </li>
               <li class="step-item">
-                <p>Once confirmed, click <strong>Open Billing Account</strong> (it may take 1–2 minutes for the new credit billing account to appear).</p>
+                <p><span data-lang-en>Once confirmed, click <strong>Open Billing Account</strong> (it may take 1–2 minutes for the new credit billing account to appear).</span><span data-lang-ja>確認が完了したら、<strong>Open Billing Account</strong> をクリックします（新しいクレジット請求先アカウントが表示されるまで 1〜2 分かかる場合があります）。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step2_confirmed.webp" data-zoom-caption="Credit claimed confirmation screen with [Open Billing Account]">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step2_confirmed.webp" data-zoom-caption="Credit claimed confirmation screen with [Open Billing Account]" data-zoom-caption-ja="[Open Billing Account] が表示されたクレジット取得完了画面">
                     <picture>
                       <source srcset="./images/credit_step2_confirmed.webp" type="image/webp" width="1030" height="1038">
                       <img src="./images/credit_step2_confirmed.png" alt="Confirmation page showing credit claimed and the Open Billing Account button" width="1030" height="1038" loading="lazy">
                     </picture>
                   </button>
-                  <figcaption><span>Confirmation screen with <strong>Open Billing Account</strong></span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Confirmation screen with <strong>Open Billing Account</strong></span><span data-lang-ja><strong>Open Billing Account</strong> の確認画面</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </li>
             </ol>
 
             <details class="inline-disclosure">
-              <summary>How to verify your claimed credit under Cloud Billing</summary>
+              <summary><span><span data-lang-en>How to verify your claimed credit under Cloud Billing</span><span data-lang-ja>Cloud Billing で取得済みクレジットを確認する方法</span></span></summary>
               <div class="disclosure-body">
-                <p>Open <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">Cloud Billing in the Google Cloud Console</a> to confirm that your <strong>Google Developer Program Credit Account</strong> is listed under Billing Accounts.</p>
+                <p><span data-lang-en>Open <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">Cloud Billing in the Google Cloud Console</a> to confirm that your <strong>Google Developer Program Credit Account</strong> is listed under Billing Accounts.</span><span data-lang-ja><a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">Google Cloud Console の Cloud Billing</a> を開き、<strong>Google Developer Program Credit Account</strong> が請求先アカウント一覧に表示されていることを確認します。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step3_billing.webp" data-zoom-caption="Viewing the newly created Google Developer Program credit account under Cloud Billing">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step3_billing.webp" data-zoom-caption="Viewing the newly created Google Developer Program credit account under Cloud Billing" data-zoom-caption-ja="Cloud Billing で新しく作成された Google Developer Program クレジットアカウントを確認する画面">
                     <picture>
                       <source srcset="./images/credit_step3_billing.webp" type="image/webp" width="888" height="463">
                       <img src="./images/credit_step3_billing.png" alt="Cloud Billing page listing the newly created Google Developer Program credit account" width="888" height="463" loading="lazy">
                     </picture>
                   </button>
-                  <figcaption><span>Google Developer Program credit account in Cloud Billing</span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Google Developer Program credit account in Cloud Billing</span><span data-lang-ja>Cloud Billing 上の Google Developer Program クレジットアカウント</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </div>
             </details>
           </div>
 
           <div class="content-card">
-            <h3>Part B: Create &amp; Select a Billing-Linked Google Cloud Project</h3>
+            <h3><span data-lang-en>Part B: Create &amp; Select a Billing-Linked Google Cloud Project</span><span data-lang-ja>Part B：課金アカウントに紐づいた Google Cloud プロジェクトを作成・選択する</span></h3>
             <ol class="step-list">
               <li class="step-item">
-                <p>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud Project Create (<code>console.cloud.google.com/projectcreate</code>)</a> directly, or choose <strong>IAM &amp; Admin &gt; Create a Project</strong> from the top-left menu.</p>
+                <p><span data-lang-en>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud Project Create (<code>console.cloud.google.com/projectcreate</code>)</a> directly, or choose <strong>IAM &amp; Admin &gt; Create a Project</strong> from the top-left menu.</span><span data-lang-ja><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud のプロジェクト作成ページ（<code>console.cloud.google.com/projectcreate</code>）</a>を直接開くか、左上のナビゲーションメニューから <strong>IAM &amp; Admin &gt; Create a Project</strong>（IAM と管理 &gt; プロジェクトを作成）を選択します。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step1_menu.webp" data-zoom-caption="Navigation menu: IAM & Admin > Create a Project">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step1_menu.webp" data-zoom-caption="Navigation menu: IAM & Admin > Create a Project" data-zoom-caption-ja="ナビゲーションメニュー：IAM &amp; Admin &gt; Create a Project（IAM と管理 &gt; プロジェクトを作成）">
                     <picture>
                       <source srcset="./images/project_step1_menu.webp" type="image/webp" width="773" height="859">
                       <img src="./images/project_step1_menu.png" alt="Google Cloud Console navigation menu pointing to IAM & Admin > Create a Project" width="773" height="859" loading="lazy">
                     </picture>
                   </button>
-                  <figcaption><span>Navigation menu: <strong>IAM &amp; Admin &gt; Create a Project</strong></span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Navigation menu: <strong>IAM &amp; Admin &gt; Create a Project</strong></span><span data-lang-ja>ナビゲーションメニュー：<strong>IAM &amp; Admin &gt; Create a Project</strong></span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </li>
               <li class="step-item">
-                <p>Enter a project name, copy the generated <strong>Project ID</strong>, select your newly claimed <strong>Billing account</strong> if shown (automatically linked when you have only one billing account), and click <strong>Create</strong>.</p>
+                <p><span data-lang-en>Enter a project name, copy the generated <strong>Project ID</strong>, select your newly claimed <strong>Billing account</strong> if shown (automatically linked when you have only one billing account), and click <strong>Create</strong>.</span><span data-lang-ja>プロジェクト名を入力し、自動生成された <strong>Project ID</strong>（プロジェクト ID）をコピーします。<strong>Billing account</strong>（請求先アカウント）の選択欄が表示された場合は新しく取得したアカウントを選択し（請求先アカウントが 1 つしかない場合は自動的に紐づけられます）、<strong>Create</strong>（作成）をクリックします。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step2_form.webp" data-zoom-caption="New Project form: note your Project ID, confirm Billing Account, and click Create">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step2_form.webp" data-zoom-caption="New Project form: note your Project ID, confirm Billing Account, and click Create" data-zoom-caption-ja="新しいプロジェクト作成フォーム：Project ID を控え、Billing Account を確認して Create をクリック">
                     <picture>
                       <source srcset="./images/project_step2_form.webp" type="image/webp" width="968" height="676">
                       <img src="./images/project_step2_form.png" alt="New Project form showing Project Name, Project ID, Billing Account, and Create button" width="968" height="676" loading="lazy">
                     </picture>
                   </button>
-                  <figcaption><span>Note your <strong>Project ID</strong> and click <strong>Create</strong></span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Note your <strong>Project ID</strong> and click <strong>Create</strong></span><span data-lang-ja><strong>Project ID</strong> を控えて <strong>Create</strong> をクリック</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </li>
               <li class="step-item">
-                <p>Click <strong>Select Project</strong> in the notification bell and confirm your new project appears in the top Console header.</p>
+                <p><span data-lang-en>Click <strong>Select Project</strong> in the notification bell and confirm your new project appears in the top Console header.</span><span data-lang-ja>通知ベルアイコンから <strong>Select Project</strong>（プロジェクトを選択）をクリックし、Console 上部ヘッダーに新しいプロジェクトが表示されていることを確認します。</span></p>
                 <div class="figures-pair">
                   <figure class="step-figure">
-                    <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step3_select.webp" data-zoom-caption="Click [Select Project] in the Console notifications menu">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step3_select.webp" data-zoom-caption="Click [Select Project] in the Console notifications menu" data-zoom-caption-ja="Console の通知メニューで [Select Project] をクリック">
                       <picture>
                         <source srcset="./images/project_step3_select.webp" type="image/webp" width="686" height="352">
                         <img src="./images/project_step3_select.png" alt="Notification dropdown showing Select Project button" width="686" height="352" loading="lazy">
                       </picture>
                     </button>
-                    <figcaption><span>Click <strong>Select Project</strong></span><span>Click to zoom</span></figcaption>
+                    <figcaption><span><span data-lang-en>Click <strong>Select Project</strong></span><span data-lang-ja><strong>Select Project</strong> をクリック</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                   </figure>
                   <figure class="step-figure">
-                    <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step4_active.webp" data-zoom-caption="Confirm your new project is active in the top Console header">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step4_active.webp" data-zoom-caption="Confirm your new project is active in the top Console header" data-zoom-caption-ja="Console 上部ヘッダーで新しいプロジェクトがアクティブになっていることを確認">
                       <picture>
                         <source srcset="./images/project_step4_active.webp" type="image/webp" width="690" height="155">
                         <img src="./images/project_step4_active.png" alt="Google Cloud header showing the active project selector" width="690" height="155" loading="lazy">
                       </picture>
                     </button>
-                    <figcaption><span>Confirm active project in header</span><span>Click to zoom</span></figcaption>
+                    <figcaption><span><span data-lang-en>Confirm active project in header</span><span data-lang-ja>ヘッダーでアクティブなプロジェクトを確認</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                   </figure>
                 </div>
               </li>
@@ -439,12 +461,12 @@
 
             <div class="param-box">
               <div>
-                <strong>Auto-populate your Project ID across all CLI commands in this guide:</strong>
+                <strong><span data-lang-en>Auto-populate your Project ID across all CLI commands in this guide:</span><span data-lang-ja>このガイド内のすべての CLI コマンドに Project ID を自動入力する：</span></strong>
               </div>
               <div class="param-grid">
                 <div class="param-field">
-                  <label for="s1-project-id">Your Google Cloud Project ID</label>
-                  <input type="text" id="s1-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" spellcheck="false">
+                  <label for="s1-project-id"><span data-lang-en>Your Google Cloud Project ID</span><span data-lang-ja>ご自身の Google Cloud プロジェクト ID</span></label>
+                  <input type="text" id="s1-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" data-placeholder-en="e.g. specengine-lab-123" data-placeholder-ja="例: specengine-lab-123" spellcheck="false">
                 </div>
               </div>
             </div>
@@ -452,16 +474,16 @@
 
           <div class="stage-footer-card" role="region" aria-label="Stage 1 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald">STAGE 1 CHECKLIST</span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-1" aria-pressed="false">Mark Stage 1 Complete</button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STAGE 1 CHECKLIST</span><span data-lang-ja>STAGE 1 チェックリスト</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-1" aria-pressed="false"><span data-lang-en>Mark Stage 1 Complete</span><span data-lang-ja>ステージ 1 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li>Claimed your Google Developer Program workshop credit with a personal Gmail account.</li>
-              <li>Created and selected a billing-linked Google Cloud project and saved your Project ID.</li>
+              <li><span data-lang-en>Claimed your Google Developer Program workshop credit with a personal Gmail account.</span><span data-lang-ja>個人の Gmail アカウントで Google Developer Program のワークショップ用クレジットを取得しました。</span></li>
+              <li><span data-lang-en>Created and selected a billing-linked Google Cloud project and saved your Project ID.</span><span data-lang-ja>課金アカウントに紐づいた Google Cloud プロジェクトを作成・選択し、Project ID を控えました。</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#overview" class="btn btn-ghost">&larr; Overview</a>
-              <a href="#stage-2" class="btn btn-primary" data-auto-complete-stage="stage-1">Complete &amp; Next: Stage 2 &rarr;</a>
+              <a href="#overview" class="btn btn-ghost"><span data-lang-en>&larr; Overview</span><span data-lang-ja>&larr; 概要</span></a>
+              <a href="#stage-2" class="btn btn-primary" data-auto-complete-stage="stage-1"><span data-lang-en>Complete &amp; Next: Stage 2 &rarr;</span><span data-lang-ja>完了して次へ：ステージ 2 &rarr;</span></a>
             </div>
           </div>
         </section>
@@ -472,60 +494,60 @@
         <section id="stage-2" class="guide-stage" data-stage="stage-2" aria-labelledby="stage-2-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">STAGE 2 / 6</span>
-              <span class="eyebrow eyebrow--amber">PREPARATION &bull; ~5 MIN</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 2 / 6</span><span data-lang-ja>ステージ 2 / 6</span></span>
+              <span class="eyebrow eyebrow--amber"><span data-lang-en>PREPARATION &bull; ~5 MIN</span><span data-lang-ja>準備 &bull; 約5分</span></span>
             </div>
-            <h2 id="stage-2-heading" tabindex="-1">Stage 2: Google Cloud Shell Editor, Starter Upload &amp; APIs</h2>
-            <p class="lead-text">Launch Cloud Shell Editor, upload the starter specification Markdown files, enable the 8 required Google Cloud APIs, and create your Cloud Storage Blackboard bucket.</p>
+            <h2 id="stage-2-heading" tabindex="-1"><span data-lang-en>Stage 2: Google Cloud Shell Editor, Starter Upload &amp; APIs</span><span data-lang-ja>ステージ 2：Google Cloud Shell Editor、スターターファイルのアップロード、API の有効化</span></h2>
+            <p class="lead-text"><span data-lang-en>Launch Cloud Shell Editor, upload the starter specification Markdown files, enable the 8 required Google Cloud APIs, and create your Cloud Storage Blackboard bucket.</span><span data-lang-ja>Cloud Shell Editor を起動し、スターター仕様書（Markdown ファイル）をアップロードして、必要な 8 つの Google Cloud API を有効化し、Cloud Storage の Blackboard バケットを作成します。</span></p>
           </div>
 
           <div class="content-card">
-            <h3>Part A: Access Cloud Shell Editor (<code>shell.cloud.google.com</code>), Open Terminal &amp; Upload Starter Files</h3>
+            <h3><span data-lang-en>Part A: Access Cloud Shell Editor (<code>shell.cloud.google.com</code>), Set Project ID, Create Python <code>venv</code> &amp; Upload Starter Files</span><span data-lang-ja>パート A：Cloud Shell Editor（<code>shell.cloud.google.com</code>）へのアクセス、プロジェクト ID の設定、Python <code>venv</code> の作成、スターターファイルのアップロード</span></h3>
             <ol class="step-list">
               <li class="step-item">
-                <p>Verify your project is selected in the <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, then open <a href="https://shell.cloud.google.com/" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor (<code>https://shell.cloud.google.com/</code>)</strong></a> (if Cloud Shell opens in terminal-only mode, click <strong>Open Editor</strong> in the top toolbar; see <a href="https://docs.cloud.google.com/shell/docs/launching-cloud-shell-editor" target="_blank" rel="noopener noreferrer">Launching Cloud Shell Editor documentation</a>).</p>
+                <p><span data-lang-en>Verify your project is selected in the <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, then open <a href="https://shell.cloud.google.com/" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor (<code>https://shell.cloud.google.com/</code>)</strong></a> (if Cloud Shell opens in terminal-only mode, click <strong>Open Editor</strong> in the top toolbar; see <a href="https://docs.cloud.google.com/shell/docs/launching-cloud-shell-editor" target="_blank" rel="noopener noreferrer">Launching Cloud Shell Editor documentation</a>).</span><span data-lang-ja><a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud コンソール</a>で対象プロジェクトが選択されていることを確認してから、<a href="https://shell.cloud.google.com/" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor（<code>https://shell.cloud.google.com/</code>）</strong></a>を開きます（ターミナルのみのモードで開いた場合は、上部ツールバーの <strong>Open Editor</strong>（エディタを開く）をクリックしてください。詳しくは <a href="https://docs.cloud.google.com/shell/docs/launching-cloud-shell-editor" target="_blank" rel="noopener noreferrer">Cloud Shell Editor の起動ドキュメント</a>を参照してください）。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step1_project.webp" data-zoom-caption="Verify your active project in the selector next to the Google Cloud logo">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step1_project.webp" data-zoom-caption="Verify your active project in the selector next to the Google Cloud logo" data-zoom-caption-ja="Google Cloud ロゴの横にあるセレクタで、現在のアクティブなプロジェクトを確認します">
                     <picture>
                       <source srcset="./images/shell_step1_project.webp" type="image/webp" width="732" height="282">
                       <img src="./images/shell_step1_project.png" alt="Project selector next to the Google Cloud logo in Cloud Console" width="732" height="282" loading="lazy">
                     </picture>
                   </button>
-                  <figcaption><span>Confirm your active project next to the Google Cloud logo</span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Confirm your active project next to the Google Cloud logo</span><span data-lang-ja>Google Cloud ロゴの横でアクティブなプロジェクトを確認</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </li>
 
               <li class="step-item">
-                <p>Open your home directory as the workspace root via <strong>File &gt; Open Folder...</strong> (keep your <code>/home/&lt;username&gt;/</code> path selected and click <strong>OK</strong>), then launch a terminal from the top menu bar via <strong>&#8943; &gt; Terminal &gt; New Terminal</strong>:</p>
+                <p><span data-lang-en>Open your home directory as the workspace root via <strong>File &gt; Open Folder...</strong> (keep your <code>/home/&lt;username&gt;/</code> path selected and click <strong>OK</strong>), then launch a terminal from the top menu bar via <strong>&#8943; &gt; Terminal &gt; New Terminal</strong>:</span><span data-lang-ja><strong>File &gt; Open Folder...</strong> からホームディレクトリをワークスペースのルートとして開きます（<code>/home/&lt;username&gt;/</code> のパスが選択されたまま <strong>OK</strong> をクリック）。続いて上部メニューバーの <strong>&#8943; &gt; Terminal &gt; New Terminal</strong> からターミナルを起動します。</span></p>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/open_terminal.gif" data-zoom-caption="Open https://shell.cloud.google.com/, select File > Open Folder... -> OK, then click ••• > Terminal > New Terminal">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/open_terminal.gif" data-zoom-caption="Open https://shell.cloud.google.com/, select File > Open Folder... -> OK, then click ••• > Terminal > New Terminal" data-zoom-caption-ja="https://shell.cloud.google.com/ を開き、File > Open Folder... -> OK を選択後、••• > Terminal > New Terminal をクリックします">
                     <img src="./images/open_terminal.gif" alt="Animated walkthrough showing opening https://shell.cloud.google.com/, selecting File > Open Folder... and clicking OK, then opening a terminal via ••• > Terminal > New Terminal" width="960" height="560" loading="lazy">
                   </button>
-                  <figcaption><span><strong>File &gt; Open Folder...</strong> &rarr; <strong>OK</strong>, then <strong>&#8943; &gt; Terminal &gt; New Terminal</strong></span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en><strong>File &gt; Open Folder...</strong> &rarr; <strong>OK</strong>, then <strong>&#8943; &gt; Terminal &gt; New Terminal</strong></span><span data-lang-ja><strong>File &gt; Open Folder...</strong> &rarr; <strong>OK</strong> の順に選択し、<strong>&#8943; &gt; Terminal &gt; New Terminal</strong> をクリック</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
 
                 <details class="inline-disclosure">
-                  <summary><span>Alternative: Click <code>Open Folder</code> directly in the Explorer sidebar</span></summary>
+                  <summary><span><span data-lang-en>Alternative: Click <code>Open Folder</code> directly in the Explorer sidebar</span><span data-lang-ja>別の方法：エクスプローラー サイドバーの <code>Open Folder</code> を直接クリック</span></span></summary>
                   <div class="disclosure-body">
-                    <p>You can also click the blue <strong>Open Folder</strong> button directly inside the left Explorer sidebar (click the File Explorer icon on the far left if hidden) and click <strong>OK</strong>:</p>
+                    <p><span data-lang-en>You can also click the blue <strong>Open Folder</strong> button directly inside the left Explorer sidebar (click the File Explorer icon on the far left if hidden) and click <strong>OK</strong>:</span><span data-lang-ja>左側のエクスプローラー サイドバー内にある青い <strong>Open Folder</strong> ボタンを直接クリックし（非表示の場合は左端のファイル エクスプローラー アイコンをクリック）、<strong>OK</strong> を押すことでも開けます。</span></p>
                     <div class="figures-pair">
                       <figure class="step-figure">
-                        <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step2_open_folder.webp" data-zoom-caption="Click [Open Folder] in the Cloud Shell Explorer sidebar">
+                        <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step2_open_folder.webp" data-zoom-caption="Click [Open Folder] in the Cloud Shell Explorer sidebar" data-zoom-caption-ja="Cloud Shell のエクスプローラー サイドバーで [Open Folder] をクリックします">
                           <picture>
                             <source srcset="./images/shell_step2_open_folder.webp" type="image/webp" width="544" height="128">
                             <img src="./images/shell_step2_open_folder.png" alt="Cloud Shell Editor Explorer showing the Open Folder button" width="544" height="128" loading="lazy">
                           </picture>
                         </button>
-                        <figcaption><span>Click <strong>Open Folder</strong></span><span>Click to zoom</span></figcaption>
+                        <figcaption><span><span data-lang-en>Click <strong>Open Folder</strong></span><span data-lang-ja><strong>Open Folder</strong> をクリック</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                       </figure>
                       <figure class="step-figure">
-                        <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step3_ok_home.webp" data-zoom-caption="Keep your home directory selected and click [OK]">
+                        <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step3_ok_home.webp" data-zoom-caption="Keep your home directory selected and click [OK]" data-zoom-caption-ja="ホームディレクトリを選択したまま [OK] をクリックします">
                           <picture>
                             <source srcset="./images/shell_step3_ok_home.webp" type="image/webp" width="710" height="114">
                             <img src="./images/shell_step3_ok_home.png" alt="Open Folder dialog with home directory selected and OK button" width="710" height="114" loading="lazy">
                           </picture>
                         </button>
-                        <figcaption><span>Keep home folder selected and click <strong>OK</strong></span><span>Click to zoom</span></figcaption>
+                        <figcaption><span><span data-lang-en>Keep home folder selected and click <strong>OK</strong></span><span data-lang-ja>ホームフォルダを選択したまま <strong>OK</strong> をクリック</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                       </figure>
                     </div>
                   </div>
@@ -533,14 +555,76 @@
               </li>
 
               <li class="step-item">
-                <p>In the newly opened Cloud Shell Terminal at the bottom, create a clean lab workspace folder:</p>
+                <p><span data-lang-en>You can check if the project is already authenticated using the following command in the Cloud Shell terminal.</span><span data-lang-ja>Cloud Shell ターミナルで次のコマンドを実行すると、すでに認証済みかどうかを確認できます。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Create Lab Workspace</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Check Authentication</span><span data-lang-ja>Cloud Shell ターミナル &bull; 認証状態の確認</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-auth-list" aria-label="Copy Check Authentication command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-auth-list" role="region" aria-label="Check Authentication" tabindex="0"><code>gcloud auth list</code></pre>
+                </div>
+
+                <p><span data-lang-en>If you can't remember your project ID, you can list all your project IDs with:</span><span data-lang-ja>プロジェクト ID がわからない場合は、次のコマンドで一覧を表示できます。</span></p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; List Project IDs</span><span data-lang-ja>Cloud Shell ターミナル &bull; プロジェクト ID 一覧の表示</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-projects-list" aria-label="Copy List Project IDs command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-projects-list" role="region" aria-label="List Project IDs" tabindex="0"><code>gcloud projects list</code></pre>
+                </div>
+
+                <p><span data-lang-en>Copy the project ID and use the following command to set it:</span><span data-lang-ja>プロジェクト ID をコピーし、次のコマンドで設定します。</span></p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Set Project ID</span><span data-lang-ja>Cloud Shell ターミナル &bull; プロジェクト ID の設定</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-set-project" aria-label="Copy Set Project ID command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-set-project" role="region" aria-label="Set Project ID" tabindex="0"><code>gcloud config set project <span data-project-token>&lt;YOUR_PROJECT_ID&gt;</span></code></pre>
+                </div>
+
+                <p><span data-lang-en>Run the following command in Cloud Shell to confirm your project:</span><span data-lang-ja>Cloud Shell で次のコマンドを実行して、設定されたプロジェクトを確認します。</span></p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Confirm Project ID</span><span data-lang-ja>Cloud Shell ターミナル &bull; プロジェクト ID の確認</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-confirm-project" aria-label="Copy Confirm Project ID command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-confirm-project" role="region" aria-label="Confirm Project ID" tabindex="0"><code>gcloud config list project</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p><span data-lang-en>In the Cloud Shell Terminal at the bottom, create a clean lab workspace folder:</span><span data-lang-ja>画面下部の Cloud Shell ターミナルで、ラボ用の新しいワークスペース フォルダを作成します。</span></p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Create Lab Workspace</span><span data-lang-ja>Cloud Shell ターミナル &bull; ラボ用ワークスペースの作成</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-mkdir" aria-label="Copy Create Lab Workspace command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
@@ -551,54 +635,106 @@ cd ~/aidojo-specengine</code></pre>
               </li>
 
               <li class="step-item">
-                <p>Download the two starter Markdown files if you have not already, then right-click your <code>aidojo-specengine</code> folder in the Cloud Shell Explorer sidebar and click <strong>Upload...</strong> to upload both files:</p>
+                <p><span data-lang-en>Go to your project folder and create the <code>.env</code> file:</span><span data-lang-ja>プロジェクト フォルダに移動し、<code>.env</code> ファイルを作成します。</span></p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Create .env File</span><span data-lang-ja>Cloud Shell ターミナル &bull; .env ファイルの作成</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-env" aria-label="Copy Create .env File command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-env" role="region" aria-label="Create .env File" tabindex="0"><code># Go to your project folder
+cd ~/aidojo-specengine
+
+# Create .env file
+cat &lt;&lt;EOF&gt;&gt; .env
+GOOGLE_GENAI_USE_VERTEXAI=1
+GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
+GOOGLE_CLOUD_LOCATION=us-central1
+EOF</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p><span data-lang-en>Install <code>uv</code> (if not already installed), navigate to the project directory, and create and activate a Python virtual environment:</span><span data-lang-ja><code>uv</code> をインストールし（未インストールの場合）、プロジェクト ディレクトリに移動して Python 仮想環境を作成・有効化します。</span></p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Create &amp; Activate Python Virtual Environment</span><span data-lang-ja>Cloud Shell ターミナル &bull; Python 仮想環境の作成と有効化</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-venv" aria-label="Copy Create and Activate Python Virtual Environment command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-venv" role="region" aria-label="Create and Activate Python Virtual Environment" tabindex="0"><code># Install uv if you do not have installed yet
+pip install uv
+
+# go to the project directory
+cd ~/aidojo-specengine
+
+# Create the virtual environment
+uv venv
+
+# use the newly created environment
+source .venv/bin/activate</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p><span data-lang-en>Download the two starter Markdown files if you have not already, then right-click your <code>aidojo-specengine</code> folder in the Cloud Shell Explorer sidebar and click <strong>Upload...</strong> to upload both files:</span><span data-lang-ja>まだダウンロードしていない場合は、以下の 2 つのスターター Markdown ファイルをダウンロードしてください。次に、Cloud Shell のエクスプローラー サイドバーで <code>aidojo-specengine</code> フォルダを右クリックし、<strong>Upload...</strong> を選択して両方のファイルをアップロードします。</span></p>
                 <div class="eyebrow-row">
-                  <button type="button" class="btn btn-sm btn-primary" data-download-file="template">1. Download ai_spec_template.md</button>
-                  <button type="button" class="btn btn-sm btn-primary" data-download-file="guideline">2. Download SpecEngine v2 Guideline .md</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="template"><span data-lang-en>1. Download ai_spec_template.md</span><span data-lang-ja>1. ai_spec_template.md をダウンロード</span></button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="guideline"><span data-lang-en>2. Download SpecEngine v2 Guideline .md</span><span data-lang-ja>2. SpecEngine v2 ガイドライン（.md）をダウンロード</span></button>
                 </div>
                 <figure class="step-figure">
-                  <button type="button" class="zoom-trigger" data-zoom-src="./images/upload_files.gif" data-zoom-caption="Right-click inside the Cloud Shell Editor Explorer sidebar and select Upload... to upload the starter Markdown files">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/upload_files.gif" data-zoom-caption="Right-click inside the Cloud Shell Editor Explorer sidebar and select Upload... to upload the starter Markdown files" data-zoom-caption-ja="Cloud Shell Editor のエクスプローラー サイドバー内を右クリックし、Upload... を選択してスターター Markdown ファイルをアップロードします">
                     <img src="./images/upload_files.gif" alt="Animated walkthrough showing right-clicking in Google Cloud Shell Editor Explorer and clicking Upload to add the Markdown specification files" width="960" height="560" loading="lazy">
                   </button>
-                  <figcaption><span>Right-click inside Cloud Shell Explorer &rarr; <strong>Upload...</strong></span><span>Click to zoom</span></figcaption>
+                  <figcaption><span><span data-lang-en>Right-click inside Cloud Shell Explorer &rarr; <strong>Upload...</strong></span><span data-lang-ja>Cloud Shell エクスプローラー内を右クリック &rarr; <strong>Upload...</strong></span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                 </figure>
               </li>
             </ol>
           </div>
 
           <div class="content-card">
-            <h3>Part B: Configure Project, Enable 8 APIs &amp; Create Your GCS Blackboard Bucket</h3>
+            <h3><span data-lang-en>Part B: Configure Project, Enable 8 APIs &amp; Create Your GCS Blackboard Bucket</span><span data-lang-ja>パート B：プロジェクトの設定、8 つの API の有効化、GCS Blackboard バケットの作成</span></h3>
 
             <div class="callout callout--warn">
-              <strong>Critical Cloud Shell Note (<code>GOOGLE_CLOUD_LOCATION=global</code>):</strong> Google Cloud Shell pre-exports <code>GOOGLE_CLOUD_LOCATION=us-central1</code> in the shell environment, which overrides <code>.env</code> and triggers <code>404 NOT_FOUND</code> errors on global Gemini models (<code>gemini-4-argon</code> and <code>gemini-nano-banana-2.1</code>). Always export <code>GOOGLE_CLOUD_LOCATION="global"</code> in your terminal!
+              <span data-lang-en><strong>Critical Cloud Shell Note (<code>GOOGLE_CLOUD_LOCATION=global</code>):</strong> Google Cloud Shell pre-exports <code>GOOGLE_CLOUD_LOCATION=us-central1</code> in the shell environment, which overrides <code>.env</code> and triggers <code>404 NOT_FOUND</code> errors on global Gemini models (<code>gemini-4-argon</code> and <code>gemini-nano-banana-2.1</code>). Always export <code>GOOGLE_CLOUD_LOCATION="global"</code> in your terminal!</span><span data-lang-ja><strong>Cloud Shell に関する重要な注意（<code>GOOGLE_CLOUD_LOCATION=global</code>）：</strong>Google Cloud Shell では、シェル環境に <code>GOOGLE_CLOUD_LOCATION=us-central1</code> があらかじめエクスポートされています。これにより <code>.env</code> の設定が上書きされ、グローバル Gemini モデル（<code>gemini-4-argon</code> および <code>gemini-nano-banana-2.1</code>）で <code>404 NOT_FOUND</code> エラーが発生します。ターミナルでは必ず <code>GOOGLE_CLOUD_LOCATION="global"</code> をエクスポートしてください。</span>
             </div>
 
             <div class="param-box">
               <div>
-                <strong>Choose a globally unique Cloud Storage bucket name (auto-updates commands below):</strong>
+                <strong><span data-lang-en>Choose a globally unique Cloud Storage bucket name (auto-updates commands below):</span><span data-lang-ja>グローバルに一意な Cloud Storage バケット名を入力してください（以下のコマンドが自動更新されます）：</span></strong>
               </div>
               <div class="param-grid">
                 <div class="param-field">
-                  <label for="s2-project-id">GCP Project ID</label>
-                  <input type="text" id="s2-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" spellcheck="false">
+                  <label for="s2-project-id"><span data-lang-en>GCP Project ID</span><span data-lang-ja>GCP プロジェクト ID</span></label>
+                  <input type="text" id="s2-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" data-placeholder-en="e.g. specengine-lab-123" data-placeholder-ja="例: specengine-lab-123" spellcheck="false">
                 </div>
                 <div class="param-field">
-                  <label for="s2-bucket-name">GCS Bucket Name</label>
-                  <input type="text" id="s2-bucket-name" class="text-input" data-bucket-input placeholder="e.g. specengine-lab-123-specs" spellcheck="false">
+                  <label for="s2-bucket-name"><span data-lang-en>GCS Bucket Name</span><span data-lang-ja>GCS バケット名</span></label>
+                  <input type="text" id="s2-bucket-name" class="text-input" data-bucket-input placeholder="e.g. specengine-lab-123-specs" data-placeholder-en="e.g. specengine-lab-123-specs" data-placeholder-ja="例: specengine-lab-123-specs" spellcheck="false">
                 </div>
               </div>
             </div>
 
             <ol class="step-list">
               <li class="step-item">
-                <p>Bind your active Google Cloud project and force <code>GOOGLE_CLOUD_LOCATION="global"</code>:</p>
+                <p><span data-lang-en>Bind your active Google Cloud project and force <code>GOOGLE_CLOUD_LOCATION="global"</code>:</span><span data-lang-ja>アクティブな Google Cloud プロジェクトを設定し、<code>GOOGLE_CLOUD_LOCATION="global"</code> を明示的に指定します。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Set Project &amp; Global Location</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Set Project &amp; Global Location</span><span data-lang-ja>Cloud Shell ターミナル &bull; プロジェクトとグローバル ロケーションの設定</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-project" aria-label="Copy Set Project and Global Location command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
@@ -611,14 +747,14 @@ gcloud config set run/region us-central1</code></pre>
               </li>
 
               <li class="step-item">
-                <p>Enable the 8 Google Cloud APIs required for Vertex AI models &amp; Search grounding, Cloud Storage Blackboard, observability, and container builds (~1 minute):</p>
+                <p><span data-lang-en>Enable the 8 Google Cloud APIs required for Vertex AI models &amp; Search grounding, Cloud Storage Blackboard, observability, and container builds (~1 minute):</span><span data-lang-ja>Vertex AI モデルおよび Google 検索グラウンディング、Cloud Storage Blackboard、オブザーバビリティ、コンテナビルドに必要な 8 つの Google Cloud API を有効化します（所要時間：約 1 分）。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Enable Required Google Cloud APIs</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Enable Required Google Cloud APIs</span><span data-lang-ja>Cloud Shell ターミナル &bull; 必要な Google Cloud API の有効化</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-apis" aria-label="Copy Enable Required Google Cloud APIs command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
@@ -636,14 +772,14 @@ gcloud config set run/region us-central1</code></pre>
               </li>
 
               <li class="step-item">
-                <p>Create your session-scoped Google Cloud Storage (<code>GA</code>) Blackboard bucket and verify starter files are in place:</p>
+                <p><span data-lang-en>Create your session-scoped Google Cloud Storage (<code>GA</code>) Blackboard bucket and verify starter files are in place:</span><span data-lang-ja>セッションスコープの Google Cloud Storage（<code>GA</code>）Blackboard バケットを作成し、スターターファイルが配置されていることを確認します。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Create GCS Bucket &amp; Verify Workspace</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Create GCS Bucket &amp; Verify Workspace</span><span data-lang-ja>Cloud Shell ターミナル &bull; GCS バケットの作成とワークスペースの確認</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-bucket" aria-label="Copy Create GCS Bucket command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
@@ -660,16 +796,16 @@ ls -la ~/aidojo-specengine</code></pre>
 
           <div class="stage-footer-card" role="region" aria-label="Stage 2 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald">STAGE 2 CHECKLIST</span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-2" aria-pressed="false">Mark Stage 2 Complete</button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STAGE 2 CHECKLIST</span><span data-lang-ja>ステージ 2 チェックリスト</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-2" aria-pressed="false"><span data-lang-en>Mark Stage 2 Complete</span><span data-lang-ja>ステージ 2 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li>Opened Cloud Shell Editor and uploaded <code>ai_spec_template.md</code> and <code>SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md</code> into <code>~/aidojo-specengine</code>.</li>
-              <li>Exported <code>GOOGLE_CLOUD_LOCATION="global"</code>, enabled all 8 Google Cloud APIs, and created <code>gs://&lt;YOUR_BUCKET_NAME&gt;</code>.</li>
+              <li><span data-lang-en>Opened Cloud Shell Editor, verified authentication and set your active project ID, created and activated the Python virtual environment (<code>.venv</code>), and uploaded <code>ai_spec_template.md</code> and <code>SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md</code> into <code>~/aidojo-specengine</code>.</span><span data-lang-ja>Cloud Shell Editor を開き、認証の確認とアクティブなプロジェクト ID の設定を行い、Python 仮想環境（<code>.venv</code>）を作成・有効化して、<code>ai_spec_template.md</code> と <code>SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md</code> を <code>~/aidojo-specengine</code> にアップロードしました。</span></li>
+              <li><span data-lang-en>Exported <code>GOOGLE_CLOUD_LOCATION="global"</code>, enabled all 8 Google Cloud APIs, and created <code>gs://&lt;YOUR_BUCKET_NAME&gt;</code>.</span><span data-lang-ja><code>GOOGLE_CLOUD_LOCATION="global"</code> をエクスポートし、8 つすべての Google Cloud API を有効化して、<code>gs://&lt;YOUR_BUCKET_NAME&gt;</code> を作成しました。</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#stage-1" class="btn btn-ghost">&larr; Stage 1</a>
-              <a href="#stage-3" class="btn btn-primary" data-auto-complete-stage="stage-2">Complete &amp; Next: Stage 3 &rarr;</a>
+              <a href="#stage-1" class="btn btn-ghost"><span data-lang-en>&larr; Stage 1</span><span data-lang-ja>&larr; ステージ 1</span></a>
+              <a href="#stage-3" class="btn btn-primary" data-auto-complete-stage="stage-2"><span data-lang-en>Complete &amp; Next: Stage 3 &rarr;</span><span data-lang-ja>完了して次へ：ステージ 3 &rarr;</span></a>
             </div>
           </div>
         </section>
@@ -680,190 +816,155 @@ ls -la ~/aidojo-specengine</code></pre>
         <section id="stage-3" class="guide-stage" data-stage="stage-3" aria-labelledby="stage-3-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">STAGE 3 / 6</span>
-              <span class="eyebrow eyebrow--amber">PREPARATION &bull; ~5 MIN</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 3 / 6</span><span data-lang-ja>ステージ 3 / 6</span></span>
+              <span class="eyebrow eyebrow--amber"><span data-lang-en>PREPARATION &bull; ~5 MIN</span><span data-lang-ja>準備 &bull; 約 5 分</span></span>
             </div>
-            <h2 id="stage-3-heading" tabindex="-1">Stage 3: Antigravity CLI (<code>agy</code>), <code>agents-cli</code> &amp; Lab Skill Setup</h2>
-            <p class="lead-text">Install <code>uv</code>, set up <code>google-agents-cli</code> and the reusable <code>specengine-v2-builder</code> Agent Skill, authenticate Application Default Credentials (ADC), and launch <code>agy</code>.</p>
+            <h2 id="stage-3-heading" tabindex="-1"><span data-lang-en>Stage 3: Antigravity CLI (<code>agy</code>), <code>agents-cli</code> &amp; Lab Skill Setup</span><span data-lang-ja>ステージ 3：Antigravity CLI（<code>agy</code>）、<code>agents-cli</code>、ラボ用スキルのセットアップ</span></h2>
+            <p class="lead-text"><span data-lang-en>Set up <code>google-agents-cli</code> and the reusable <code>specengine-v2-builder</code> Agent Skill, then launch <code>agy</code>.</span><span data-lang-ja><code>google-agents-cli</code> と再利用可能な <code>specengine-v2-builder</code> エージェントスキルをセットアップし、<code>agy</code> を起動します。</span></p>
           </div>
 
           <figure class="nb-illustration">
-            <button type="button" class="zoom-trigger" data-zoom-src="./images/nb_cloud_cli_setup.webp" data-zoom-caption="Cloud Environment Pipeline: Verified Credit & Project -> Configured APIs & Skills -> Antigravity CLI (agy)">
+            <button type="button" class="zoom-trigger" data-zoom-src="./images/nb_cloud_cli_setup.webp" data-zoom-caption="Cloud Environment Pipeline: Verified Credit & Project -> Configured APIs & Skills -> Antigravity CLI (agy)" data-zoom-caption-ja="クラウド環境パイプライン：検証済みクレジットとプロジェクト -> 設定済み API とスキル -> Antigravity CLI (agy)">
               <picture>
                 <source srcset="./images/nb_cloud_cli_setup.webp" type="image/webp" width="1280" height="714">
                 <img src="./images/nb_cloud_cli_setup.png" alt="Editorial illustration showing cloud credentials, configuration switches, and an interactive CLI terminal" width="1280" height="714" loading="lazy">
               </picture>
             </button>
             <figcaption>
-              <span>Cloud CLI Setup: Verified Project &rarr; Installed Agent Skills &rarr; Interactive <code>agy</code> Session</span>
-              <span>Click to zoom</span>
+              <span><span data-lang-en>Cloud CLI Setup: Verified Project &rarr; Installed Agent Skills &rarr; Interactive <code>agy</code> Session</span><span data-lang-ja>Cloud CLI セットアップ：検証済みプロジェクト &rarr; インストール済みエージェントスキル &rarr; 対話型 <code>agy</code> セッション</span></span>
+              <span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span>
             </figcaption>
           </figure>
 
           <div class="content-card">
-            <h3>Part A: Install <code>uv</code>, <code>google-agents-cli</code> &amp; the Lab Builder Skill</h3>
+            <h3><span data-lang-en>Part A: Install <code>google-agents-cli</code> &amp; the Lab AI Skills</span><span data-lang-ja>パート A：<code>google-agents-cli</code> とラボ用 AI スキルのインストール</span></h3>
             <p class="lead-text">
-              Set up <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>) and <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> so <code>agy</code> knows both the ADK lifecycle and every SpecEngine guardrail.
+              <span data-lang-en>Set up <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>) and <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> so <code>agy</code> knows both the ADK lifecycle and every SpecEngine guardrail.</span><span data-lang-ja><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI（<code>agents-cli</code>）</a>（<code>Public Preview</code>）と <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> をセットアップし、<code>agy</code> が ADK のライフサイクルと SpecEngine のすべてのガードレールを認識できるようにします。</span>
             </p>
 
             <ol class="step-list">
               <li class="step-item">
-                <p>Install <code>uv</code> and <code>google-agents-cli</code>, then register the Agents CLI skills for Antigravity:</p>
+                <p><span data-lang-en>Install <code>google-agents-cli</code> (using the pre-installed <code>uv</code> tool) and register the Agents CLI skills for Antigravity:</span><span data-lang-ja>プリインストール済みの <code>uv</code> ツールを使って <code>google-agents-cli</code> をインストールし、Antigravity 向けに Agents CLI のスキルを登録します。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Install uv &amp; google-agents-cli</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Install google-agents-cli</span><span data-lang-ja>Cloud Shell ターミナル &bull; google-agents-cli のインストール</span></span>
                     <span class="copy">
-                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-tools" aria-label="Copy Install uv and google-agents-cli command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-tools" aria-label="Copy Install google-agents-cli command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
                   </div>
-                  <pre id="cmd-s3-tools" role="region" aria-label="Install uv and google-agents-cli" tabindex="0"><code># Install uv if not already present
-command -v uv &gt;/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-
-# Install google-agents-cli and register its built-in ADK skills
+                  <pre id="cmd-s3-tools" role="region" aria-label="Install google-agents-cli" tabindex="0"><code># Install google-agents-cli and register its built-in ADK skills
 uv tool install "google-agents-cli~=1.7.0"
-uvx google-agents-cli setup
-
-# Verify CLI versions
-agents-cli info
-agy --version</code></pre>
+uvx google-agents-cli setup</code></pre>
                 </div>
               </li>
 
               <li class="step-item">
-                <p>Install the <strong><code>specengine-v2-builder</code></strong> skill from the GitHub repository shared by your instructor so <code>agy</code> automatically avoids Cloud Shell region, Protobuf, and linter pitfalls:</p>
+                <p><span data-lang-en>Install the lab AI skills (including <strong><code>specengine-v2-builder</code></strong>) from the <a href="https://github.com/haren-bh/harenblogs/tree/main/handsonlabs/aidojo/2026/S3/lab1specbasedagent/skills" target="_blank" rel="noopener noreferrer"><strong>lab skills folder on GitHub</strong></a> so <code>agy</code> automatically avoids Cloud Shell region, Protobuf, and linter pitfalls:</span><span data-lang-ja><a href="https://github.com/haren-bh/harenblogs/tree/main/handsonlabs/aidojo/2026/S3/lab1specbasedagent/skills" target="_blank" rel="noopener noreferrer"><strong>GitHub のラボ用スキルフォルダ</strong></a>からラボ用 AI スキル（<strong><code>specengine-v2-builder</code></strong> を含む）をインストールし、Cloud Shell のリージョン、Protobuf、リンターに関する落とし穴を <code>agy</code> が自動で回避できるようにします。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Install specengine-v2-builder Skill</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Install Lab AI Skills</span><span data-lang-ja>Cloud Shell ターミナル &bull; ラボ用 AI スキルのインストール</span></span>
                     <span class="copy">
-                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-skill" aria-label="Copy Install specengine-v2-builder Skill command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-skill" aria-label="Copy Install Lab AI Skills command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
                   </div>
-                  <pre id="cmd-s3-skill" role="region" aria-label="Install specengine-v2-builder Skill" tabindex="0"><code># Replace &lt;OWNER&gt;/&lt;REPO&gt; with the repository shared by your instructor
-npx skills add &lt;OWNER&gt;/&lt;REPO&gt; --skill specengine-v2-builder -g -y</code></pre>
+                  <pre id="cmd-s3-skill" role="region" aria-label="Install Lab AI Skills" tabindex="0"><code>npx skills add https://github.com/haren-bh/harenblogs/tree/main/handsonlabs/aidojo/2026/S3/lab1specbasedagent/skills --agent antigravity -g -y</code></pre>
                 </div>
               </li>
             </ol>
           </div>
 
           <div class="content-card">
-            <h3>Part B: Authenticate ADC &amp; Launch Antigravity CLI (<code>agy</code>)</h3>
+            <h3><span data-lang-en>Part B: Launch Antigravity CLI (<code>agy</code>)</span><span data-lang-ja>パート B：Antigravity CLI（<code>agy</code>）の起動</span></h3>
             <ol class="step-list">
               <li class="step-item">
-                <p>Authenticate Application Default Credentials (ADC) so ADK, Vertex AI, and Cloud Storage clients can access your project:</p>
+                <p><span data-lang-en>Enlarge your bottom terminal panel so the interactive setup screens display cleanly, then launch <a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>) inside <code>~/aidojo-specengine</code>:</span><span data-lang-ja>対話型セットアップ画面が見やすく表示されるよう下部のターミナルパネルを広げ、<code>~/aidojo-specengine</code> 内で <a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI（<code>agy</code>）</a>（<code>Public Preview</code>）を起動します。</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Authenticate Application Default Credentials</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Launch agy</span><span data-lang-ja>Cloud Shell ターミナル &bull; agy の起動</span></span>
                     <span class="copy">
-                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-adc" aria-label="Copy Authenticate Application Default Credentials command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-agy" aria-label="Copy Launch agy command">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
                   </div>
-                  <pre id="cmd-s3-adc" role="region" aria-label="Authenticate Application Default Credentials" tabindex="0"><code>gcloud auth application-default login</code></pre>
-                </div>
-              </li>
-
-              <li class="step-item">
-                <p>Enlarge your bottom terminal panel so the interactive setup screens display cleanly, then bind ADC quota and launch <a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>) inside <code>~/aidojo-specengine</code>:</p>
-                <div class="cmd-card">
-                  <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Configure ADC Quota &amp; Launch agy</span>
-                    <span class="copy">
-                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-agy" aria-label="Copy Configure ADC Quota and Launch agy command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
-                      </button>
-                      <span class="tip" role="status"></span>
-                    </span>
-                  </div>
-                  <pre id="cmd-s3-agy" role="region" aria-label="Configure ADC Quota and Launch agy" tabindex="0"><code>cd ~/aidojo-specengine
+                  <pre id="cmd-s3-agy" role="region" aria-label="Launch agy" tabindex="0"><code>cd ~/aidojo-specengine
 export AGY_ADC_AUTH=true
-export CLOUDSDK_CORE_PROJECT=$(gcloud config get project)
-export GOOGLE_CLOUD_QUOTA_PROJECT=$(gcloud config get project)
-export GOOGLE_CLOUD_LOCATION="global"
 agy</code></pre>
                 </div>
               </li>
 
               <li class="step-item">
-                <p>On first launch: (1) choose a terminal color theme and press <strong>Enter</strong>, (2) accept the Terms of Service, (3) choose <strong>Yes, I trust this folder</strong> and press <strong>Enter</strong>, and (4) confirm <code>agy</code> is ready in <code>~/aidojo-specengine</code>.</p>
-              </li>
-            </ol>
-
-            <details class="inline-disclosure">
-              <summary>View First-Launch Onboarding Screens (4 Steps)</summary>
-              <div class="disclosure-body">
+                <p><span data-lang-en>On first launch: (1) choose a terminal color theme and press <strong>Enter</strong>, (2) accept the Terms of Service, (3) choose <strong>Yes, I trust this folder</strong> and press <strong>Enter</strong>, and (4) confirm <code>agy</code> is ready in <code>~/aidojo-specengine</code>.</span><span data-lang-ja>初回起動時に、（1）ターミナルのカラーテーマを選んで <strong>Enter</strong> キーを押し、（2）利用規約（Terms of Service）に同意し、（3）<strong>Yes, I trust this folder</strong> を選んで <strong>Enter</strong> キーを押し、（4）<code>~/aidojo-specengine</code> で <code>agy</code> が待機状態になったことを確認します。</span></p>
                 <div class="figures-pair">
                   <figure class="step-figure">
-                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step1_theme.webp" data-zoom-caption="1. Select a terminal color theme and press Enter">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step1_theme.webp" data-zoom-caption="1. Select a terminal color theme and press Enter" data-zoom-caption-ja="1. ターミナルのカラーテーマを選択して Enter キーを押します">
                       <picture>
                         <source srcset="./images/agy_step1_theme.webp" type="image/webp" width="1219" height="855">
                         <img src="./images/agy_step1_theme.png" alt="Antigravity CLI first-run screen asking to select a color theme" width="1219" height="855" loading="lazy">
                       </picture>
                     </button>
-                    <figcaption><span>1. Select a color theme</span><span>Click to zoom</span></figcaption>
+                    <figcaption><span><span data-lang-en>1. Select a color theme</span><span data-lang-ja>1. カラーテーマを選択</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                   </figure>
                   <figure class="step-figure">
-                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step2_tos.webp" data-zoom-caption="2. Accept the Terms of Service">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step2_tos.webp" data-zoom-caption="2. Accept the Terms of Service" data-zoom-caption-ja="2. 利用規約（Terms of Service）に同意します">
                       <picture>
                         <source srcset="./images/agy_step2_tos.webp" type="image/webp" width="1348" height="730">
                         <img src="./images/agy_step2_tos.png" alt="Antigravity CLI Terms of Service acceptance prompt" width="1348" height="730" loading="lazy">
                       </picture>
                     </button>
-                    <figcaption><span>2. Accept Terms of Service</span><span>Click to zoom</span></figcaption>
+                    <figcaption><span><span data-lang-en>2. Accept Terms of Service</span><span data-lang-ja>2. 利用規約に同意</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                   </figure>
                 </div>
-                <div class="figures-pair">
+                <div class="figures-pair" style="margin-top:0.95rem;">
                   <figure class="step-figure">
-                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step3_trust.webp" data-zoom-caption="3. Select Yes, I trust this folder">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step3_trust.webp" data-zoom-caption="3. Select Yes, I trust this folder" data-zoom-caption-ja="3. 「Yes, I trust this folder」を選択します">
                       <picture>
                         <source srcset="./images/agy_step3_trust.webp" type="image/webp" width="1028" height="431">
                         <img src="./images/agy_step3_trust.png" alt="Antigravity CLI folder trust prompt highlighting Yes, I trust this folder" width="1028" height="431" loading="lazy">
                       </picture>
                     </button>
-                    <figcaption><span>3. Select <strong>Yes, I trust this folder</strong></span><span>Click to zoom</span></figcaption>
+                    <figcaption><span><span data-lang-en>3. Select <strong>Yes, I trust this folder</strong></span><span data-lang-ja>3. <strong>Yes, I trust this folder</strong> を選択</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                   </figure>
                   <figure class="step-figure">
-                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step4_ready.webp" data-zoom-caption="4. Antigravity CLI ready prompt connected via ADC">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step4_ready.webp" data-zoom-caption="4. Antigravity CLI ready prompt connected via ADC" data-zoom-caption-ja="4. ADC 経由で接続された Antigravity CLI の待機プロンプト">
                       <picture>
                         <source srcset="./images/agy_step4_ready.webp" type="image/webp" width="753" height="306">
                         <img src="./images/agy_step4_ready.png" alt="Antigravity CLI interactive prompt connected to the Google Cloud project" width="753" height="306" loading="lazy">
                       </picture>
                     </button>
-                    <figcaption><span>4. Ready prompt connected via ADC</span><span>Click to zoom</span></figcaption>
+                    <figcaption><span><span data-lang-en>4. Ready prompt connected via ADC</span><span data-lang-ja>4. ADC 経由で接続された待機プロンプト</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
                   </figure>
                 </div>
-              </div>
-            </details>
+              </li>
+            </ol>
 
             <div class="callout callout--tip">
-              <strong>Antigravity CLI Shortcuts:</strong> Press <code>Shift+Tab</code> to auto-approve file edits so you only confirm shell commands. Run <code>/model</code> to inspect or switch models, and if you exit with <code>/quit</code>, run <code>agy --resume</code> to pick up right where you left off.
+              <span data-lang-en><strong>Antigravity CLI Shortcuts:</strong> Press <code>Shift+Tab</code> to auto-approve file edits so you only confirm shell commands. Run <code>/model</code> to inspect or switch models, and if you exit with <code>/quit</code>, run <code>agy --resume</code> to pick up right where you left off.</span><span data-lang-ja><strong>Antigravity CLI のショートカット：</strong><code>Shift+Tab</code> を押すとファイル編集が自動承認され、シェルコマンドのみを確認すればよくなります。モデルの確認や切り替えには <code>/model</code> を実行します。また、<code>/quit</code> で終了した場合は、<code>agy --resume</code> を実行すると前回の続きから再開できます。</span>
             </div>
           </div>
 
           <div class="stage-footer-card" role="region" aria-label="Stage 3 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald">STAGE 3 CHECKLIST</span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-3" aria-pressed="false">Mark Stage 3 Complete</button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STAGE 3 CHECKLIST</span><span data-lang-ja>ステージ 3 チェックリスト</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-3" aria-pressed="false"><span data-lang-en>Mark Stage 3 Complete</span><span data-lang-ja>ステージ 3 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li>Installed <code>uv</code>, <code>google-agents-cli</code>, and the <code>specengine-v2-builder</code> skill.</li>
-              <li>Authenticated ADC and launched <code>agy</code> inside <code>~/aidojo-specengine</code>.</li>
+              <li><span data-lang-en>Installed <code>google-agents-cli</code> and the lab AI skills.</span><span data-lang-ja><code>google-agents-cli</code> とラボ用 AI スキルをインストールしました。</span></li>
+              <li><span data-lang-en>Launched <code>agy</code> inside <code>~/aidojo-specengine</code>.</span><span data-lang-ja><code>~/aidojo-specengine</code> 内で <code>agy</code> を起動しました。</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#stage-2" class="btn btn-ghost">&larr; Stage 2</a>
-              <a href="#stage-4" class="btn btn-primary" data-auto-complete-stage="stage-3">Complete &amp; Next: Stage 4 &rarr;</a>
+              <a href="#stage-2" class="btn btn-ghost"><span data-lang-en>&larr; Stage 2</span><span data-lang-ja>&larr; ステージ 2</span></a>
+              <a href="#stage-4" class="btn btn-primary" data-auto-complete-stage="stage-3"><span data-lang-en>Complete &amp; Next: Stage 4 &rarr;</span><span data-lang-ja>完了して次へ：ステージ 4 &rarr;</span></a>
             </div>
           </div>
         </section>
@@ -874,59 +975,59 @@ agy</code></pre>
         <section id="stage-4" class="guide-stage" data-stage="stage-4" aria-labelledby="stage-4-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">STAGE 4 / 6</span>
-              <span class="eyebrow eyebrow--blue">SPEC-DRIVEN BUILD &bull; ~15 MIN</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 4 / 6</span><span data-lang-ja>ステージ 4 / 6</span></span>
+              <span class="eyebrow eyebrow--blue"><span data-lang-en>SPEC-DRIVEN BUILD &bull; ~15 MIN</span><span data-lang-ja>仕様駆動ビルド &bull; 約 15 分</span></span>
             </div>
-            <h2 id="stage-4-heading" tabindex="-1">Stage 4: Build SpecEngine</h2>
-            <p class="lead-text">Review how SpecEngine is structured, then send a single prompt to <code>agy</code> to scaffold, implement, unit-test, and lint the complete <code>specengine/</code> ADK project.</p>
+            <h2 id="stage-4-heading" tabindex="-1"><span data-lang-en>Stage 4: Build SpecEngine</span><span data-lang-ja>ステージ 4：SpecEngine の構築</span></h2>
+            <p class="lead-text"><span data-lang-en>Review how SpecEngine is structured, then send a single prompt to <code>agy</code> to scaffold, implement, unit-test, and lint the complete <code>specengine/</code> ADK project.</span><span data-lang-ja>SpecEngine の構成を確認したうえで、<code>agy</code> にプロンプトを 1 つ送信し、完全な <code>specengine/</code> ADK プロジェクトの雛形作成（スキャフォールディング）、実装、単体テスト、およびリンティングを一括で実行します。</span></p>
           </div>
 
           <div class="content-card">
-            <h3>Part A: Agent Architecture Overview</h3>
+            <h3><span data-lang-en>Part A: Agent Architecture Overview</span><span data-lang-ja>パート A：エージェントアーキテクチャの概要</span></h3>
             <p class="lead-text">
-              SpecEngine is structured as a single front-door orchestrator backed by a sequential pipeline of three verification loops (each capped at 3 iterations). Every agent reads and writes shared artifacts through a session-scoped Google Cloud Storage (GCS) Blackboard:
+              <span data-lang-en>SpecEngine is structured as a single front-door orchestrator backed by a sequential pipeline of three verification loops (each capped at 3 iterations). Every agent reads and writes shared artifacts through a session-scoped Google Cloud Storage (GCS) Blackboard:</span><span data-lang-ja>SpecEngine は、単一の窓口オーケストレーターの背後に、3 つの検証ループ（各最大 3 反復）からなる逐次パイプラインを備えた構造になっています。各エージェントは、セッション単位の Google Cloud Storage（GCS）ブラックボードを介して共有アーティファクトを読み書きします。</span>
             </p>
             <ul class="simple-bullets">
-              <li><strong><code>RootAgent</code> (Orchestrator):</strong> Receives user requests, declines non-spec questions immediately, resolves your session GCS bucket, and tracks run progress in <code>manifest.json</code>.</li>
-              <li><strong><code>DataGroundingLoop</code> (Research &amp; Verification):</strong> Checks past specs in GCS, extracts user-provided URLs or PDFs, runs live Google Searches (capped at 50), and verifies findings before drafting begins.</li>
-              <li><strong><code>SpecCreatorAgent</code> (Draft &amp; Review):</strong> Drafts the 6-section Markdown specification with <code>SpecAuthor</code>, runs 8 automated syntax checks with <code>SpecLinter</code>, and scores quality against a 100-point rubric (passing at <code>&ge; 85/100</code>).</li>
-              <li><strong><code>SpecPublisher</code> (Diagrams &amp; PDF):</strong> Renders architecture diagrams into PNG images using <code>gemini-nano-banana-2.1</code>, compiles a styled PDF, and verifies the final deliverables in GCS.</li>
+              <li><span data-lang-en><strong><code>RootAgent</code> (Orchestrator):</strong> Receives user requests, declines non-spec questions immediately, resolves your session GCS bucket, and tracks run progress in <code>manifest.json</code>.</span><span data-lang-ja><strong><code>RootAgent</code>（オーケストレーター）：</strong>ユーザーからのリクエストを受け取り、仕様作成以外の質問はその場で丁寧に断ります。また、セッション用の GCS バケットを特定し、<code>manifest.json</code> で実行の進捗を追跡します。</span></li>
+              <li><span data-lang-en><strong><code>DataGroundingLoop</code> (Research &amp; Verification):</strong> Checks past specs in GCS, extracts user-provided URLs or PDFs, runs live Google Searches (capped at 50), and verifies findings before drafting begins.</span><span data-lang-ja><strong><code>DataGroundingLoop</code>（調査・検証）：</strong>GCS 上の過去の仕様書を確認し、ユーザーが提供した URL や PDF から情報を抽出し、リアルタイムの Google 検索（上限 50 回）を実行して、ドラフト作成前に調査結果を検証します。</span></li>
+              <li><span data-lang-en><strong><code>SpecCreatorAgent</code> (Draft &amp; Review):</strong> Drafts the 6-section Markdown specification with <code>SpecAuthor</code>, runs 8 automated syntax checks with <code>SpecLinter</code>, and scores quality against a 100-point rubric (passing at <code>&ge; 85/100</code>).</span><span data-lang-ja><strong><code>SpecCreatorAgent</code>（ドラフト作成・レビュー）：</strong><code>SpecAuthor</code> で 6 セクション構成の Markdown 仕様書を作成し、<code>SpecLinter</code> で 8 種類の自動構文チェックを実行したうえで、100 点満点のルーブリックで品質を採点します（合格基準：<code>&ge; 85/100</code>）。</span></li>
+              <li><span data-lang-en><strong><code>SpecPublisher</code> (Diagrams &amp; PDF):</strong> Renders architecture diagrams into PNG images using <code>gemini-nano-banana-2.1</code>, compiles a styled PDF, and verifies the final deliverables in GCS.</span><span data-lang-ja><strong><code>SpecPublisher</code>（図表・PDF 出力）：</strong><code>gemini-nano-banana-2.1</code> を用いてアーキテクチャ図を PNG 画像としてレンダリングし、スタイル付きの PDF を生成して、GCS 上の最終成果物を検証します。</span></li>
             </ul>
 
             <figure class="nb-illustration">
-              <button type="button" class="zoom-trigger" data-zoom-src="./images/spec_hierarchy.webp" data-zoom-caption="Figure 1: SpecEngine Agent Hierarchy showing RootAgent, Sequential Pipeline, and the 3 bounded verification loops">
+              <button type="button" class="zoom-trigger" data-zoom-src="./images/spec_hierarchy.webp" data-zoom-caption="Figure 1: SpecEngine Agent Hierarchy showing RootAgent, Sequential Pipeline, and the 3 bounded verification loops" data-zoom-caption-ja="図 1：RootAgent、逐次パイプライン、および 3 つの上限付き検証ループを示す SpecEngine エージェント階層">
                 <picture>
                   <source srcset="./images/spec_hierarchy.webp" type="image/webp" width="2480" height="1200">
                   <img src="./images/spec_hierarchy.png" alt="SpecEngine agent hierarchy tree showing RootAgent, DataGroundingLoop, SpecCreatorAgent, and SpecPublisher" width="2480" height="1200" loading="lazy">
                 </picture>
               </button>
-              <figcaption><span>Figure 1: Agent Hierarchy &amp; 3 Verification Loops</span><span>Click to zoom</span></figcaption>
+              <figcaption><span><span data-lang-en>Figure 1: Agent Hierarchy &amp; 3 Verification Loops</span><span data-lang-ja>図 1：エージェント階層と 3 つの検証ループ</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
             </figure>
 
             <figure class="nb-illustration">
-              <button type="button" class="zoom-trigger" data-zoom-src="./images/spec_workflow.webp" data-zoom-caption="Figure 2: End-to-end runtime workflow and Session GCS Blackboard reads/writes across all stages">
+              <button type="button" class="zoom-trigger" data-zoom-src="./images/spec_workflow.webp" data-zoom-caption="Figure 2: End-to-end runtime workflow and Session GCS Blackboard reads/writes across all stages" data-zoom-caption-ja="図 2：全ステージを通じたエンドツーエンドの実行ワークフローとセッション GCS ブラックボードの読み書き">
                 <picture>
                   <source srcset="./images/spec_workflow.webp" type="image/webp" width="2400" height="2140">
                   <img src="./images/spec_workflow.png" alt="Runtime workflow flowchart showing scope gate, enrichment, rubric verification, PDF publishing, and GCS Blackboard" width="2400" height="2140" loading="lazy">
                 </picture>
               </button>
-              <figcaption><span>Figure 2: End-to-End Runtime Workflow &amp; GCS Blackboard</span><span>Click to zoom</span></figcaption>
+              <figcaption><span><span data-lang-en>Figure 2: End-to-End Runtime Workflow &amp; GCS Blackboard</span><span data-lang-ja>図 2：エンドツーエンドの実行ワークフローと GCS ブラックボード</span></span><span><span data-lang-en>Click to zoom</span><span data-lang-ja>クリックで拡大</span></span></figcaption>
             </figure>
           </div>
 
           <div class="content-card">
-            <h3>Part B: Prompt <code>agy</code> to Scaffold &amp; Build SpecEngine</h3>
+            <h3><span data-lang-en>Part B: Prompt <code>agy</code> to Scaffold &amp; Build SpecEngine</span><span data-lang-ja>パート B：<code>agy</code> にプロンプトを送って SpecEngine を構築する</span></h3>
             <p class="lead-text">
-              Enter your <strong>GCP Project ID</strong> and <strong>GCS Bucket Name</strong> in the left sidebar to auto-fill the prompt, then paste it directly into your running <code>agy</code> session. Because the full architecture and edge cases already live in your uploaded Markdown specs, a single concise prompt drives the entire build:
+              <span data-lang-en>Enter your <strong>GCP Project ID</strong> and <strong>GCS Bucket Name</strong> in the left sidebar to auto-fill the prompt, then paste it directly into your running <code>agy</code> session. Because the full architecture and edge cases already live in your uploaded Markdown specs, a single concise prompt drives the entire build:</span><span data-lang-ja>左サイドバーに <strong>GCP プロジェクト ID</strong> と <strong>GCS バケット名</strong> を入力するとプロンプトに自動反映されます。それを起動中の <code>agy</code> セッションに直接貼り付けてください。アップロード済みの Markdown 仕様書にアーキテクチャ全体とエッジケースが網羅されているため、簡潔なプロンプト 1 つで構築全体を完了できます。</span>
             </p>
 
             <div class="cmd-card cmd-card--prompt">
               <div class="cmd-bar">
-                <span class="cmd-label">Antigravity CLI (agy) &bull; Build SpecEngine</span>
+                <span class="cmd-label"><span data-lang-en>Antigravity CLI (agy) &bull; Build SpecEngine</span><span data-lang-ja>Antigravity CLI（agy）&bull; SpecEngine の構築</span></span>
                 <span class="copy">
                   <button type="button" class="copy-button" command="--copy" commandfor="prompt-s4-build" aria-label="Copy Build SpecEngine prompt">
-                    <span class="icon-copy">Copy</span>
-                    <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                    <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                    <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                   </button>
                   <span class="tip" role="status"></span>
                 </span>
@@ -941,41 +1042,41 @@ Project settings:
           </div>
 
           <div class="content-card">
-            <h3>Part C: Inspect What <code>agy</code> Builds &amp; Why Each Guardrail Matters</h3>
-            <p class="lead-text">While <code>agy</code> scaffolds the project, writes the code, and runs unit tests and linting (you can watch files appear live in the Cloud Shell Explorer), review the agent guardrails below:</p>
+            <h3><span data-lang-en>Part C: Inspect What <code>agy</code> Builds &amp; Why Each Guardrail Matters</span><span data-lang-ja>パート C：<code>agy</code> の生成物と各ガードレールの役割を確認する</span></h3>
+            <p class="lead-text"><span data-lang-en>While <code>agy</code> scaffolds the project, writes the code, and runs unit tests and linting (you can watch files appear live in the Cloud Shell Explorer), review the agent guardrails below:</span><span data-lang-ja><code>agy</code> がプロジェクトの雛形作成、コード実装、単体テスト、リンティングを実行している間に（Cloud Shell エクスプローラーでファイルが順次生成される様子を確認できます）、以下のエージェントガードレールを確認しておきましょう。</span></p>
 
             <div class="data-table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th scope="col">Agents</th>
-                    <th scope="col">Key Engineering Guardrail</th>
+                    <th scope="col"><span data-lang-en>Agents</span><span data-lang-ja>エージェント</span></th>
+                    <th scope="col"><span data-lang-en>Key Engineering Guardrail</span><span data-lang-ja>主要なエンジニアリングガードレール</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>RootAgent</code></td>
-                    <td>Declines non-spec prompts at the front door with <strong>0 tool calls</strong>; resolves session GCS bucket in 3-tier priority (prompt &rarr; <code>.env</code>/session &rarr; ask once).</td>
+                    <td><span data-lang-en>Declines non-spec prompts at the front door with <strong>0 tool calls</strong>; resolves session GCS bucket in 3-tier priority (prompt &rarr; <code>.env</code>/session &rarr; ask once).</span><span data-lang-ja>仕様作成以外のプロンプトを入口で <strong>ツール呼び出し 0 回</strong> で却下します。セッション用 GCS バケットは 3 段階の優先順位（プロンプト &rarr; <code>.env</code>／セッション &rarr; 1 回だけ質問）で解決します。</span></td>
                   </tr>
                   <tr>
                     <td><code>DataGroundingLoop</code> (<code>ContextDataEnricher</code>, <code>WebDataEnricher</code>, <code>DataVerifierAgent</code>, <code>DataGroundingGate</code>)</td>
-                    <td>Isolates built-in <code>google_search</code> exclusively on <code>WebDataEnricher</code> (hard 50-search cap); enforces 3-loop exits via deterministic <code>BaseAgent</code> gates emitting <code>EventActions(escalate=True)</code>.</td>
+                    <td><span data-lang-en>Isolates built-in <code>google_search</code> exclusively on <code>WebDataEnricher</code> (hard 50-search cap); enforces 3-loop exits via deterministic <code>BaseAgent</code> gates emitting <code>EventActions(escalate=True)</code>.</span><span data-lang-ja>組み込みの <code>google_search</code> を <code>WebDataEnricher</code> のみに分離し（最大 50 回の厳格な上限を設定）、<code>EventActions(escalate=True)</code> を発行する決定論的な <code>BaseAgent</code> ゲートによって最大 3 ループでの終了を強制します。</span></td>
                   </tr>
                   <tr>
                     <td><code>SpecAuthor</code></td>
-                    <td>Runs the <code>google-antigravity</code> Python SDK in an isolated <code>uv run --no-project --with google-antigravity</code> subprocess so <code>google-antigravity</code> (<code>protobuf&gt;=7.35</code>) and <code>google-adk</code> (<code>protobuf 6.x</code>) coexist with zero version conflicts while streaming NDJSON tokens over ADK SSE.</td>
+                    <td><span data-lang-en>Runs the <code>google-antigravity</code> Python SDK in an isolated <code>uv run --no-project --with google-antigravity</code> subprocess so <code>google-antigravity</code> (<code>protobuf&gt;=7.35</code>) and <code>google-adk</code> (<code>protobuf 6.x</code>) coexist with zero version conflicts while streaming NDJSON tokens over ADK SSE.</span><span data-lang-ja>分離された <code>uv run --no-project --with google-antigravity</code> サブプロセス内で <code>google-antigravity</code> Python SDK を実行することで、ADK SSE 経由で NDJSON トークンをストリーミングしつつ、<code>google-antigravity</code>（<code>protobuf&gt;=7.35</code>）と <code>google-adk</code>（<code>protobuf 6.x</code>）をバージョン競合ゼロで共存させます。</span></td>
                   </tr>
                   <tr>
                     <td><code>SpecLinter</code> &amp; <code>SpecRubricVerifier</code> (<code>SpecVerifierGate</code>)</td>
-                    <td>Executes 8 zero-token syntax/traceability checks and sums the 5-criterion 100-point rubric deterministically in Python (pass requires <code>&gt;= 85/100</code> and <code>0</code> critical blockers).</td>
+                    <td><span data-lang-en>Executes 8 zero-token syntax/traceability checks and sums the 5-criterion 100-point rubric deterministically in Python (pass requires <code>&gt;= 85/100</code> and <code>0</code> critical blockers).</span><span data-lang-ja>トークンを消費しない 8 種類の構文・トレーサビリティチェックを実行し、5 項目 100 点満点のルーブリックを Python で決定論的に集計します（合格には <code>&gt;= 85/100</code> かつ重大ブロッカー <code>0</code> 件が必要）。</span></td>
                   </tr>
                   <tr>
                     <td><code>SpecPublisher</code> (<code>SpecOutputGenerator</code>, <code>SpecOutputVerifier</code>)</td>
-                    <td>Renders Mermaid blocks into crisp PNGs via <code>gemini-nano-banana-2.1</code>, compiles styled PDFs in pure Python (<code>fpdf2</code>—no headless Chromium needed in Cloud Shell), and verifies integrity with <code>pypdf</code>.</td>
+                    <td><span data-lang-en>Renders Mermaid blocks into crisp PNGs via <code>gemini-nano-banana-2.1</code>, compiles styled PDFs in pure Python (<code>fpdf2</code>—no headless Chromium needed in Cloud Shell), and verifies integrity with <code>pypdf</code>.</span><span data-lang-ja><code>gemini-nano-banana-2.1</code> で Mermaid ブロックを鮮明な PNG にレンダリングし、ピュア Python（<code>fpdf2</code> — Cloud Shell でヘッドレス Chromium 不要）でスタイル付き PDF を生成して、<code>pypdf</code> で整合性を検証します。</span></td>
                   </tr>
                   <tr>
-                    <td>Session GCS Blackboard &amp; SSRF Guard</td>
-                    <td>Persists immutable artifacts + <code>manifest.json</code> to <code>gs://&lt;bucket&gt;/specs/runs/&lt;run_id&gt;/</code> for crash resumability; blocks SSRF against private/metadata IPs when fetching user URLs/PDFs.</td>
+                    <td><span data-lang-en>Session GCS Blackboard &amp; SSRF Guard</span><span data-lang-ja>セッション GCS ブラックボード &amp; SSRF ガード</span></td>
+                    <td><span data-lang-en>Persists immutable artifacts + <code>manifest.json</code> to <code>gs://&lt;bucket&gt;/specs/runs/&lt;run_id&gt;/</code> for crash resumability; blocks SSRF against private/metadata IPs when fetching user URLs/PDFs.</span><span data-lang-ja>障害発生時に再開できるよう、不変アーティファクトと <code>manifest.json</code> を <code>gs://&lt;bucket&gt;/specs/runs/&lt;run_id&gt;/</code> に永続化します。また、ユーザーの URL／PDF 取得時にプライベート IP やメタデータ IP への SSRF をブロックします。</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -984,16 +1085,16 @@ Project settings:
 
           <div class="stage-footer-card" role="region" aria-label="Stage 4 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald">STAGE 4 CHECKLIST</span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-4" aria-pressed="false">Mark Stage 4 Complete</button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STAGE 4 CHECKLIST</span><span data-lang-ja>ステージ 4 チェックリスト</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-4" aria-pressed="false"><span data-lang-en>Mark Stage 4 Complete</span><span data-lang-ja>ステージ 4 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li>Scaffolded and built the 14-agent SpecEngine ADK project inside <code>specengine/</code> with bundled <code>ai_spec_template.md</code>.</li>
-              <li>Passed deterministic offline unit tests (<code>uv run pytest tests/unit -v</code>) and <code>agents-cli lint</code> cleanly.</li>
+              <li><span data-lang-en>Scaffolded and built the 14-agent SpecEngine ADK project inside <code>specengine/</code> with bundled <code>ai_spec_template.md</code>.</span><span data-lang-ja><code>ai_spec_template.md</code> を同梱した 14 エージェント構成の SpecEngine ADK プロジェクトを <code>specengine/</code> 内に構築しました。</span></li>
+              <li><span data-lang-en>Passed deterministic offline unit tests (<code>uv run pytest tests/unit -v</code>) and <code>agents-cli lint</code> cleanly.</span><span data-lang-ja>決定論的なオフライン単体テスト（<code>uv run pytest tests/unit -v</code>）および <code>agents-cli lint</code> を問題なくパスしました。</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#stage-3" class="btn btn-ghost">&larr; Stage 3</a>
-              <a href="#stage-5" class="btn btn-primary" data-auto-complete-stage="stage-4">Complete &amp; Next: Stage 5 &rarr;</a>
+              <a href="#stage-3" class="btn btn-ghost"><span data-lang-en>&larr; Stage 3</span><span data-lang-ja>&larr; ステージ 3</span></a>
+              <a href="#stage-5" class="btn btn-primary" data-auto-complete-stage="stage-4"><span data-lang-en>Complete &amp; Next: Stage 5 &rarr;</span><span data-lang-ja>完了して次へ：ステージ 5 &rarr;</span></a>
             </div>
           </div>
         </section>
@@ -1004,24 +1105,24 @@ Project settings:
         <section id="stage-5" class="guide-stage" data-stage="stage-5" aria-labelledby="stage-5-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">STAGE 5 / 6</span>
-              <span class="eyebrow eyebrow--blue">EVALUATION &bull; ~10 MIN</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 5 / 6</span><span data-lang-ja>ステージ 5 / 6</span></span>
+              <span class="eyebrow eyebrow--blue"><span data-lang-en>EVALUATION &bull; ~10 MIN</span><span data-lang-ja>評価 &bull; 約 10 分</span></span>
             </div>
-            <h2 id="stage-5-heading" tabindex="-1">Stage 5: Trajectory Evaluation</h2>
-            <p class="lead-text">Ask <code>agy</code> to configure and run automated agent evaluations using <code>agents-cli eval run</code>, then review the metric table.</p>
+            <h2 id="stage-5-heading" tabindex="-1"><span data-lang-en>Stage 5: Trajectory Evaluation</span><span data-lang-ja>ステージ 5：トラジェクトリ評価</span></h2>
+            <p class="lead-text"><span data-lang-en>Ask <code>agy</code> to configure and run automated agent evaluations using <code>agents-cli eval run</code>, then review the metric table.</span><span data-lang-ja><code>agy</code> に依頼して、<code>agents-cli eval run</code> による自動エージェント評価を設定・実行し、評価指標（メトリクス）のテーブルを確認します。</span></p>
           </div>
 
           <div class="content-card">
-            <h3>Configure &amp; Run Trajectory Evaluations (<code>agents-cli eval run</code>)</h3>
-            <p class="lead-text">Paste the prompt below into your running <code>agy</code> session to run evaluations with Agents CLI:</p>
+            <h3><span data-lang-en>Configure &amp; Run Trajectory Evaluations (<code>agents-cli eval run</code>)</span><span data-lang-ja>トラジェクトリ評価の設定と実行（<code>agents-cli eval run</code>）</span></h3>
+            <p class="lead-text"><span data-lang-en>Paste the prompt below into your running <code>agy</code> session to run evaluations with Agents CLI:</span><span data-lang-ja>実行中の <code>agy</code> セッションに以下のプロンプトを貼り付けて、Agents CLI で評価を実行してください：</span></p>
 
             <div class="cmd-card cmd-card--prompt">
               <div class="cmd-bar">
-                <span class="cmd-label">Antigravity CLI (agy) &bull; Run Agent Evaluations</span>
+                <span class="cmd-label"><span data-lang-en>Antigravity CLI (agy) &bull; Run Agent Evaluations</span><span data-lang-ja>Antigravity CLI (agy) &bull; エージェント評価を実行</span></span>
                 <span class="copy">
                   <button type="button" class="copy-button" command="--copy" commandfor="prompt-s5-eval" aria-label="Copy Run Agent Evaluations prompt">
-                    <span class="icon-copy">Copy</span>
-                    <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                    <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                    <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                   </button>
                   <span class="tip" role="status"></span>
                 </span>
@@ -1033,31 +1134,31 @@ Project settings:
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th scope="col">Evaluation Metric</th>
-                    <th scope="col">Target Pass Rate</th>
-                    <th scope="col">What It Verifies</th>
+                    <th scope="col"><span data-lang-en>Evaluation Metric</span><span data-lang-ja>評価指標</span></th>
+                    <th scope="col"><span data-lang-en>Target Pass Rate</span><span data-lang-ja>目標合格率</span></th>
+                    <th scope="col"><span data-lang-en>What It Verifies</span><span data-lang-ja>検証内容</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>multi_turn_trajectory_quality</code></td>
                     <td><strong>100% (1.00)</strong></td>
-                    <td>LLM-as-judge audit of agent handoffs across <code>RootAgent</code> &rarr; <code>DataGroundingLoop</code> &rarr; <code>SpecCreatorAgent</code> &rarr; <code>SpecPublisher</code>.</td>
+                    <td><span data-lang-en>LLM-as-judge audit of agent handoffs across <code>RootAgent</code> &rarr; <code>DataGroundingLoop</code> &rarr; <code>SpecCreatorAgent</code> &rarr; <code>SpecPublisher</code>.</span><span data-lang-ja><code>RootAgent</code> &rarr; <code>DataGroundingLoop</code> &rarr; <code>SpecCreatorAgent</code> &rarr; <code>SpecPublisher</code> にわたるエージェント間のハンドオフを LLM-as-a-Judge で監査します。</span></td>
                   </tr>
                   <tr>
                     <td><code>specengine_trajectory_compliance</code></td>
                     <td><strong>100% (1.00)</strong></td>
-                    <td>Deterministic Python verification of 0 tool calls on off-topic prompts + verified <code>specification.md</code> and <code>specification.pdf</code> on spec prompts.</td>
+                    <td><span data-lang-en>Deterministic Python verification of 0 tool calls on off-topic prompts + verified <code>specification.md</code> and <code>specification.pdf</code> on spec prompts.</span><span data-lang-ja>トピック外のプロンプトでツール呼び出しが 0 回であることと、仕様書作成プロンプトで <code>specification.md</code> および <code>specification.pdf</code> が生成されることを決定論的な Python スクリプトで検証します。</span></td>
                   </tr>
                   <tr>
                     <td><code>multi_turn_tool_use_quality</code></td>
                     <td><strong>&ge; 90%</strong></td>
-                    <td>Validates targeted Google Search queries (within 50-search cap) and session GCS resolution tool arguments.</td>
+                    <td><span data-lang-en>Validates targeted Google Search queries (within 50-search cap) and session GCS resolution tool arguments.</span><span data-lang-ja>目的を絞った Google 検索クエリ（上限 50 回以内）と、セッションの GCS 解決ツールに渡される引数を検証します。</span></td>
                   </tr>
                   <tr>
                     <td><code>multi_turn_task_success</code></td>
                     <td><strong>&ge; 90%</strong></td>
-                    <td>Confirms final user summary delivers complete GCS artifact URIs and highlights Section 6 Open Questions.</td>
+                    <td><span data-lang-en>Confirms final user summary delivers complete GCS artifact URIs and highlights Section 6 Open Questions.</span><span data-lang-ja>最終的なユーザー向けサマリーに完全な GCS アーティファクト URI が含まれ、セクション 6 の未解決事項（Open Questions）が明示されていることを確認します。</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -1066,15 +1167,15 @@ Project settings:
 
           <div class="stage-footer-card" role="region" aria-label="Stage 5 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald">STAGE 5 CHECKLIST</span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-5" aria-pressed="false">Mark Stage 5 Complete</button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STAGE 5 CHECKLIST</span><span data-lang-ja>ステージ 5 チェックリスト</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-5" aria-pressed="false"><span data-lang-en>Mark Stage 5 Complete</span><span data-lang-ja>ステージ 5 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li>Executed agent evaluations via <code>agents-cli eval run</code> and reviewed the metric results.</li>
+              <li><span data-lang-en>Executed agent evaluations via <code>agents-cli eval run</code> and reviewed the metric results.</span><span data-lang-ja><code>agents-cli eval run</code> でエージェント評価を実行し、評価指標の結果を確認しました。</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#stage-4" class="btn btn-ghost">&larr; Stage 4</a>
-              <a href="#stage-6" class="btn btn-primary" data-auto-complete-stage="stage-5">Complete &amp; Next: Stage 6 &rarr;</a>
+              <a href="#stage-4" class="btn btn-ghost"><span data-lang-en>&larr; Stage 4</span><span data-lang-ja>&larr; ステージ 4</span></a>
+              <a href="#stage-6" class="btn btn-primary" data-auto-complete-stage="stage-5"><span data-lang-en>Complete &amp; Next: Stage 6 &rarr;</span><span data-lang-ja>完了して次へ：ステージ 6 &rarr;</span></a>
             </div>
           </div>
         </section>
@@ -1085,29 +1186,29 @@ Project settings:
         <section id="stage-6" class="guide-stage" data-stage="stage-6" aria-labelledby="stage-6-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark">STAGE 6 / 6</span>
-              <span class="eyebrow eyebrow--emerald">LIVE DEMO &bull; ~7 MIN</span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 6 / 6</span><span data-lang-ja>ステージ 6 / 6</span></span>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>LIVE DEMO &bull; ~7 MIN</span><span data-lang-ja>ライブデモ &bull; 約 7 分</span></span>
             </div>
-            <h2 id="stage-6-heading" tabindex="-1">Stage 6: Test with ADK Web UI</h2>
-            <p class="lead-text">Launch the <strong>ADK Web UI</strong> (<code>adk web</code>) to watch real-time stage progress banners and live Markdown tokens stream over Server-Sent Events (SSE), then inspect your published PDF and Nano Banana 2.1 diagrams in Cloud Storage.</p>
+            <h2 id="stage-6-heading" tabindex="-1"><span data-lang-en>Stage 6: Test with ADK Web UI</span><span data-lang-ja>ステージ 6：ADK Web UI でテスト</span></h2>
+            <p class="lead-text"><span data-lang-en>Launch the <strong>ADK Web UI</strong> (<code>adk web</code>) to watch real-time stage progress banners and live Markdown tokens stream over Server-Sent Events (SSE), then inspect your published PDF and Nano Banana 2.1 diagrams in Cloud Storage.</span><span data-lang-ja><strong>ADK Web UI</strong>（<code>adk web</code>）を起動し、Server-Sent Events（SSE）経由でリアルタイムのステージ進捗バナーと Markdown トークンがストリーミングされる様子を確認します。その後、Cloud Storage に公開された PDF と Nano Banana 2.1 の図表をチェックしましょう。</span></p>
           </div>
 
           <div class="content-card">
-            <h3>Launch ADK Web UI (<code>adk web</code>) &amp; Stream a Live Specification</h3>
+            <h3><span data-lang-en>Launch ADK Web UI (<code>adk web</code>) &amp; Stream a Live Specification</span><span data-lang-ja>ADK Web UI（<code>adk web</code>）の起動と仕様書のライブストリーミング</span></h3>
             <ol class="step-list">
               <li class="step-item">
-                <p>Create a new terminal by clicking on <strong>Terminal &rarr; New Terminal</strong> in the Cloud Shell Editor menu.</p>
+                <p><span data-lang-en>Create a new terminal by clicking on <strong>Terminal &rarr; New Terminal</strong> in the Cloud Shell Editor menu.</span><span data-lang-ja>Cloud Shell エディタのメニューから <strong>Terminal &rarr; New Terminal</strong>（ターミナル &rarr; 新しいターミナル）をクリックして、新しいターミナルを開きます。</span></p>
               </li>
 
               <li class="step-item">
-                <p>In the terminal, type the following commands to enter your project directory, set your Google Cloud project, activate the virtual environment, and load <code>.env</code>:</p>
+                <p><span data-lang-en>In the terminal, type the following commands to enter your project directory, set your Google Cloud project, activate the virtual environment, and load <code>.env</code>:</span><span data-lang-ja>ターミナルで以下のコマンドを入力し、プロジェクトディレクトリへの移動、Google Cloud プロジェクトの設定、仮想環境の有効化、および <code>.env</code> の読み込みを行います：</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Activate Environment &amp; Load .env</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Activate Environment &amp; Load .env</span><span data-lang-ja>Cloud Shell ターミナル &bull; 仮想環境の有効化と .env の読み込み</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="cmd-s6-env" aria-label="Copy Activate Environment and Load .env command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
@@ -1120,14 +1221,14 @@ source .env</code></pre>
               </li>
 
               <li class="step-item">
-                <p>In the terminal, launch the ADK Web UI:</p>
+                <p><span data-lang-en>In the terminal, launch the ADK Web UI:</span><span data-lang-ja>ターミナルで ADK Web UI を起動します：</span></p>
                 <div class="cmd-card">
                   <div class="cmd-bar">
-                    <span class="cmd-label">Cloud Shell Terminal &bull; Launch ADK Web UI</span>
+                    <span class="cmd-label"><span data-lang-en>Cloud Shell Terminal &bull; Launch ADK Web UI</span><span data-lang-ja>Cloud Shell ターミナル &bull; ADK Web UI を起動</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="cmd-s6-play" aria-label="Copy Launch ADK Web UI command">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
@@ -1137,67 +1238,67 @@ source .env</code></pre>
               </li>
 
               <li class="step-item">
-                <p><code>Ctrl+Click</code> (or <code>Cmd+Click</code> on macOS) the displayed URL, such as <code>http://127.0.0.1:8080</code>, to open the <strong>ADK Web UI</strong>.</p>
+                <p><span data-lang-en><code>Ctrl+Click</code> (or <code>Cmd+Click</code> on macOS) the displayed URL, such as <code>http://127.0.0.1:8080</code>, to open the <strong>ADK Web UI</strong>.</span><span data-lang-ja>表示された URL（例：<code>http://127.0.0.1:8080</code>）を <code>Ctrl+クリック</code>（macOS の場合は <code>Cmd+クリック</code>）して、<strong>ADK Web UI</strong> を開きます。</span></p>
               </li>
 
               <li class="step-item">
-                <p>In the <strong>ADK Web UI</strong>, enter a fresh prompt below that also tests <strong>institutional GCS Blackboard discovery</strong> (reusing conventions from your earlier runs stored in <code>gs://&lt;YOUR_BUCKET_NAME&gt;/specs</code>):</p>
+                <p><span data-lang-en>In the <strong>ADK Web UI</strong>, enter a fresh prompt below that also tests <strong>institutional GCS Blackboard discovery</strong> (reusing conventions from your earlier runs stored in <code>gs://&lt;YOUR_BUCKET_NAME&gt;/specs</code>):</span><span data-lang-ja><strong>ADK Web UI</strong> で以下の新しいプロンプトを入力し、<strong>組織の GCS Blackboard ディスカバリー</strong>（<code>gs://&lt;YOUR_BUCKET_NAME&gt;/specs</code> に保存された過去の実行結果の規約を再利用する機能）もあわせてテストします：</span></p>
                 <div class="cmd-card cmd-card--prompt">
                   <div class="cmd-bar">
-                    <span class="cmd-label">ADK Web UI &bull; Sample Spec Prompt</span>
+                    <span class="cmd-label"><span data-lang-en>ADK Web UI &bull; Sample Spec Prompt</span><span data-lang-ja>ADK Web UI &bull; サンプル仕様書プロンプト</span></span>
                     <span class="copy">
                       <button type="button" class="copy-button" command="--copy" commandfor="prompt-s6-chat" aria-label="Copy Sample Spec Prompt">
-                        <span class="icon-copy">Copy</span>
-                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
                       </button>
                       <span class="tip" role="status"></span>
                     </span>
                   </div>
                   <pre id="prompt-s6-chat" role="region" aria-label="Sample Spec Prompt" tabindex="0"><code>Create a concise software specification for a student campus study-room booking web app using FastAPI and Cloud SQL.</code></pre>
                 </div>
-                <p>Watch the live SSE stream unfold in real time:</p>
+                <p><span data-lang-en>Watch the live SSE stream unfold in real time:</span><span data-lang-ja>リアルタイムで展開されるライブ SSE ストリームを確認しましょう：</span></p>
                 <ul>
-                  <li><strong>Stage 1/4 (<code>ContextDataEnricher</code> &amp; <code>WebDataEnricher</code>):</strong> Discovers prior runs in your GCS bucket and executes targeted Google Searches.</li>
-                  <li><strong>Stage 2/4 (<code>DataVerifierAgent</code>):</strong> Audits currency and flags unresolved product policies for Section 6.</li>
-                  <li><strong>Stage 3/4 (<code>SpecAuthor</code> &amp; <code>SpecVerifier</code>):</strong> Streams live Markdown tokens from the isolated <code>google-antigravity</code> SDK worker, then runs <code>SpecLinter</code> + <code>SpecRubricVerifier</code>.</li>
-                  <li><strong>Stage 4/4 (<code>SpecPublisher</code>):</strong> Renders Section 5 diagrams with <code>gemini-nano-banana-2.1</code>, embeds them into a styled <code>fpdf2</code> PDF, and verifies with <code>pypdf</code>.</li>
+                  <li><span data-lang-en><strong>Stage 1/4 (<code>ContextDataEnricher</code> &amp; <code>WebDataEnricher</code>):</strong> Discovers prior runs in your GCS bucket and executes targeted Google Searches.</span><span data-lang-ja><strong>ステージ 1/4（<code>ContextDataEnricher</code> &amp; <code>WebDataEnricher</code>）：</strong>GCS バケット内の過去の実行結果を検出し、目的を絞った Google 検索を実行します。</span></li>
+                  <li><span data-lang-en><strong>Stage 2/4 (<code>DataVerifierAgent</code>):</strong> Audits currency and flags unresolved product policies for Section 6.</span><span data-lang-ja><strong>ステージ 2/4（<code>DataVerifierAgent</code>）：</strong>情報の鮮度を監査し、未解決のプロダクトポリシーをセクション 6 用にフラグ付けします。</span></li>
+                  <li><span data-lang-en><strong>Stage 3/4 (<code>SpecAuthor</code> &amp; <code>SpecVerifier</code>):</strong> Streams live Markdown tokens from the isolated <code>google-antigravity</code> SDK worker, then runs <code>SpecLinter</code> + <code>SpecRubricVerifier</code>.</span><span data-lang-ja><strong>ステージ 3/4（<code>SpecAuthor</code> &amp; <code>SpecVerifier</code>）：</strong>分離された <code>google-antigravity</code> SDK ワーカーから Markdown トークンをライブストリーミングし、続いて <code>SpecLinter</code> と <code>SpecRubricVerifier</code> を実行します。</span></li>
+                  <li><span data-lang-en><strong>Stage 4/4 (<code>SpecPublisher</code>):</strong> Renders Section 5 diagrams with <code>gemini-nano-banana-2.1</code>, embeds them into a styled <code>fpdf2</code> PDF, and verifies with <code>pypdf</code>.</span><span data-lang-ja><strong>ステージ 4/4（<code>SpecPublisher</code>）：</strong><code>gemini-nano-banana-2.1</code> でセクション 5 の図表をレンダリングし、スタイル付きの <code>fpdf2</code> PDF に埋め込んで <code>pypdf</code> で検証します。</span></li>
                 </ul>
               </li>
 
               <li class="step-item">
-                <p>Go to <a href="https://console.cloud.google.com/storage/browser" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Storage Browser (<code>https://console.cloud.google.com/storage/browser</code>)</strong></a> in your browser and look inside your bucket (<code><span data-bucket-token>&lt;YOUR_BUCKET_NAME&gt;</span></code>) to find the created spec files (Markdown, PDF, and diagram PNGs).</p>
+                <p><span data-lang-en>Go to <a href="https://console.cloud.google.com/storage/browser" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Storage Browser (<code>https://console.cloud.google.com/storage/browser</code>)</strong></a> in your browser and look inside your bucket (<code><span data-bucket-token>&lt;YOUR_BUCKET_NAME&gt;</span></code>) to find the created spec files (Markdown, PDF, and diagram PNGs).</span><span data-lang-ja>ブラウザで <a href="https://console.cloud.google.com/storage/browser" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Storage ブラウザ（<code>https://console.cloud.google.com/storage/browser</code>）</strong></a> を開き、ご自身のバケット（<code><span data-bucket-token>&lt;YOUR_BUCKET_NAME&gt;</span></code>）内にある生成された仕様書ファイル（Markdown、PDF、図表 PNG）を確認してください。</span></p>
               </li>
             </ol>
           </div>
 
           <div class="content-card">
-            <h3>What's Next &amp; Official Resources</h3>
+            <h3><span data-lang-en>What's Next &amp; Official Resources</span><span data-lang-ja>次のステップと公式リソース</span></h3>
             <ul class="simple-bullets">
-              <li><strong>Deploy to Cloud Run or Agent Runtime:</strong> Enhance your verified prototype anytime with <code>agents-cli scaffold enhance</code> using the <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI Documentation</a>.</li>
-              <li><strong>Explore Multi-Agent Patterns:</strong> Dive deeper into <code>SequentialAgent</code>, <code>LoopAgent</code>, and SSE streaming in the <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) Documentation</a>.</li>
-              <li><strong>Build Reusable Skills:</strong> Package your own team workflows into portable <code>SKILL.md</code> bundles with <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> and <a href="https://docs.cloud.google.com/storage/docs" target="_blank" rel="noopener noreferrer">Google Cloud Storage Documentation</a>.</li>
+              <li><span data-lang-en><strong>Deploy to Cloud Run or Agent Runtime:</strong> Enhance your verified prototype anytime with <code>agents-cli scaffold enhance</code> using the <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI Documentation</a>.</span><span data-lang-ja><strong>Cloud Run または Agent Runtime へのデプロイ：</strong><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI ドキュメント</a>を参照し、<code>agents-cli scaffold enhance</code> を使って検証済みプロトタイプをいつでも拡張できます。</span></li>
+              <li><span data-lang-en><strong>Explore Multi-Agent Patterns:</strong> Dive deeper into <code>SequentialAgent</code>, <code>LoopAgent</code>, and SSE streaming in the <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) Documentation</a>.</span><span data-lang-ja><strong>マルチエージェントパターンの探求：</strong><a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Agent Development Kit（ADK）ドキュメント</a>で、<code>SequentialAgent</code>、<code>LoopAgent</code>、SSE ストリーミングについてさらに詳しく学べます。</span></li>
+              <li><span data-lang-en><strong>Build Reusable Skills:</strong> Package your own team workflows into portable <code>SKILL.md</code> bundles with <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> and <a href="https://docs.cloud.google.com/storage/docs" target="_blank" rel="noopener noreferrer">Google Cloud Storage Documentation</a>.</span><span data-lang-ja><strong>再利用可能なスキルの構築：</strong><a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> および <a href="https://docs.cloud.google.com/storage/docs" target="_blank" rel="noopener noreferrer">Google Cloud Storage ドキュメント</a>を活用して、チームのワークフローを移植性の高い <code>SKILL.md</code> バンドルにパッケージ化できます。</span></li>
             </ul>
           </div>
 
           <div class="stage-footer-card" role="region" aria-label="Stage 6 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald">LAB COMPLETE &bull; 6 / 6</span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-6" aria-pressed="false">Mark Stage 6 Complete</button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>LAB COMPLETE &bull; 6 / 6</span><span data-lang-ja>ラボ完了 &bull; 6 / 6</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-6" aria-pressed="false"><span data-lang-en>Mark Stage 6 Complete</span><span data-lang-ja>ステージ 6 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li>Streamed live tokens and stage banners in the <strong>ADK Web UI</strong> (<code>adk web</code>).</li>
-              <li>Verified canonical <code>specification.md</code>, styled <code>specification.pdf</code>, and Nano Banana 2.1 diagram PNGs in Google Cloud Storage!</li>
+              <li><span data-lang-en>Streamed live tokens and stage banners in the <strong>ADK Web UI</strong> (<code>adk web</code>).</span><span data-lang-ja><strong>ADK Web UI</strong>（<code>adk web</code>）でライブトークンとステージバナーのストリーミングを確認しました。</span></li>
+              <li><span data-lang-en>Verified canonical <code>specification.md</code>, styled <code>specification.pdf</code>, and Nano Banana 2.1 diagram PNGs in Google Cloud Storage!</span><span data-lang-ja>Google Cloud Storage で正式な <code>specification.md</code>、スタイル付き <code>specification.pdf</code>、および Nano Banana 2.1 の図表 PNG を確認しました！</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#stage-5" class="btn btn-ghost">&larr; Stage 5</a>
-              <a href="#overview" class="btn btn-primary" data-auto-complete-stage="stage-6">Finish Lab &amp; Return to Overview &uarr;</a>
+              <a href="#stage-5" class="btn btn-ghost"><span data-lang-en>&larr; Stage 5</span><span data-lang-ja>&larr; ステージ 5</span></a>
+              <a href="#overview" class="btn btn-primary" data-auto-complete-stage="stage-6"><span data-lang-en>Finish Lab &amp; Return to Overview &uarr;</span><span data-lang-ja>ラボを完了して概要に戻る &uarr;</span></a>
             </div>
           </div>
         </section>
       </main>
 
       <footer>
-        <p>AI Dojo 2026 &bull; Spec-Driven AI Agent Development with Antigravity CLI &bull; <a href="../../../../../index.html">Back to All Blogs</a></p>
+        <p><span data-lang-en>AI Dojo 2026 &bull; Spec-Driven AI Agent Development with Antigravity CLI &bull; <a href="../../../../../index.html">Back to All Blogs</a></span><span data-lang-ja>AI Dojo 2026 &bull; Antigravity CLI を用いた仕様駆動 AI エージェント開発 &bull; <a href="../../../../../index.html">すべてのブログに戻る</a></span></p>
       </footer>
     </div>
   </div>
@@ -1208,32 +1309,38 @@ source .env</code></pre>
   <dialog class="drawer-dialog" id="mobile-drawer" closedby="any" aria-labelledby="mobile-drawer-title">
     <div class="sidebar-top">
       <div class="sidebar-top-row">
-        <strong id="mobile-drawer-title">Workshop Stages</strong>
+        <strong id="mobile-drawer-title"><span data-lang-en>Workshop Stages</span><span data-lang-ja>ワークショップのステージ</span></strong>
         <form method="dialog">
-          <button type="submit" class="btn btn-sm btn-ghost">Close &#10005;</button>
+          <button type="submit" class="btn btn-sm btn-ghost"><span data-lang-en>Close &#10005;</span><span data-lang-ja>閉じる &#10005;</span></button>
         </form>
       </div>
-      <div class="sidebar-telemetry-pills">
-        <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
-        <span class="hud-pill tabular" data-hud-done>0 / 6 Done</span>
+      <div class="sidebar-top-row">
+        <div class="sidebar-telemetry-pills">
+          <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
+          <span class="hud-pill tabular" data-hud-done>0 / 6 Done</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        </div>
       </div>
     </div>
 
     <nav aria-label="Mobile Workshop Stages">
       <ul class="sidebar-stage-list">
-        <li><a href="#overview" class="step-node is-active" data-stage-nav="overview"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="overview">0</span><span class="step-node-label">Overview &amp; Architecture</span></span><span class="step-node-dur">START</span></a></li>
-        <li><a href="#stage-1" class="step-node" data-stage-nav="stage-1"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-1">1</span><span class="step-node-label">Cloud Credits &amp; Project</span></span><span class="step-node-dur">5m</span></a></li>
-        <li><a href="#stage-2" class="step-node" data-stage-nav="stage-2"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-2">2</span><span class="step-node-label">Cloud Shell &amp; APIs</span></span><span class="step-node-dur">5m</span></a></li>
-        <li><a href="#stage-3" class="step-node" data-stage-nav="stage-3"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-3">3</span><span class="step-node-label">Antigravity CLI &amp; Skill</span></span><span class="step-node-dur">5m</span></a></li>
-        <li><a href="#stage-4" class="step-node" data-stage-nav="stage-4"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-4">4</span><span class="step-node-label">Build SpecEngine</span></span><span class="step-node-dur">15m</span></a></li>
-        <li><a href="#stage-5" class="step-node" data-stage-nav="stage-5"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-5">5</span><span class="step-node-label">Tests &amp; Trajectory Eval</span></span><span class="step-node-dur">10m</span></a></li>
-        <li><a href="#stage-6" class="step-node" data-stage-nav="stage-6"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-6">6</span><span class="step-node-label">Test with ADK Web UI</span></span><span class="step-node-dur">7m</span></a></li>
+        <li><a href="#overview" class="step-node is-active" data-stage-nav="overview"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="overview">0</span><span class="step-node-label"><span data-lang-en>Overview &amp; Architecture</span><span data-lang-ja>概要とアーキテクチャ</span></span></span><span class="step-node-dur"><span data-lang-en>START</span><span data-lang-ja>開始</span></span></a></li>
+        <li><a href="#stage-1" class="step-node" data-stage-nav="stage-1"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-1">1</span><span class="step-node-label"><span data-lang-en>Cloud Credits &amp; Project</span><span data-lang-ja>クレジットとプロジェクト</span></span></span><span class="step-node-dur"><span data-lang-en>5m</span><span data-lang-ja>5分</span></span></a></li>
+        <li><a href="#stage-2" class="step-node" data-stage-nav="stage-2"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-2">2</span><span class="step-node-label"><span data-lang-en>Cloud Shell &amp; APIs</span><span data-lang-ja>Cloud Shell と API</span></span></span><span class="step-node-dur"><span data-lang-en>5m</span><span data-lang-ja>5分</span></span></a></li>
+        <li><a href="#stage-3" class="step-node" data-stage-nav="stage-3"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-3">3</span><span class="step-node-label"><span data-lang-en>Antigravity CLI &amp; Skill</span><span data-lang-ja>Antigravity CLI とスキル</span></span></span><span class="step-node-dur"><span data-lang-en>5m</span><span data-lang-ja>5分</span></span></a></li>
+        <li><a href="#stage-4" class="step-node" data-stage-nav="stage-4"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-4">4</span><span class="step-node-label"><span data-lang-en>Build SpecEngine</span><span data-lang-ja>SpecEngine の構築</span></span></span><span class="step-node-dur"><span data-lang-en>15m</span><span data-lang-ja>15分</span></span></a></li>
+        <li><a href="#stage-5" class="step-node" data-stage-nav="stage-5"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-5">5</span><span class="step-node-label"><span data-lang-en>Tests &amp; Trajectory Eval</span><span data-lang-ja>テストとトラジェクトリ評価</span></span></span><span class="step-node-dur"><span data-lang-en>10m</span><span data-lang-ja>10分</span></span></a></li>
+        <li><a href="#stage-6" class="step-node" data-stage-nav="stage-6"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-6">6</span><span class="step-node-label"><span data-lang-en>Test with ADK Web UI</span><span data-lang-ja>ADK Web UI でのテスト</span></span></span><span class="step-node-dur"><span data-lang-en>7m</span><span data-lang-ja>7分</span></span></a></li>
       </ul>
     </nav>
 
     <div class="sidebar-footer">
       <button type="button" class="btn btn-sm btn-ghost" data-toggle-all aria-pressed="false">Show All Stages</button>
-      <a href="../../../../../index.html" class="btn btn-sm btn-ghost">&larr; All Blogs</a>
+      <a href="../../../../../index.html" class="btn btn-sm btn-ghost"><span data-lang-en>&larr; All Blogs</span><span data-lang-ja>&larr; ブログ一覧</span></a>
     </div>
   </dialog>
 
@@ -1243,28 +1350,28 @@ source .env</code></pre>
   <dialog class="modal-dialog" id="files-dialog" closedby="any" aria-labelledby="files-dialog-title">
     <div class="modal-shell">
       <div class="modal-head">
-        <h2 id="files-dialog-title">Starter Specification Preview</h2>
+        <h2 id="files-dialog-title"><span data-lang-en>Starter Specification Preview</span><span data-lang-ja>スターター仕様書プレビュー</span></h2>
         <form method="dialog">
-          <button type="submit" class="btn btn-sm btn-ghost">Close &#10005;</button>
+          <button type="submit" class="btn btn-sm btn-ghost"><span data-lang-en>Close &#10005;</span><span data-lang-ja>閉じる &#10005;</span></button>
         </form>
       </div>
 
       <div class="modal-toolbar">
         <div class="modal-tabs" role="tablist" aria-label="Lab Starter Files">
           <button type="button" role="tab" data-file-tab="template" aria-selected="true" class="is-active">ai_spec_template.md</button>
-          <button type="button" role="tab" data-file-tab="guideline" aria-selected="false">SpecEngine v2 Guideline</button>
+          <button type="button" role="tab" data-file-tab="guideline" aria-selected="false"><span data-lang-en>SpecEngine v2 Guideline</span><span data-lang-ja>SpecEngine v2 設計ガイドライン</span></button>
         </div>
 
         <div class="modal-actions">
           <button type="button" class="btn btn-sm btn-ghost" id="modal-toggle-raw" aria-pressed="false">View Raw .md</button>
           <span class="copy">
             <button type="button" class="copy-button" id="modal-copy-btn" aria-label="Copy current Markdown file">
-              <span class="icon-copy">Copy .md</span>
-              <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+              <span class="icon-copy"><span data-lang-en>Copy .md</span><span data-lang-ja>.md をコピー</span></span>
+              <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
             </button>
             <span class="tip" role="status"></span>
           </span>
-          <button type="button" class="btn btn-sm btn-primary" id="modal-download-btn">Download .md</button>
+          <button type="button" class="btn btn-sm btn-primary" id="modal-download-btn"><span data-lang-en>Download .md</span><span data-lang-ja>.md をダウンロード</span></button>
         </div>
       </div>
 
@@ -1281,15 +1388,15 @@ source .env</code></pre>
   <!-- ===================================================================== -->
   <dialog class="lightbox-dialog" id="lightbox-dialog" closedby="any" aria-labelledby="lightbox-dialog-title">
     <div class="lightbox-head">
-      <h2 id="lightbox-dialog-title">Image Preview</h2>
+      <h2 id="lightbox-dialog-title"><span data-lang-en>Image Preview</span><span data-lang-ja>画像プレビュー</span></h2>
       <form method="dialog">
-        <button type="submit" class="btn btn-sm">Close &#10005;</button>
+        <button type="submit" class="btn btn-sm"><span data-lang-en>Close &#10005;</span><span data-lang-ja>閉じる &#10005;</span></button>
       </form>
     </div>
     <div class="lightbox-img-wrap">
       <img id="lightbox-img" src="data:," alt="" width="1280" height="720">
     </div>
-    <div class="lightbox-caption" id="lightbox-caption">Click outside or press Esc to close</div>
+    <div class="lightbox-caption" id="lightbox-caption"><span data-lang-en>Click outside or press Esc to close</span><span data-lang-ja>外側をクリックするか Esc キーで閉じます</span></div>
   </dialog>
 
   <!-- Offline-ready embedded starter files & skill data -->
@@ -1310,21 +1417,38 @@ source .env</code></pre>
         'stage-6'
       ];
 
-      const STAGE_LABELS = {
-        'overview': 'Overview',
-        'stage-1': 'Stage 1 / 6',
-        'stage-2': 'Stage 2 / 6',
-        'stage-3': 'Stage 3 / 6',
-        'stage-4': 'Stage 4 / 6',
-        'stage-5': 'Stage 5 / 6',
-        'stage-6': 'Stage 6 / 6'
+      const STAGE_LABELS_I18N = {
+        en: {
+          'overview': 'Overview',
+          'stage-1': 'Stage 1 / 6',
+          'stage-2': 'Stage 2 / 6',
+          'stage-3': 'Stage 3 / 6',
+          'stage-4': 'Stage 4 / 6',
+          'stage-5': 'Stage 5 / 6',
+          'stage-6': 'Stage 6 / 6'
+        },
+        ja: {
+          'overview': '概要',
+          'stage-1': 'ステージ 1 / 6',
+          'stage-2': 'ステージ 2 / 6',
+          'stage-3': 'ステージ 3 / 6',
+          'stage-4': 'ステージ 4 / 6',
+          'stage-5': 'ステージ 5 / 6',
+          'stage-6': 'ステージ 6 / 6'
+        }
+      };
+
+      const DOC_TITLES = {
+        en: 'Spec-Driven AI Agent Development with Antigravity CLI | AI Dojo Hands-On Lab',
+        ja: 'Antigravity CLI を用いた仕様駆動型 AI エージェント開発 | AI Dojo ハンズオンラボ'
       };
 
       const STORAGE_KEYS = {
         done: 'aidojo_s3_lab1_done_v1',
         project: 'aidojo_s3_lab1_project_v1',
         bucket: 'aidojo_s3_lab1_bucket_v1',
-        showAll: 'aidojo_s3_lab1_show_all_v1'
+        showAll: 'aidojo_s3_lab1_show_all_v1',
+        lang: 'aidojo_s3_lab1_lang_v1'
       };
 
       function safeReadStorage(key, fallback) {
@@ -1344,7 +1468,21 @@ source .env</code></pre>
         }
       }
 
+      function detectInitialLang() {
+        try {
+          const q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'ja' || q === 'en') return q;
+        } catch {
+          /* Ignore URL parsing errors */
+        }
+        const saved = safeReadStorage(STORAGE_KEYS.lang, '');
+        if (saved === 'ja' || saved === 'en') return saved;
+        const domLang = document.documentElement.dataset.lang;
+        return domLang === 'ja' ? 'ja' : 'en';
+      }
+
       // 1. State Initialization
+      let currentLang = detectInitialLang();
       let completedStages = new Set();
       try {
         const parsed = JSON.parse(safeReadStorage(STORAGE_KEYS.done, '[]'));
@@ -1363,7 +1501,7 @@ source .env</code></pre>
         currentStage = initialHash;
       }
 
-      // 2. Stage Visibility, Telemetry & URL Hash Routing
+      // 2. Stage Visibility, Telemetry, Language & URL Routing
       function saveCompletedStages() {
         safeWriteStorage(STORAGE_KEYS.done, JSON.stringify([...completedStages]));
       }
@@ -1372,15 +1510,19 @@ source .env</code></pre>
         const total = 6;
         const doneCount = completedStages.size;
         const pct = Math.round((doneCount / total) * 100);
+        const isJa = currentLang === 'ja';
+        const labels = STAGE_LABELS_I18N[currentLang] || STAGE_LABELS_I18N.en;
 
         document.documentElement.style.setProperty('--lab-progress', `${pct}%`);
 
         document.querySelectorAll('[data-hud-stage]').forEach((el) => {
-          el.textContent = isShowAll ? 'All Stages' : (STAGE_LABELS[currentStage] || 'Overview');
+          el.textContent = isShowAll
+            ? (isJa ? '全ステージ' : 'All Stages')
+            : (labels[currentStage] || labels.overview);
         });
 
         document.querySelectorAll('[data-hud-done]').forEach((el) => {
-          el.textContent = `${doneCount} / ${total} Done`;
+          el.textContent = isJa ? `${doneCount} / ${total} 完了` : `${doneCount} / ${total} Done`;
         });
 
         // Sidebar & mobile drawer nav links
@@ -1426,14 +1568,22 @@ source .env</code></pre>
           const isDone = completedStages.has(stage);
           btn.setAttribute('aria-pressed', String(isDone));
           const num = stage.replace('stage-', '');
-          btn.textContent = isDone ? `✓ Stage ${num} Completed` : `Mark Stage ${num} Complete`;
+          if (isJa) {
+            btn.textContent = isDone ? `✓ ステージ ${num} 完了済み` : `ステージ ${num} を完了にする`;
+          } else {
+            btn.textContent = isDone ? `✓ Stage ${num} Completed` : `Mark Stage ${num} Complete`;
+          }
         });
 
         // Show All Stages buttons
         document.body.classList.toggle('is-all-stages', isShowAll);
         document.querySelectorAll('[data-toggle-all]').forEach((btn) => {
           btn.setAttribute('aria-pressed', String(isShowAll));
-          btn.textContent = isShowAll ? 'Single-Stage View' : 'Show All Stages';
+          if (isJa) {
+            btn.textContent = isShowAll ? '1ステージ表示' : '全ステージを表示';
+          } else {
+            btn.textContent = isShowAll ? 'Single-Stage View' : 'Show All Stages';
+          }
         });
       }
 
@@ -1535,10 +1685,19 @@ source .env</code></pre>
         }
       }
 
-      // Intercept in-page stage links
+      // Intercept in-page stage links, completion toggles, show-all, and language switcher
       document.addEventListener('click', (event) => {
         const origin = event.target instanceof Element ? event.target : event.target.parentElement;
         if (!origin) return;
+
+        const langBtn = origin.closest('[data-set-lang]');
+        if (langBtn) {
+          const targetLang = langBtn.getAttribute('data-set-lang');
+          if (targetLang === 'en' || targetLang === 'ja') {
+            applyLanguage(targetLang, { updateUrl: true });
+          }
+          return;
+        }
 
         const stageLink = origin.closest('a[href^="#"]');
         if (stageLink) {
@@ -1673,7 +1832,10 @@ source .env</code></pre>
         button.removeAttribute('data-copied');
         button.removeAttribute('data-failed');
 
-        let message = ok ? 'Copied' : 'Copy failed';
+        const isJa = currentLang === 'ja';
+        let message = ok
+          ? (isJa ? 'コピー済み' : 'Copied')
+          : (isJa ? 'コピー失敗' : 'Copy failed');
         if (message === lastCopyAnnouncement) {
           message += '\u00A0';
         }
@@ -1776,6 +1938,14 @@ source .env</code></pre>
       let activeFileKey = 'template';
       let isRawModalView = false;
 
+      function updateModalToggleLabel() {
+        if (!modalToggleRawBtn) return;
+        const isJa = currentLang === 'ja';
+        modalToggleRawBtn.textContent = isRawModalView
+          ? (isJa ? '整形表示' : 'View Formatted')
+          : (isJa ? 'Raw .md を表示' : 'View Raw .md');
+      }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -1841,14 +2011,20 @@ source .env</code></pre>
         return store[key] || store.template || null;
       }
 
+      function updateModalMeta(entry) {
+        if (!entry) return;
+        const sizeKb = entry.bytes ? `${Math.round(entry.bytes / 102.4) / 10} KB` : '';
+        const prefix = currentLang === 'ja' ? 'ファイル' : 'File';
+        filesDialogMeta.textContent = `${prefix}: ${entry.filename}${sizeKb ? ' • ' + sizeKb : ''}`;
+      }
+
       function loadFileIntoModal(key) {
         const entry = getFileEntry(key);
         if (!entry) return;
         activeFileKey = entry.key;
 
         filesDialogTitle.textContent = entry.title || entry.filename;
-        const sizeKb = entry.bytes ? `${Math.round(entry.bytes / 102.4) / 10} KB` : '';
-        filesDialogMeta.textContent = `File: ${entry.filename}${sizeKb ? ' • ' + sizeKb : ''}`;
+        updateModalMeta(entry);
 
         const previewSource = entry.previewMarkdown || entry.markdown || '';
         filesRawCode.textContent = previewSource;
@@ -1901,7 +2077,7 @@ source .env</code></pre>
         modalToggleRawBtn.addEventListener('click', () => {
           isRawModalView = !isRawModalView;
           modalToggleRawBtn.setAttribute('aria-pressed', String(isRawModalView));
-          modalToggleRawBtn.textContent = isRawModalView ? 'View Formatted' : 'View Raw .md';
+          updateModalToggleLabel();
           filesRenderedView.hidden = isRawModalView;
           filesRawView.hidden = !isRawModalView;
         });
@@ -1927,12 +2103,22 @@ source .env</code></pre>
       const lightboxTitle = document.getElementById('lightbox-dialog-title');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxCaption = document.getElementById('lightbox-caption');
+      let lastZoomBtn = null;
+
+      function getZoomCaption(btn) {
+        if (!btn) return currentLang === 'ja' ? '図のプレビュー' : 'Diagram Preview';
+        if (currentLang === 'ja') {
+          return btn.getAttribute('data-zoom-caption-ja') || btn.getAttribute('data-zoom-caption') || '図のプレビュー';
+        }
+        return btn.getAttribute('data-zoom-caption') || 'Diagram Preview';
+      }
 
       document.querySelectorAll('.zoom-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
           const src = btn.getAttribute('data-zoom-src');
-          const caption = btn.getAttribute('data-zoom-caption') || 'Diagram Preview';
           if (!src || !lightboxDialog) return;
+          lastZoomBtn = btn;
+          const caption = getZoomCaption(btn);
           lightboxImg.src = src;
           lightboxImg.alt = caption;
           lightboxTitle.textContent = caption;
@@ -1942,7 +2128,48 @@ source .env</code></pre>
         });
       });
 
-      // 8. Privacy-Preserving Click-to-Play YouTube Video Facade (+ file:// Guard)
+      // 8. Bilingual Language Switcher (EN / 日本語)
+      function applyLanguage(lang, { updateUrl = true } = {}) {
+        currentLang = lang === 'ja' ? 'ja' : 'en';
+        document.documentElement.dataset.lang = currentLang;
+        document.documentElement.lang = currentLang;
+        document.title = DOC_TITLES[currentLang] || DOC_TITLES.en;
+
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          const active = btn.getAttribute('data-set-lang') === currentLang;
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        document.querySelectorAll('[data-placeholder-en][data-placeholder-ja]').forEach((inp) => {
+          inp.placeholder = inp.getAttribute(currentLang === 'ja' ? 'data-placeholder-ja' : 'data-placeholder-en') || '';
+        });
+
+        safeWriteStorage(STORAGE_KEYS.lang, currentLang);
+
+        if (updateUrl) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', currentLang);
+            history.replaceState({ stage: currentStage, lang: currentLang }, '', url);
+          } catch {
+            /* Ignore file:// replaceState restrictions */
+          }
+        }
+
+        updateProgressUI();
+        updateModalToggleLabel();
+        if (filesDialog && filesDialog.open) {
+          updateModalMeta(getFileEntry(activeFileKey));
+        }
+        if (lightboxDialog && lightboxDialog.open && lastZoomBtn) {
+          const caption = getZoomCaption(lastZoomBtn);
+          lightboxImg.alt = caption;
+          lightboxTitle.textContent = caption;
+          lightboxCaption.textContent = caption;
+        }
+      }
+
+      // 9. Privacy-Preserving Click-to-Play YouTube Video Facade (+ file:// Guard)
       document.querySelectorAll('[data-youtube-facade]').forEach((container) => {
         const btn = container.querySelector('.video-facade-btn');
         if (!btn) return;
@@ -1966,6 +2193,7 @@ source .env</code></pre>
       });
 
       // Initial render
+      applyLanguage(currentLang, { updateUrl: false });
       applyStageDOM(currentStage, false);
     })();
   </script>
