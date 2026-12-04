@@ -2,6 +2,10 @@
 
 ## Change Log
 
+### [2026-12-04 21:41:00 +08:00]
+- Added a new **Hands-On Labs** section (`#hands-on-labs`) above **English Publications** in [index.html](file:///Users/bharen/Documents/Blogs/index.html), with subtle slate/teal section accent styling (`.section-title.lab-title::before`) and pill badge (`.badge-lab`).
+- Added a card linking to [handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html) (**"Spec-Driven AI Agent Development with Antigravity CLI"**, badged `AI Dojo S3 • EN / JP`, dated `December 4, 2026`, `Open lab →`).
+
 ### [2026-12-04 21:08:00 +08:00]
 - Added full bilingual **English (`en`, default) and Japanese (`ja`)** support to the hands-on workshop blog guide in [handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html) and [handsonlabs/aidojo/2026/S3/lab1specbasedagent/css/styles.css](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab1specbasedagent/css/styles.css), matching the repository's zero-flicker `html[data-lang="en"|"ja"]` instant-switching pattern:
   - **CSS (`css/styles.css`)**: Added `html[data-lang="ja"] [data-lang-en]` and `html[data-lang="en"] [data-lang-ja]` visibility rules inside `@layer reset`, added `"Noto Sans JP"`, `"Hiragino Kaku Gothic ProN"`, and `"Yu Gothic"` to `--font-sans` and `--font-display`, styled the segmented `.lang-switch` / `.lang-btn` toggle (`aria-pressed="true"` highlight + focus-visible ring), added compact `<= 640px` sizing for `.mobile-menu-bar` items to prevent overflow on 390px viewports, and added `white-space: nowrap; flex-shrink: 0` on `.nb-illustration figcaption > span:last-child` / `.step-figure figcaption > span:last-child` so Japanese zoom hints stay on a single line.

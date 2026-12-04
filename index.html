@@ -180,6 +180,10 @@
       background: linear-gradient(to bottom, var(--accent-teal), var(--accent-violet));
     }
 
+    .section-title.lab-title::before {
+      background: linear-gradient(to bottom, #334155, var(--accent-teal));
+    }
+
     /* Grid Layout */
     .blog-grid {
       display: grid;
@@ -250,6 +254,12 @@
       background-color: #ccfbf1;
       color: #0f766e;
       border: 1px solid #99f6e4;
+    }
+
+    .badge-lab {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
     }
 
     .blog-title {
@@ -378,6 +388,28 @@
     <div class="intro-section">
       <p class="page-subtitle">Exploring the frontier of autonomous agentic coding, AI memory systems, and modern
         software paradigms.</p>
+    </div>
+
+    <!-- Hands-On Labs Section -->
+    <h2 class="section-title lab-title" id="hands-on-labs">Hands-On Labs</h2>
+    <div class="blog-grid">
+
+      <!-- AI Dojo 2026 S3 Lab 1: SpecEngine v2 -->
+      <a href="handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html"
+        class="blog-card">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="badge badge-lab">AI Dojo S3 &bull; EN / JP</span>
+            <span class="blog-date">December 4, 2026</span>
+          </div>
+          <h3 class="blog-title">Spec-Driven AI Agent Development with Antigravity CLI</h3>
+          <p class="blog-desc">Bilingual (English / 日本語) step-by-step hands-on workshop guide to building SpecEngine v2—a 14-agent Google ADK system—using Antigravity CLI (agy), Agents CLI, Vertex AI, and Cloud Storage Blackboard.</p>
+        </div>
+        <div class="card-footer">
+          <span class="read-more">Open lab &rarr;</span>
+        </div>
+      </a>
+
     </div>
 
     <!-- English Publications Section -->
