@@ -50,14 +50,14 @@
             <span class="brand-dot" aria-hidden="true"></span>
             <span>AI DOJO S3 &bull; LAB 1</span>
           </div>
-          <span class="hud-pill tabular"><span data-lang-en>~45 min</span><span data-lang-ja>約45分</span></span>
+          <span class="hud-pill tabular"><span data-lang-en>~55 min</span><span data-lang-ja>約55分</span></span>
         </div>
       </div>
 
       <div class="sidebar-telemetry" role="region" aria-label="Lab Completion Progress">
         <div class="sidebar-telemetry-pills">
           <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
-          <span class="hud-pill tabular" data-hud-done>0 / 6 Done</span>
+          <span class="hud-pill tabular" data-hud-done>0 / 7 Done</span>
         </div>
         <div class="stage-rail-progress" aria-hidden="true">
           <div class="stage-rail-progress-fill" data-progress-fill></div>
@@ -136,6 +136,15 @@
                   <span class="step-node-label"><span data-lang-en>Test with ADK Web UI</span><span data-lang-ja>ADK Web UI でのテスト</span></span>
                 </span>
                 <span class="step-node-dur"><span data-lang-en>7m</span><span data-lang-ja>7分</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-7" class="step-node" data-stage-nav="stage-7">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-7">7</span>
+                  <span class="step-node-label"><span data-lang-en>Deploy to Cloud Run</span><span data-lang-ja>Cloud Run へのデプロイ</span></span>
+                </span>
+                <span class="step-node-dur"><span data-lang-en>8m</span><span data-lang-ja>8分</span></span>
               </a>
             </li>
           </ul>
@@ -284,6 +293,7 @@
               <li><span data-lang-en><strong>Deterministic Control Around Probabilistic Agents:</strong> How to combine LLM reasoning and Google Search grounding in Google ADK with programmatic <code>BaseAgent</code> gates, zero-token EARS linting, hard loop/search caps, and resumable Cloud Storage Blackboard state.</span><span data-lang-ja><strong>確率的エージェントに対する決定論的制御：</strong>Google ADK における LLM 推論および Google 検索グラウンディングを、プログラムによる <code>BaseAgent</code> ゲート、トークン消費ゼロの EARS リント、厳格なループ／検索上限、再開可能な Cloud Storage Blackboard の状態管理と組み合わせる方法。</span></li>
               <li><span data-lang-en><strong>Multi-SDK Isolation, Multimodal Publishing &amp; Live Streaming:</strong> How to run the <code>google-antigravity</code> Python SDK in an isolated <code>uv</code> subprocess, render architecture diagrams with <code>gemini-nano-banana-2.1</code> into styled pure-Python PDFs, and stream live tokens over Server-Sent Events (SSE).</span><span data-lang-ja><strong>マルチ SDK の分離、マルチモーダル発行、ライブストリーミング：</strong><code>google-antigravity</code> Python SDK を分離された <code>uv</code> サブプロセスで実行し、<code>gemini-nano-banana-2.1</code> でアーキテクチャ図をレンダリングしてスタイル付きのピュア Python PDF を生成し、Server-Sent Events（SSE）でライブトークンをストリーミングする方法。</span></li>
               <li><span data-lang-en><strong>Automated Trajectory Evaluation:</strong> How to verify scope gates, tool usage, and multi-agent handoff compliance systematically with <code>pytest</code>, <code>agents-cli lint</code>, <code>agents-cli eval run</code>, and <code>agents-cli playground</code>.</span><span data-lang-ja><strong>自動トラジェクトリ評価：</strong><code>pytest</code>、<code>agents-cli lint</code>、<code>agents-cli eval run</code>、<code>agents-cli playground</code> を用いて、スコープゲート、ツール使用状況、マルチエージェント間のハンドオフ準拠を体系的に検証する方法。</span></li>
+              <li><span data-lang-en><strong>Serverless Deployment to Cloud Run:</strong> How to deploy your verified ADK agent and Web UI to <strong>Google Cloud Run</strong> (<code>GA</code>) directly from <code>agy</code>, open the live service URL, and verify the running service in the Google Cloud Run Console.</span><span data-lang-ja><strong>Cloud Run へのサーバーレスデプロイ：</strong><code>agy</code> から直接、検証済み ADK エージェントと Web UI を <strong>Google Cloud Run</strong>（<code>GA</code>）へデプロイし、ライブサービス URL を開いて Google Cloud Run コンソールで稼働状況を確認する方法。</span></li>
             </ul>
 
             <div class="stage-pager">
@@ -299,7 +309,7 @@
         <section id="stage-1" class="guide-stage" data-stage="stage-1" aria-labelledby="stage-1-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 1 / 6</span><span data-lang-ja>ステージ 1 / 6</span></span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 1 / 7</span><span data-lang-ja>ステージ 1 / 7</span></span>
               <span class="eyebrow eyebrow--amber"><span data-lang-en>PREPARATION &bull; ~5 MIN</span><span data-lang-ja>事前準備 &bull; 約 5 分</span></span>
             </div>
             <h2 id="stage-1-heading" tabindex="-1"><span data-lang-en>Stage 1: Set Up Google Cloud Credits &amp; Create a Project</span><span data-lang-ja>ステージ 1：Google Cloud クレジットの設定とプロジェクトの作成</span></h2>
@@ -494,7 +504,7 @@
         <section id="stage-2" class="guide-stage" data-stage="stage-2" aria-labelledby="stage-2-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 2 / 6</span><span data-lang-ja>ステージ 2 / 6</span></span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 2 / 7</span><span data-lang-ja>ステージ 2 / 7</span></span>
               <span class="eyebrow eyebrow--amber"><span data-lang-en>PREPARATION &bull; ~5 MIN</span><span data-lang-ja>準備 &bull; 約5分</span></span>
             </div>
             <h2 id="stage-2-heading" tabindex="-1"><span data-lang-en>Stage 2: Google Cloud Shell Editor, Starter Upload &amp; APIs</span><span data-lang-ja>ステージ 2：Google Cloud Shell Editor、スターターファイルのアップロード、API の有効化</span></h2>
@@ -816,7 +826,7 @@ ls -la ~/aidojo-specengine</code></pre>
         <section id="stage-3" class="guide-stage" data-stage="stage-3" aria-labelledby="stage-3-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 3 / 6</span><span data-lang-ja>ステージ 3 / 6</span></span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 3 / 7</span><span data-lang-ja>ステージ 3 / 7</span></span>
               <span class="eyebrow eyebrow--amber"><span data-lang-en>PREPARATION &bull; ~5 MIN</span><span data-lang-ja>準備 &bull; 約 5 分</span></span>
             </div>
             <h2 id="stage-3-heading" tabindex="-1"><span data-lang-en>Stage 3: Antigravity CLI (<code>agy</code>), <code>agents-cli</code> &amp; Lab Skill Setup</span><span data-lang-ja>ステージ 3：Antigravity CLI（<code>agy</code>）、<code>agents-cli</code>、ラボ用スキルのセットアップ</span></h2>
@@ -975,7 +985,7 @@ agy</code></pre>
         <section id="stage-4" class="guide-stage" data-stage="stage-4" aria-labelledby="stage-4-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 4 / 6</span><span data-lang-ja>ステージ 4 / 6</span></span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 4 / 7</span><span data-lang-ja>ステージ 4 / 7</span></span>
               <span class="eyebrow eyebrow--blue"><span data-lang-en>SPEC-DRIVEN BUILD &bull; ~15 MIN</span><span data-lang-ja>仕様駆動ビルド &bull; 約 15 分</span></span>
             </div>
             <h2 id="stage-4-heading" tabindex="-1"><span data-lang-en>Stage 4: Build SpecEngine</span><span data-lang-ja>ステージ 4：SpecEngine の構築</span></h2>
@@ -1105,7 +1115,7 @@ Project settings:
         <section id="stage-5" class="guide-stage" data-stage="stage-5" aria-labelledby="stage-5-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 5 / 6</span><span data-lang-ja>ステージ 5 / 6</span></span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 5 / 7</span><span data-lang-ja>ステージ 5 / 7</span></span>
               <span class="eyebrow eyebrow--blue"><span data-lang-en>EVALUATION &bull; ~10 MIN</span><span data-lang-ja>評価 &bull; 約 10 分</span></span>
             </div>
             <h2 id="stage-5-heading" tabindex="-1"><span data-lang-en>Stage 5: Trajectory Evaluation</span><span data-lang-ja>ステージ 5：トラジェクトリ評価</span></h2>
@@ -1186,7 +1196,7 @@ Project settings:
         <section id="stage-6" class="guide-stage" data-stage="stage-6" aria-labelledby="stage-6-heading" hidden>
           <div class="stage-header-card">
             <div class="eyebrow-row">
-              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 6 / 6</span><span data-lang-ja>ステージ 6 / 6</span></span>
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 6 / 7</span><span data-lang-ja>ステージ 6 / 7</span></span>
               <span class="eyebrow eyebrow--emerald"><span data-lang-en>LIVE DEMO &bull; ~7 MIN</span><span data-lang-ja>ライブデモ &bull; 約 7 分</span></span>
             </div>
             <h2 id="stage-6-heading" tabindex="-1"><span data-lang-en>Stage 6: Test with ADK Web UI</span><span data-lang-ja>ステージ 6：ADK Web UI でテスト</span></h2>
@@ -1271,27 +1281,98 @@ source .env</code></pre>
             </ol>
           </div>
 
+          <div class="stage-footer-card" role="region" aria-label="Stage 6 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>STAGE 6 CHECKLIST</span><span data-lang-ja>ステージ 6 チェックリスト</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-6" aria-pressed="false"><span data-lang-en>Mark Stage 6 Complete</span><span data-lang-ja>ステージ 6 を完了にする</span></button>
+            </div>
+            <ul class="completed-now-list">
+              <li><span data-lang-en>Streamed live tokens and stage banners in the <strong>ADK Web UI</strong> (<code>adk web</code>).</span><span data-lang-ja><strong>ADK Web UI</strong>（<code>adk web</code>）でライブトークンとステージバナーのストリーミングを確認しました。</span></li>
+              <li><span data-lang-en>Verified canonical <code>specification.md</code>, styled <code>specification.pdf</code>, and Nano Banana 2.1 diagram PNGs in Google Cloud Storage.</span><span data-lang-ja>Google Cloud Storage で正式な <code>specification.md</code>、スタイル付き <code>specification.pdf</code>、および Nano Banana 2.1 の図表 PNG を確認しました。</span></li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#stage-5" class="btn btn-ghost"><span data-lang-en>&larr; Stage 5</span><span data-lang-ja>&larr; ステージ 5</span></a>
+              <a href="#stage-7" class="btn btn-primary" data-auto-complete-stage="stage-6"><span data-lang-en>Complete &amp; Next: Stage 7 &rarr;</span><span data-lang-ja>完了して次へ：ステージ 7 &rarr;</span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 7: DEPLOY TO CLOUD RUN                                    -->
+        <!-- =============================================================== -->
+        <section id="stage-7" class="guide-stage" data-stage="stage-7" aria-labelledby="stage-7-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark"><span data-lang-en>STAGE 7 / 7</span><span data-lang-ja>ステージ 7 / 7</span></span>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>DEPLOYMENT &bull; ~8 MIN</span><span data-lang-ja>デプロイ &bull; 約 8 分</span></span>
+            </div>
+            <h2 id="stage-7-heading" tabindex="-1"><span data-lang-en>Stage 7: Deploy to Cloud Run</span><span data-lang-ja>ステージ 7：Cloud Run へのデプロイ</span></h2>
+            <p class="lead-text"><span data-lang-en>Deploy your verified SpecEngine v2 agent and Web UI to <strong>Google Cloud Run</strong> (<code>GA</code>) directly from Antigravity CLI (<code>agy</code>), open the live service URL, and confirm the deployment in the Google Cloud Run Console.</span><span data-lang-ja>検証済みの SpecEngine v2 エージェントと Web UI を Antigravity CLI（<code>agy</code>）から直接 <strong>Google Cloud Run</strong>（<code>GA</code>）へデプロイし、ライブサービス URL を開いて Google Cloud Run コンソールでデプロイ結果を確認します。</span></p>
+          </div>
+
+          <div class="content-card">
+            <h3><span data-lang-en>Deploy the Agent to Cloud Run with Web UI</span><span data-lang-ja>Web UI 付きでエージェントを Cloud Run へデプロイする</span></h3>
+            <p class="lead-text"><span data-lang-en>Stage 2 already enabled <code>run.googleapis.com</code>, <code>cloudbuild.googleapis.com</code>, and <code>artifactregistry.googleapis.com</code>. Follow the steps below to publish your agent as a serverless Cloud Run service:</span><span data-lang-ja>ステージ 2 で <code>run.googleapis.com</code>、<code>cloudbuild.googleapis.com</code>、および <code>artifactregistry.googleapis.com</code> はすでに有効化済みです。以下の手順で、エージェントをサーバーレスの Cloud Run サービスとして公開します。</span></p>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <p><span data-lang-en>Return to your running <strong>Antigravity CLI (<code>agy</code>)</strong> terminal in Cloud Shell Editor. If <code>adk web</code> is still running in another terminal from Stage 6, you can stop it with <code>Ctrl+C</code>. (If <code>agy</code> was closed, reopen it from <code>~/aidojo-specengine</code> with <code>export AGY_ADC_AUTH=true &amp;&amp; agy</code>.)</span><span data-lang-ja>Cloud Shell エディタで実行中の <strong>Antigravity CLI（<code>agy</code>）</strong>ターミナルに戻ります。ステージ 6 で起動した <code>adk web</code> が別のターミナルで動作している場合は、<code>Ctrl+C</code> で停止できます（<code>agy</code> を閉じた場合は、<code>~/aidojo-specengine</code> で <code>export AGY_ADC_AUTH=true &amp;&amp; agy</code> を実行して再起動してください）。</span></p>
+              </li>
+
+              <li class="step-item">
+                <p><span data-lang-en>Paste the following prompt into <code>agy</code> to build and deploy your agent to Google Cloud Run with the Web UI enabled and unauthenticated access allowed:</span><span data-lang-ja>以下のプロンプトを <code>agy</code> に貼り付けて、Web UI を有効にし、未認証アクセスを許可した状態でエージェントを Google Cloud Run にビルド＆デプロイします：</span></p>
+                <div class="cmd-card cmd-card--prompt">
+                  <div class="cmd-bar">
+                    <span class="cmd-label"><span data-lang-en>Antigravity CLI (agy) &bull; Deploy to Cloud Run</span><span data-lang-ja>Antigravity CLI（agy）&bull; Cloud Run へのデプロイ</span></span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="prompt-s7-deploy" aria-label="Copy Deploy to Cloud Run prompt">
+                        <span class="icon-copy"><span data-lang-en>Copy</span><span data-lang-ja>コピー</span></span>
+                        <span class="icon-check" aria-hidden="true"><span data-lang-en>Copied &#10003;</span><span data-lang-ja>コピー済み &#10003;</span></span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="prompt-s7-deploy" role="region" aria-label="Deploy to Cloud Run Prompt" tabindex="0"><code>Deploy this Agent to the cloud run with web UI, allow unauthenticated access</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p><span data-lang-en>Wait for the deployment to complete (typically 2–5 minutes while Cloud Build packages the container and Cloud Run provisions the revision). Once complete, a <strong>Cloud Run service URL</strong> is displayed in the output (for example, <code>https://&lt;service-name&gt;-&lt;hash&gt;.&lt;region&gt;.run.app</code>). Click (<code>Ctrl+Click</code> / <code>Cmd+Click</code>) or open that URL in your browser to access your deployed agent's Web UI.</span><span data-lang-ja>デプロイが完了するまで待ちます（Cloud Build によるコンテナのパッケージングと Cloud Run リビジョンのプロビジョニングに通常 2〜5 分かかります）。デプロイが完了すると、出力に <strong>Cloud Run サービス URL</strong>（例：<code>https://&lt;service-name&gt;-&lt;hash&gt;.&lt;region&gt;.run.app</code>）が表示されます。その URL をクリック（<code>Ctrl+クリック</code>／<code>Cmd+クリック</code>）またはブラウザで開き、デプロイされたエージェントの Web UI にアクセスしてください。</span></p>
+              </li>
+
+              <li class="step-item">
+                <p><span data-lang-en>After deploying, open the <a href="https://console.cloud.google.com/run" data-cloud-run-link target="_blank" rel="noopener noreferrer"><strong>Google Cloud Run Console (<code>https://console.cloud.google.com/run</code>)</strong></a> in your browser to check that your service is listed and deployed in project <code><span data-project-token>&lt;YOUR_PROJECT_ID&gt;</span></code> with a healthy green status indicator. Click your service name to inspect its public URL, active revision, logs, and metrics.</span><span data-lang-ja>デプロイ後、ブラウザで <a href="https://console.cloud.google.com/run" data-cloud-run-link target="_blank" rel="noopener noreferrer"><strong>Google Cloud Run コンソール（<code>https://console.cloud.google.com/run</code>）</strong></a> を開き、プロジェクト <code><span data-project-token>&lt;YOUR_PROJECT_ID&gt;</span></code> にサービスがデプロイされ、正常な緑色のステータスで表示されていることを確認してください。サービス名をクリックすると、公開 URL、アクティブなリビジョン、ログ、およびメトリクスを確認できます。</span></p>
+              </li>
+            </ol>
+
+            <div class="callout callout--warn">
+              <strong><span data-lang-en>Workshop Security &amp; Cleanup Note:</span><span data-lang-ja>ワークショップのセキュリティとクリーンアップに関する注意：</span></strong>
+              <span data-lang-en>Allowing unauthenticated access makes your Cloud Run URL publicly reachable for quick hands-on testing. For production agents, require IAM authentication or Identity-Aware Proxy, and delete or restrict your workshop service from the <a href="https://console.cloud.google.com/run" data-cloud-run-link target="_blank" rel="noopener noreferrer">Cloud Run Console</a> once you finish experimenting.</span><span data-lang-ja>未認証アクセスを許可すると、ハンズオンでの動作確認のために Cloud Run の URL へ誰でもアクセス可能になります。本番環境のエージェントでは IAM 認証または Identity-Aware Proxy を必須とし、実験が終わったら <a href="https://console.cloud.google.com/run" data-cloud-run-link target="_blank" rel="noopener noreferrer">Cloud Run コンソール</a>からワークショップ用サービスを削除またはアクセス制限してください。</span>
+            </div>
+          </div>
+
           <div class="content-card">
             <h3><span data-lang-en>What's Next &amp; Official Resources</span><span data-lang-ja>次のステップと公式リソース</span></h3>
             <ul class="simple-bullets">
-              <li><span data-lang-en><strong>Deploy to Cloud Run or Agent Runtime:</strong> Enhance your verified prototype anytime with <code>agents-cli scaffold enhance</code> using the <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI Documentation</a>.</span><span data-lang-ja><strong>Cloud Run または Agent Runtime へのデプロイ：</strong><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI ドキュメント</a>を参照し、<code>agents-cli scaffold enhance</code> を使って検証済みプロトタイプをいつでも拡張できます。</span></li>
+              <li><span data-lang-en><strong>Manage &amp; Harden Cloud Run Services:</strong> Configure custom domains, concurrency, secrets, and IAM authentication in the <a href="https://docs.cloud.google.com/run/docs" target="_blank" rel="noopener noreferrer">Google Cloud Run Documentation</a>, or enhance your project anytime with <code>agents-cli scaffold enhance</code> using the <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI Documentation</a>.</span><span data-lang-ja><strong>Cloud Run サービスの管理と強化：</strong><a href="https://docs.cloud.google.com/run/docs" target="_blank" rel="noopener noreferrer">Google Cloud Run ドキュメント</a>でカスタムドメイン、同時実行数、シークレット、IAM 認証を設定できるほか、<a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI ドキュメント</a>を参照して <code>agents-cli scaffold enhance</code> でいつでもプロジェクトを拡張できます。</span></li>
               <li><span data-lang-en><strong>Explore Multi-Agent Patterns:</strong> Dive deeper into <code>SequentialAgent</code>, <code>LoopAgent</code>, and SSE streaming in the <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) Documentation</a>.</span><span data-lang-ja><strong>マルチエージェントパターンの探求：</strong><a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Agent Development Kit（ADK）ドキュメント</a>で、<code>SequentialAgent</code>、<code>LoopAgent</code>、SSE ストリーミングについてさらに詳しく学べます。</span></li>
               <li><span data-lang-en><strong>Build Reusable Skills:</strong> Package your own team workflows into portable <code>SKILL.md</code> bundles with <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> and <a href="https://docs.cloud.google.com/storage/docs" target="_blank" rel="noopener noreferrer">Google Cloud Storage Documentation</a>.</span><span data-lang-ja><strong>再利用可能なスキルの構築：</strong><a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> および <a href="https://docs.cloud.google.com/storage/docs" target="_blank" rel="noopener noreferrer">Google Cloud Storage ドキュメント</a>を活用して、チームのワークフローを移植性の高い <code>SKILL.md</code> バンドルにパッケージ化できます。</span></li>
             </ul>
           </div>
 
-          <div class="stage-footer-card" role="region" aria-label="Stage 6 Completion">
+          <div class="stage-footer-card" role="region" aria-label="Stage 7 Completion">
             <div class="stage-footer-top">
-              <span class="eyebrow eyebrow--emerald"><span data-lang-en>LAB COMPLETE &bull; 6 / 6</span><span data-lang-ja>ラボ完了 &bull; 6 / 6</span></span>
-              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-6" aria-pressed="false"><span data-lang-en>Mark Stage 6 Complete</span><span data-lang-ja>ステージ 6 を完了にする</span></button>
+              <span class="eyebrow eyebrow--emerald"><span data-lang-en>LAB COMPLETE &bull; 7 / 7</span><span data-lang-ja>ラボ完了 &bull; 7 / 7</span></span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-7" aria-pressed="false"><span data-lang-en>Mark Stage 7 Complete</span><span data-lang-ja>ステージ 7 を完了にする</span></button>
             </div>
             <ul class="completed-now-list">
-              <li><span data-lang-en>Streamed live tokens and stage banners in the <strong>ADK Web UI</strong> (<code>adk web</code>).</span><span data-lang-ja><strong>ADK Web UI</strong>（<code>adk web</code>）でライブトークンとステージバナーのストリーミングを確認しました。</span></li>
-              <li><span data-lang-en>Verified canonical <code>specification.md</code>, styled <code>specification.pdf</code>, and Nano Banana 2.1 diagram PNGs in Google Cloud Storage!</span><span data-lang-ja>Google Cloud Storage で正式な <code>specification.md</code>、スタイル付き <code>specification.pdf</code>、および Nano Banana 2.1 の図表 PNG を確認しました！</span></li>
+              <li><span data-lang-en>Deployed SpecEngine v2 to <strong>Google Cloud Run</strong> with Web UI and unauthenticated access using Antigravity CLI (<code>agy</code>).</span><span data-lang-ja>Antigravity CLI（<code>agy</code>）を使用して、SpecEngine v2 を Web UI 付き・未認証アクセス許可で <strong>Google Cloud Run</strong> にデプロイしました。</span></li>
+              <li><span data-lang-en>Opened the displayed live Cloud Run service URL to confirm the Web UI is reachable.</span><span data-lang-ja>表示されたライブ Cloud Run サービス URL を開き、Web UI にアクセスできることを確認しました。</span></li>
+              <li><span data-lang-en>Verified the deployed service status in the <a href="https://console.cloud.google.com/run" data-cloud-run-link target="_blank" rel="noopener noreferrer">Google Cloud Run Console</a>!</span><span data-lang-ja><a href="https://console.cloud.google.com/run" data-cloud-run-link target="_blank" rel="noopener noreferrer">Google Cloud Run コンソール</a>でデプロイ済みサービスのステータスを確認しました！</span></li>
             </ul>
             <div class="stage-pager">
-              <a href="#stage-5" class="btn btn-ghost"><span data-lang-en>&larr; Stage 5</span><span data-lang-ja>&larr; ステージ 5</span></a>
-              <a href="#overview" class="btn btn-primary" data-auto-complete-stage="stage-6"><span data-lang-en>Finish Lab &amp; Return to Overview &uarr;</span><span data-lang-ja>ラボを完了して概要に戻る &uarr;</span></a>
+              <a href="#stage-6" class="btn btn-ghost"><span data-lang-en>&larr; Stage 6</span><span data-lang-ja>&larr; ステージ 6</span></a>
+              <a href="#overview" class="btn btn-primary" data-auto-complete-stage="stage-7"><span data-lang-en>Finish Lab &amp; Return to Overview &uarr;</span><span data-lang-ja>ラボを完了して概要に戻る &uarr;</span></a>
             </div>
           </div>
         </section>
@@ -1317,7 +1398,7 @@ source .env</code></pre>
       <div class="sidebar-top-row">
         <div class="sidebar-telemetry-pills">
           <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
-          <span class="hud-pill tabular" data-hud-done>0 / 6 Done</span>
+          <span class="hud-pill tabular" data-hud-done>0 / 7 Done</span>
         </div>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
@@ -1335,6 +1416,7 @@ source .env</code></pre>
         <li><a href="#stage-4" class="step-node" data-stage-nav="stage-4"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-4">4</span><span class="step-node-label"><span data-lang-en>Build SpecEngine</span><span data-lang-ja>SpecEngine の構築</span></span></span><span class="step-node-dur"><span data-lang-en>15m</span><span data-lang-ja>15分</span></span></a></li>
         <li><a href="#stage-5" class="step-node" data-stage-nav="stage-5"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-5">5</span><span class="step-node-label"><span data-lang-en>Tests &amp; Trajectory Eval</span><span data-lang-ja>テストとトラジェクトリ評価</span></span></span><span class="step-node-dur"><span data-lang-en>10m</span><span data-lang-ja>10分</span></span></a></li>
         <li><a href="#stage-6" class="step-node" data-stage-nav="stage-6"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-6">6</span><span class="step-node-label"><span data-lang-en>Test with ADK Web UI</span><span data-lang-ja>ADK Web UI でのテスト</span></span></span><span class="step-node-dur"><span data-lang-en>7m</span><span data-lang-ja>7分</span></span></a></li>
+        <li><a href="#stage-7" class="step-node" data-stage-nav="stage-7"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-7">7</span><span class="step-node-label"><span data-lang-en>Deploy to Cloud Run</span><span data-lang-ja>Cloud Run へのデプロイ</span></span></span><span class="step-node-dur"><span data-lang-en>8m</span><span data-lang-ja>8分</span></span></a></li>
       </ul>
     </nav>
 
@@ -1414,27 +1496,30 @@ source .env</code></pre>
         'stage-3',
         'stage-4',
         'stage-5',
-        'stage-6'
+        'stage-6',
+        'stage-7'
       ];
 
       const STAGE_LABELS_I18N = {
         en: {
           'overview': 'Overview',
-          'stage-1': 'Stage 1 / 6',
-          'stage-2': 'Stage 2 / 6',
-          'stage-3': 'Stage 3 / 6',
-          'stage-4': 'Stage 4 / 6',
-          'stage-5': 'Stage 5 / 6',
-          'stage-6': 'Stage 6 / 6'
+          'stage-1': 'Stage 1 / 7',
+          'stage-2': 'Stage 2 / 7',
+          'stage-3': 'Stage 3 / 7',
+          'stage-4': 'Stage 4 / 7',
+          'stage-5': 'Stage 5 / 7',
+          'stage-6': 'Stage 6 / 7',
+          'stage-7': 'Stage 7 / 7'
         },
         ja: {
           'overview': '概要',
-          'stage-1': 'ステージ 1 / 6',
-          'stage-2': 'ステージ 2 / 6',
-          'stage-3': 'ステージ 3 / 6',
-          'stage-4': 'ステージ 4 / 6',
-          'stage-5': 'ステージ 5 / 6',
-          'stage-6': 'ステージ 6 / 6'
+          'stage-1': 'ステージ 1 / 7',
+          'stage-2': 'ステージ 2 / 7',
+          'stage-3': 'ステージ 3 / 7',
+          'stage-4': 'ステージ 4 / 7',
+          'stage-5': 'ステージ 5 / 7',
+          'stage-6': 'ステージ 6 / 7',
+          'stage-7': 'ステージ 7 / 7'
         }
       };
 
@@ -1507,7 +1592,7 @@ source .env</code></pre>
       }
 
       function updateProgressUI() {
-        const total = 6;
+        const total = 7;
         const doneCount = completedStages.size;
         const pct = Math.round((doneCount / total) * 100);
         const isJa = currentLang === 'ja';
@@ -1783,6 +1868,11 @@ source .env</code></pre>
         });
         document.querySelectorAll('[data-bucket-token]').forEach((span) => {
           span.textContent = cleanBucket || '<YOUR_BUCKET_NAME>';
+        });
+        document.querySelectorAll('[data-cloud-run-link]').forEach((link) => {
+          link.href = cleanProj
+            ? `https://console.cloud.google.com/run?project=${encodeURIComponent(cleanProj)}`
+            : 'https://console.cloud.google.com/run';
         });
 
         safeWriteStorage(STORAGE_KEYS.project, cleanProj);

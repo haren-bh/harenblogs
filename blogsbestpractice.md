@@ -77,6 +77,7 @@ When publishing hands-on event workshops or multi-track tutorials as static HTML
   * Include **architecture or flow diagrams** (e.g., Mermaid diagrams or clean SVG/PNG visuals) whenever explaining multi-step workflows, agent memory/routing layers, request/gateway topologies, or evaluation pipelines.
   * Use **charts** for benchmark or cost/latency comparisons, always citing the exact benchmark version and source Model Card or blog.
 * **Show, don't just tell:** Whenever a launch includes a developer surface, show a concise, copy-pasteable CLI command, API parameter, or SDK snippet (e.g., `gcloud`, `adk`, `agy`, or Python/TypeScript SDK) alongside links to runnable samples.
+* **No gray-background inline code pills in prose:** In HTML blogs and interactive hands-on guides, do **not** render inline `<code>` tokens inside body prose with gray rounded background boxes, borders, or pill padding (`background`, `border`, `padding`), as dense inline chips break reading flow (especially in Japanese/EN text). Render inline technical terms, identifiers, and emphasis in clean **boldface** (`font-weight: 700; background: none; border: 0; padding: 0`), reserving styled code containers strictly for multi-line `<pre><code>` command and prompt blocks.
 
 ---
 
