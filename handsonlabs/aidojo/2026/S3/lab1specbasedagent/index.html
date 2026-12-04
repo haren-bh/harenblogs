@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spec-Driven AI Agent Development with Antigravity CLI | AI Dojo Hands-On Lab</title>
+  <meta name="description" content="Step-by-step hands-on lab guide to Spec-Driven AI Agent Development with Antigravity CLI (agy), Agents CLI, and Google ADK—building SpecEngine v2 on Google Cloud.">
+  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111315'/%3E%3Cpath d='M16 6l9 5.2v9.6L16 26l-9-5.2v-9.6L16 6zm0 3.2L10 12.7l6 3.5 6-3.5-6-3.5zm-6.8 6.1v5.6l5.8 3.4v-5.6l-5.8-3.4zm13.6 0l-5.8 3.4v5.6l5.8-3.4v-5.6z' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <noscript>
+    <style>
+      .guide-stage[hidden] { display: flex !important; margin-top: 2rem; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =================================================================== -->
+    <!-- PERMANENT LEFT SIDEBAR NAVIGATION (Desktop > 960px)                 -->
+    <!-- =================================================================== -->
+    <aside class="left-sidebar" aria-label="Primary Workshop Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-top-row">
+          <a href="../../../../../index.html" class="btn btn-sm btn-ghost">&larr; All Blogs</a>
+          <span class="hud-pill tabular">~45 min</span>
+        </div>
+        <div class="sidebar-top-row">
+          <div class="brand-badge">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>AI DOJO S3 &bull; LAB 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-telemetry" role="region" aria-label="Lab Completion Progress">
+        <div class="sidebar-telemetry-pills">
+          <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
+          <span class="hud-pill tabular" data-hud-done>0 / 6 Done</span>
+        </div>
+        <div class="stage-rail-progress" aria-hidden="true">
+          <div class="stage-rail-progress-fill" data-progress-fill></div>
+        </div>
+      </div>
+
+      <div class="sidebar-param-box" role="region" aria-label="Lab Variables Sync">
+        <label for="sidebar-project-id">GCP Project ID (Auto-Sync)</label>
+        <input type="text" id="sidebar-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" spellcheck="false">
+        <label for="sidebar-bucket-name">GCS Bucket Name</label>
+        <input type="text" id="sidebar-bucket-name" class="text-input" data-bucket-input placeholder="e.g. my-specengine-bucket" spellcheck="false">
+      </div>
+
+      <div class="sidebar-nav-wrap">
+        <div class="sidebar-section-label">Lab Stages</div>
+        <nav aria-label="Workshop Stages">
+          <ul class="sidebar-stage-list">
+            <li>
+              <a href="#overview" class="step-node is-active" data-stage-nav="overview" aria-current="page">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="overview">0</span>
+                  <span class="step-node-label">Overview &amp; Architecture</span>
+                </span>
+                <span class="step-node-dur">START</span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-1" class="step-node" data-stage-nav="stage-1">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-1">1</span>
+                  <span class="step-node-label">Cloud Credits &amp; Project</span>
+                </span>
+                <span class="step-node-dur">5m</span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-2" class="step-node" data-stage-nav="stage-2">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-2">2</span>
+                  <span class="step-node-label">Cloud Shell &amp; APIs</span>
+                </span>
+                <span class="step-node-dur">5m</span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-3" class="step-node" data-stage-nav="stage-3">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-3">3</span>
+                  <span class="step-node-label">Antigravity CLI &amp; Skill</span>
+                </span>
+                <span class="step-node-dur">5m</span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-4" class="step-node" data-stage-nav="stage-4">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-4">4</span>
+                  <span class="step-node-label">Build SpecEngine</span>
+                </span>
+                <span class="step-node-dur">15m</span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-5" class="step-node" data-stage-nav="stage-5">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-5">5</span>
+                  <span class="step-node-label">Tests &amp; Trajectory Eval</span>
+                </span>
+                <span class="step-node-dur">10m</span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-6" class="step-node" data-stage-nav="stage-6">
+                <span class="step-node-left">
+                  <span class="step-node-badge" data-stage-badge="stage-6">6</span>
+                  <span class="step-node-label">Test with ADK Web UI</span>
+                </span>
+                <span class="step-node-dur">7m</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-sm" data-open-file="template">Starter Spec Files</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-toggle-all aria-pressed="false">Show All Stages</button>
+        <div class="sidebar-kbd-hint">Shortcut: Alt + &larr; / &rarr;</div>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- COMPACT MOBILE STICKY BAR (<= 960px)                                -->
+    <!-- =================================================================== -->
+    <header class="mobile-menu-bar" aria-label="Mobile Stage Bar">
+      <button type="button" id="drawer-open" class="btn btn-sm btn-primary" aria-expanded="false" aria-controls="mobile-drawer">&#9776; Stages</button>
+      <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
+      <button type="button" class="btn btn-sm" data-open-file="template">Specs</button>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN STAGE CONTENT COLUMN                                           -->
+    <!-- =================================================================== -->
+    <div class="content-column">
+      <main>
+        <!-- =============================================================== -->
+        <!-- STAGE 0: OVERVIEW & ARCHITECTURE                                -->
+        <!-- =============================================================== -->
+        <section id="overview" class="guide-stage" data-stage="overview" aria-labelledby="overview-heading">
+          <!-- 1 & 2: Why Spec-Driven Development Matters + Core CLI Tools -->
+          <div class="hero-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">HANDS-ON LAB GUIDE</span>
+              <span class="eyebrow eyebrow--blue">AI DOJO 2026 &bull; SEASON 3</span>
+            </div>
+
+            <h1 id="overview-heading" tabindex="-1">Spec-Driven AI Agent Development with Antigravity CLI</h1>
+
+            <p class="lead-text">
+              Why is <strong>Spec-Driven Development</strong> so important when building AI systems? Jumping straight into coding with a simple one-line prompt forces coding models to guess your business rules, skip edge cases, and stitch together fragile architectures. Instead, take time first to think deliberately about <strong>what needs to be built</strong>—and <strong>use AI tools to design and refine your specifications</strong> before generating code.
+            </p>
+
+            <div>
+              <h2 style="font-size:1.12rem;">Why Use AI Tools to Develop Your Specifications?</h2>
+              <ul class="simple-bullets" style="margin-top:0.55rem;">
+                <li><strong>Comprehensive — You Won't Miss Basic Details:</strong> AI helps you systematically think through user actors, explicit in-scope vs. out-of-scope boundaries, data schemas, API error cases, and verification scenarios that are easy to overlook manually.</li>
+                <li><strong>Access to Global Best Practices:</strong> You immediately draw on proven architectural patterns, security standards, and up-to-date engineering conventions from around the world rather than reinventing designs from scratch.</li>
+                <li><strong>Incorporate Difficult Technical Requirements Easily:</strong> Complex engineering mechanisms—such as bounded multi-agent verification loops, SSRF network protection, deterministic rubric scoring, and real-time token streaming—can be articulated clearly inside your spec so the coding agent implements them accurately on the first pass.</li>
+              </ul>
+            </div>
+
+            <div class="callout callout--info">
+              <strong>Core Tools Used in This Lab:</strong>
+              <ul class="simple-bullets" style="margin-top:0.45rem;">
+                <li><strong><a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>):</strong> Google's agentic coding CLI that runs directly in your terminal, reads your Markdown specifications, plans multi-file architectures, writes code, and runs tests interactively.</li>
+                <li><strong><a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>):</strong> Google's lifecycle toolkit for AI agents that standardizes scaffolding <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Google ADK</a> (<code>GA</code>) projects (<code>scaffold</code>), linting (<code>lint</code>), local interactive debugging (<code>run</code> / <code>playground</code>), and automated trajectory evaluations (<code>eval run</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5: Detailed Breakdown of What We Are Building -->
+          <div class="content-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--blue">SYSTEM ARCHITECTURE</span>
+            </div>
+            <h2>What We Are Building: SpecEngine v2</h2>
+            <p class="lead-text">
+              In this lab, you use spec-driven development to build <strong>SpecEngine v2</strong>—a 14-agent Google ADK system that transforms any raw software idea, feature prompt, or attached PDF/website reference into a verified, concise, AI-coder-ready <strong>6-section Markdown specification (<code>specification.md</code>)</strong>, <strong>rendered architecture diagrams (<code>diagrams/*.png</code>)</strong>, and a <strong>styled PDF (<code>specification.pdf</code>)</strong> backed by a session-scoped <strong>Google Cloud Storage (GCS) Blackboard</strong>.
+            </p>
+
+            <figure class="nb-illustration">
+              <button type="button" class="zoom-trigger" data-zoom-src="./images/architecture.webp" data-zoom-caption="SpecEngine v2 — Multi-Agent ADK Architecture (RootAgent, 3 Bounded Loops, Antigravity SDK SpecAuthor, Nano Banana 2.1 Publisher, and Session-Scoped GCS Blackboard)">
+                <picture>
+                  <source srcset="./images/architecture.webp" type="image/webp" width="1376" height="768">
+                  <img src="./images/architecture.png" alt="SpecEngine v2 Multi-Agent ADK Architecture diagram showing RootAgent, DataGroundingLoop, SpecCreatorAgent, SpecPublisher, and Session-Scoped GCS Blackboard" width="1376" height="768" fetchpriority="high">
+                </picture>
+              </button>
+              <figcaption>
+                <span>SpecEngine v2 — Multi-Agent ADK Architecture (<code>RootAgent</code> &rarr; 3 Bounded Loops &harr; Session-Scoped GCS Blackboard)</span>
+                <span>Click to zoom</span>
+              </figcaption>
+            </figure>
+
+            <ul class="simple-bullets">
+              <li><strong>Front-Door Orchestrator (<code>RootAgent</code> on <code>gemini-4-argon</code>):</strong> Enforces a strict <em>Specs-Only Scope Gate</em> (politely declining unrelated questions with zero tool calls), resolves your session GCS bucket in 3-tier priority (prompt &rarr; <code>.env</code>/session &rarr; ask once), and tracks crash-resumable state in <code>manifest.json</code>.</li>
+              <li><strong>Stage 1 &amp; 2 — Verified Research (<code>DataGroundingLoop</code>, Max 3 Loops):</strong> <code>ContextDataEnricher</code> checks your GCS bucket for relevant past specs and safely extracts user-provided URLs/PDFs (with SSRF protection), <code>WebDataEnricher</code> runs live Google Searches (strictly capped at 50 queries), and <code>DataVerifierAgent</code> + <code>DataGroundingGate</code> filter out deprecated libraries before drafting starts.</li>
+              <li><strong>Stage 3 — Iterative Authoring &amp; Verification (<code>SpecCreatorAgent</code>, Max 3 Loops):</strong> <code>SpecAuthor</code> (powered by the isolated <code>google-antigravity</code> Python SDK on <code>gemini-4-argon</code>) streams live Markdown tokens following EARS <code>shall</code> syntax and <code>Given/When/Then</code> tests, while <code>SpecLinter</code> (8 zero-token checks) and <code>SpecRubricVerifier</code> + <code>SpecVerifierGate</code> enforce a <code>&ge; 85/100</code> rubric score with <code>0</code> critical blockers.</li>
+              <li><strong>Stage 4 — Diagram &amp; PDF Publishing (<code>SpecPublisher</code>, Max 3 Loops):</strong> <code>SpecOutputGenerator</code> preserves approved requirement wording verbatim, renders Section 5 Mermaid diagrams into crisp PNGs using <strong>Nano Banana 2.1 (<code>gemini-nano-banana-2.1</code>, <code>GA</code>)</strong>, compiles a pure-Python <code>fpdf2</code> PDF, and verifies structural integrity with <code>SpecOutputVerifier</code> (<code>pypdf</code>).</li>
+            </ul>
+          </div>
+
+          <!-- 3: Only the 2 Required Starter Markdown Files (No Line Numbers) -->
+          <div class="content-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--emerald">STARTER FILES</span>
+            </div>
+            <h2>Lab Starter Specifications</h2>
+            <p class="lead-text">
+              You only need the two Markdown specification files below. Preview or download them now—in <strong>Stage 2</strong>, you will upload both into Google Cloud Shell Editor so <code>agy</code> can build SpecEngine v2 directly from your specs.
+            </p>
+
+            <div class="starter-grid">
+              <div class="starter-card">
+                <div>
+                  <div class="starter-card-head">
+                    <h3>ai_spec_template.md</h3>
+                  </div>
+                  <p>Canonical 6-section AI-Coder Software Specification Template defining EARS <code>shall</code> syntax, data/API contracts, <code>Given/When/Then</code> traceability, and Mermaid diagrams.</p>
+                </div>
+                <div class="starter-card-actions">
+                  <button type="button" class="btn btn-sm" data-open-file="template">Preview</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="template">Download .md</button>
+                </div>
+              </div>
+
+              <div class="starter-card">
+                <div>
+                  <div class="starter-card-head">
+                    <h3>SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md</h3>
+                  </div>
+                  <p>Natural-language behavioral and architectural specification defining all 14 agents, bounded verification loops, 50-search cap, 100-point rubric, and GCS Blackboard lifecycle.</p>
+                </div>
+                <div class="starter-card-actions">
+                  <button type="button" class="btn btn-sm" data-open-file="guideline">Preview</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="guideline">Download .md</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4: What You Will Learn (Replaces 7-Stage Roadmap) -->
+          <div class="content-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">LEARNING OUTCOMES</span>
+            </div>
+            <h2>What You Will Learn</h2>
+            <ul class="simple-bullets">
+              <li><strong>Spec-Driven Agent Engineering:</strong> How to pair an output contract (<code>ai_spec_template.md</code>) with a behavioral system specification (<code>SpecEngine v2</code>) so coding agents build complex systems cleanly without guesswork.</li>
+              <li><strong>Cloud Shell, <code>agy</code> &amp; <code>agents-cli</code> Workflow:</strong> How to configure Google Cloud credits, Cloud Shell Editor, Vertex AI global endpoints, Application Default Credentials (ADC), Antigravity CLI (<code>agy</code>), and Agents CLI (<code>agents-cli</code>).</li>
+              <li><strong>Deterministic Control Around Probabilistic Agents:</strong> How to combine LLM reasoning and Google Search grounding in Google ADK with programmatic <code>BaseAgent</code> gates, zero-token EARS linting, hard loop/search caps, and resumable Cloud Storage Blackboard state.</li>
+              <li><strong>Multi-SDK Isolation, Multimodal Publishing &amp; Live Streaming:</strong> How to run the <code>google-antigravity</code> Python SDK in an isolated <code>uv</code> subprocess, render architecture diagrams with <code>gemini-nano-banana-2.1</code> into styled pure-Python PDFs, and stream live tokens over Server-Sent Events (SSE).</li>
+              <li><strong>Automated Trajectory Evaluation:</strong> How to verify scope gates, tool usage, and multi-agent handoff compliance systematically with <code>pytest</code>, <code>agents-cli lint</code>, <code>agents-cli eval run</code>, and <code>agents-cli playground</code>.</li>
+            </ul>
+
+            <div class="stage-pager">
+              <span style="font-size:0.86rem;color:var(--ink-muted);">Prerequisites: Personal Gmail account &amp; modern browser</span>
+              <a href="#stage-1" class="btn btn-lg btn-primary">Start Lab: Stage 1 &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 1: CLOUD CREDITS & GCP PROJECT SETUP                      -->
+        <!-- =============================================================== -->
+        <section id="stage-1" class="guide-stage" data-stage="stage-1" aria-labelledby="stage-1-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">STAGE 1 / 6</span>
+              <span class="eyebrow eyebrow--amber">PREPARATION &bull; ~5 MIN</span>
+            </div>
+            <h2 id="stage-1-heading" tabindex="-1">Stage 1: Set Up Google Cloud Credits &amp; Create a Project</h2>
+            <p class="lead-text">Redeem your Google Developer Program (GDP) workshop credit using a personal Gmail account and create a fresh billing-linked Google Cloud project.</p>
+          </div>
+
+          <figure class="nb-illustration">
+            <button type="button" class="zoom-trigger" data-zoom-src="./images/nb_stage1_credits_project.webp" data-zoom-caption="Stage 1 Flow: Claim Developer Program Credit (QR Check) -> Verify Cloud Billing Account -> Create Google Cloud Project">
+              <picture>
+                <source srcset="./images/nb_stage1_credits_project.webp" type="image/webp" width="1376" height="768">
+                <img src="./images/nb_stage1_credits_project.png" alt="Diagram showing Stage 1 flow from Developer Program Credit activation to Cloud Billing Account and Google Cloud Project" width="1376" height="768" loading="lazy">
+              </picture>
+            </button>
+            <figcaption>
+              <span>Stage 1 Flow: Redeem Credit &rarr; Link Cloud Billing &rarr; Create Google Cloud Project</span>
+              <span>Click to zoom</span>
+            </figcaption>
+          </figure>
+
+          <div class="content-card">
+            <h3>Part A: Claim Your Google Cloud Workshop Credits</h3>
+            <p class="lead-text">Watch the short video walkthrough below or follow the numbered steps to activate your workshop credit:</p>
+
+            <figure class="video-walkthrough">
+              <div class="video-embed-frame" data-youtube-facade="-8vowSkN0T0" data-youtube-url="https://youtu.be/-8vowSkN0T0" data-youtube-title="Video walkthrough: Claim GDP Credits (GDPクレジットを有効にする)">
+                <button type="button" class="video-facade-btn" aria-label="Play video walkthrough: Claim GDP Credits (1 minute 42 seconds)">
+                  <picture>
+                    <source srcset="./images/yt-claim-credits-thumb.webp" type="image/webp" width="1280" height="720">
+                    <img src="./images/yt-claim-credits-thumb.jpg" alt="Preview of the Google Builders Hub Claim Your Benefit video walkthrough" width="1280" height="720" loading="lazy">
+                  </picture>
+                  <span class="video-facade-overlay" aria-hidden="true">
+                    <span class="video-facade-badge">Video Walkthrough &bull; 1:42</span>
+                    <span class="video-play-icon">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
+                      </svg>
+                    </span>
+                    <span class="video-facade-title">Claim GDP Credits (<span lang="ja">GDPクレジットを有効にする</span>)</span>
+                  </span>
+                </button>
+                <noscript>
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/-8vowSkN0T0"
+                    title="Video walkthrough: Claim GDP Credits (GDPクレジットを有効にする)"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                  </iframe>
+                </noscript>
+              </div>
+              <figcaption>
+                <span>Google Developer Program (GDP) credit redemption walkthrough</span>
+                <a href="https://youtu.be/-8vowSkN0T0" target="_blank" rel="noopener noreferrer">Watch Claim GDP Credits on YouTube &#8599;</a>
+              </figcaption>
+            </figure>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Sign in to <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> using your <strong>personal Gmail account</strong> (do not use a corporate or school Google Workspace account when claiming event credits).</p>
+              </li>
+              <li class="step-item">
+                <p>Open the workshop credit redemption URL shared by your instructor (for example, <code>https://me.developers.google.com/benefits/claim/...</code> or <code>https://g.dev/credits/...</code>), complete your <strong>Google Developer Program</strong> profile if prompted, and click <strong>Claim Credit</strong>.</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step1_claim.webp" data-zoom-caption="Click [Claim Credit] on the Google Developer Program workshop benefit page">
+                    <picture>
+                      <source srcset="./images/credit_step1_claim.webp" type="image/webp" width="1035" height="874">
+                      <img src="./images/credit_step1_claim.png" alt="Google Builders Hub page highlighting the Claim Credit button" width="1035" height="874" loading="lazy">
+                    </picture>
+                  </button>
+                  <figcaption><span>Click <strong>Claim Credit</strong> on the benefit page</span><span>Click to zoom</span></figcaption>
+                </figure>
+              </li>
+              <li class="step-item">
+                <p>Scan the on-screen QR code with your phone to complete the reCAPTCHA verification check.</p>
+              </li>
+              <li class="step-item">
+                <p>Once confirmed, click <strong>Open Billing Account</strong> (it may take 1–2 minutes for the new credit billing account to appear).</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step2_confirmed.webp" data-zoom-caption="Credit claimed confirmation screen with [Open Billing Account]">
+                    <picture>
+                      <source srcset="./images/credit_step2_confirmed.webp" type="image/webp" width="1030" height="1038">
+                      <img src="./images/credit_step2_confirmed.png" alt="Confirmation page showing credit claimed and the Open Billing Account button" width="1030" height="1038" loading="lazy">
+                    </picture>
+                  </button>
+                  <figcaption><span>Confirmation screen with <strong>Open Billing Account</strong></span><span>Click to zoom</span></figcaption>
+                </figure>
+              </li>
+            </ol>
+
+            <details class="inline-disclosure">
+              <summary>How to verify your claimed credit under Cloud Billing</summary>
+              <div class="disclosure-body">
+                <p>Open <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">Cloud Billing in the Google Cloud Console</a> to confirm that your <strong>Google Developer Program Credit Account</strong> is listed under Billing Accounts.</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/credit_step3_billing.webp" data-zoom-caption="Viewing the newly created Google Developer Program credit account under Cloud Billing">
+                    <picture>
+                      <source srcset="./images/credit_step3_billing.webp" type="image/webp" width="888" height="463">
+                      <img src="./images/credit_step3_billing.png" alt="Cloud Billing page listing the newly created Google Developer Program credit account" width="888" height="463" loading="lazy">
+                    </picture>
+                  </button>
+                  <figcaption><span>Google Developer Program credit account in Cloud Billing</span><span>Click to zoom</span></figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+
+          <div class="content-card">
+            <h3>Part B: Create &amp; Select a Billing-Linked Google Cloud Project</h3>
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud Project Create (<code>console.cloud.google.com/projectcreate</code>)</a> directly, or choose <strong>IAM &amp; Admin &gt; Create a Project</strong> from the top-left menu.</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step1_menu.webp" data-zoom-caption="Navigation menu: IAM & Admin > Create a Project">
+                    <picture>
+                      <source srcset="./images/project_step1_menu.webp" type="image/webp" width="773" height="859">
+                      <img src="./images/project_step1_menu.png" alt="Google Cloud Console navigation menu pointing to IAM & Admin > Create a Project" width="773" height="859" loading="lazy">
+                    </picture>
+                  </button>
+                  <figcaption><span>Navigation menu: <strong>IAM &amp; Admin &gt; Create a Project</strong></span><span>Click to zoom</span></figcaption>
+                </figure>
+              </li>
+              <li class="step-item">
+                <p>Enter a project name, copy the generated <strong>Project ID</strong>, select your newly claimed <strong>Billing account</strong> if shown (automatically linked when you have only one billing account), and click <strong>Create</strong>.</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step2_form.webp" data-zoom-caption="New Project form: note your Project ID, confirm Billing Account, and click Create">
+                    <picture>
+                      <source srcset="./images/project_step2_form.webp" type="image/webp" width="968" height="676">
+                      <img src="./images/project_step2_form.png" alt="New Project form showing Project Name, Project ID, Billing Account, and Create button" width="968" height="676" loading="lazy">
+                    </picture>
+                  </button>
+                  <figcaption><span>Note your <strong>Project ID</strong> and click <strong>Create</strong></span><span>Click to zoom</span></figcaption>
+                </figure>
+              </li>
+              <li class="step-item">
+                <p>Click <strong>Select Project</strong> in the notification bell and confirm your new project appears in the top Console header.</p>
+                <div class="figures-pair">
+                  <figure class="step-figure">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step3_select.webp" data-zoom-caption="Click [Select Project] in the Console notifications menu">
+                      <picture>
+                        <source srcset="./images/project_step3_select.webp" type="image/webp" width="686" height="352">
+                        <img src="./images/project_step3_select.png" alt="Notification dropdown showing Select Project button" width="686" height="352" loading="lazy">
+                      </picture>
+                    </button>
+                    <figcaption><span>Click <strong>Select Project</strong></span><span>Click to zoom</span></figcaption>
+                  </figure>
+                  <figure class="step-figure">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/project_step4_active.webp" data-zoom-caption="Confirm your new project is active in the top Console header">
+                      <picture>
+                        <source srcset="./images/project_step4_active.webp" type="image/webp" width="690" height="155">
+                        <img src="./images/project_step4_active.png" alt="Google Cloud header showing the active project selector" width="690" height="155" loading="lazy">
+                      </picture>
+                    </button>
+                    <figcaption><span>Confirm active project in header</span><span>Click to zoom</span></figcaption>
+                  </figure>
+                </div>
+              </li>
+            </ol>
+
+            <div class="param-box">
+              <div>
+                <strong>Auto-populate your Project ID across all CLI commands in this guide:</strong>
+              </div>
+              <div class="param-grid">
+                <div class="param-field">
+                  <label for="s1-project-id">Your Google Cloud Project ID</label>
+                  <input type="text" id="s1-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" spellcheck="false">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer-card" role="region" aria-label="Stage 1 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald">STAGE 1 CHECKLIST</span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-1" aria-pressed="false">Mark Stage 1 Complete</button>
+            </div>
+            <ul class="completed-now-list">
+              <li>Claimed your Google Developer Program workshop credit with a personal Gmail account.</li>
+              <li>Created and selected a billing-linked Google Cloud project and saved your Project ID.</li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#overview" class="btn btn-ghost">&larr; Overview</a>
+              <a href="#stage-2" class="btn btn-primary" data-auto-complete-stage="stage-1">Complete &amp; Next: Stage 2 &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 2: GOOGLE CLOUD SHELL EDITOR & APIS PREPARATION           -->
+        <!-- =============================================================== -->
+        <section id="stage-2" class="guide-stage" data-stage="stage-2" aria-labelledby="stage-2-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">STAGE 2 / 6</span>
+              <span class="eyebrow eyebrow--amber">PREPARATION &bull; ~5 MIN</span>
+            </div>
+            <h2 id="stage-2-heading" tabindex="-1">Stage 2: Google Cloud Shell Editor, Starter Upload &amp; APIs</h2>
+            <p class="lead-text">Launch Cloud Shell Editor, upload the starter specification Markdown files, enable the 8 required Google Cloud APIs, and create your Cloud Storage Blackboard bucket.</p>
+          </div>
+
+          <div class="content-card">
+            <h3>Part A: Access Cloud Shell Editor (<code>shell.cloud.google.com</code>), Open Terminal &amp; Upload Starter Files</h3>
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Verify your project is selected in the <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, then open <a href="https://shell.cloud.google.com/" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor (<code>https://shell.cloud.google.com/</code>)</strong></a> (if Cloud Shell opens in terminal-only mode, click <strong>Open Editor</strong> in the top toolbar; see <a href="https://docs.cloud.google.com/shell/docs/launching-cloud-shell-editor" target="_blank" rel="noopener noreferrer">Launching Cloud Shell Editor documentation</a>).</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step1_project.webp" data-zoom-caption="Verify your active project in the selector next to the Google Cloud logo">
+                    <picture>
+                      <source srcset="./images/shell_step1_project.webp" type="image/webp" width="732" height="282">
+                      <img src="./images/shell_step1_project.png" alt="Project selector next to the Google Cloud logo in Cloud Console" width="732" height="282" loading="lazy">
+                    </picture>
+                  </button>
+                  <figcaption><span>Confirm your active project next to the Google Cloud logo</span><span>Click to zoom</span></figcaption>
+                </figure>
+              </li>
+
+              <li class="step-item">
+                <p>Open your home directory as the workspace root via <strong>File &gt; Open Folder...</strong> (keep your <code>/home/&lt;username&gt;/</code> path selected and click <strong>OK</strong>), then launch a terminal from the top menu bar via <strong>&#8943; &gt; Terminal &gt; New Terminal</strong>:</p>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/open_terminal.gif" data-zoom-caption="Open https://shell.cloud.google.com/, select File > Open Folder... -> OK, then click ••• > Terminal > New Terminal">
+                    <img src="./images/open_terminal.gif" alt="Animated walkthrough showing opening https://shell.cloud.google.com/, selecting File > Open Folder... and clicking OK, then opening a terminal via ••• > Terminal > New Terminal" width="960" height="560" loading="lazy">
+                  </button>
+                  <figcaption><span><strong>File &gt; Open Folder...</strong> &rarr; <strong>OK</strong>, then <strong>&#8943; &gt; Terminal &gt; New Terminal</strong></span><span>Click to zoom</span></figcaption>
+                </figure>
+
+                <details class="inline-disclosure">
+                  <summary><span>Alternative: Click <code>Open Folder</code> directly in the Explorer sidebar</span></summary>
+                  <div class="disclosure-body">
+                    <p>You can also click the blue <strong>Open Folder</strong> button directly inside the left Explorer sidebar (click the File Explorer icon on the far left if hidden) and click <strong>OK</strong>:</p>
+                    <div class="figures-pair">
+                      <figure class="step-figure">
+                        <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step2_open_folder.webp" data-zoom-caption="Click [Open Folder] in the Cloud Shell Explorer sidebar">
+                          <picture>
+                            <source srcset="./images/shell_step2_open_folder.webp" type="image/webp" width="544" height="128">
+                            <img src="./images/shell_step2_open_folder.png" alt="Cloud Shell Editor Explorer showing the Open Folder button" width="544" height="128" loading="lazy">
+                          </picture>
+                        </button>
+                        <figcaption><span>Click <strong>Open Folder</strong></span><span>Click to zoom</span></figcaption>
+                      </figure>
+                      <figure class="step-figure">
+                        <button type="button" class="zoom-trigger" data-zoom-src="./images/shell_step3_ok_home.webp" data-zoom-caption="Keep your home directory selected and click [OK]">
+                          <picture>
+                            <source srcset="./images/shell_step3_ok_home.webp" type="image/webp" width="710" height="114">
+                            <img src="./images/shell_step3_ok_home.png" alt="Open Folder dialog with home directory selected and OK button" width="710" height="114" loading="lazy">
+                          </picture>
+                        </button>
+                        <figcaption><span>Keep home folder selected and click <strong>OK</strong></span><span>Click to zoom</span></figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </details>
+              </li>
+
+              <li class="step-item">
+                <p>In the newly opened Cloud Shell Terminal at the bottom, create a clean lab workspace folder:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Create Lab Workspace</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-mkdir" aria-label="Copy Create Lab Workspace command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-mkdir" role="region" aria-label="Create Lab Workspace" tabindex="0"><code>mkdir -p ~/aidojo-specengine
+cd ~/aidojo-specengine</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>Download the two starter Markdown files if you have not already, then right-click your <code>aidojo-specengine</code> folder in the Cloud Shell Explorer sidebar and click <strong>Upload...</strong> to upload both files:</p>
+                <div class="eyebrow-row">
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="template">1. Download ai_spec_template.md</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-download-file="guideline">2. Download SpecEngine v2 Guideline .md</button>
+                </div>
+                <figure class="step-figure">
+                  <button type="button" class="zoom-trigger" data-zoom-src="./images/upload_files.gif" data-zoom-caption="Right-click inside the Cloud Shell Editor Explorer sidebar and select Upload... to upload the starter Markdown files">
+                    <img src="./images/upload_files.gif" alt="Animated walkthrough showing right-clicking in Google Cloud Shell Editor Explorer and clicking Upload to add the Markdown specification files" width="960" height="560" loading="lazy">
+                  </button>
+                  <figcaption><span>Right-click inside Cloud Shell Explorer &rarr; <strong>Upload...</strong></span><span>Click to zoom</span></figcaption>
+                </figure>
+              </li>
+            </ol>
+          </div>
+
+          <div class="content-card">
+            <h3>Part B: Configure Project, Enable 8 APIs &amp; Create Your GCS Blackboard Bucket</h3>
+
+            <div class="callout callout--warn">
+              <strong>Critical Cloud Shell Note (<code>GOOGLE_CLOUD_LOCATION=global</code>):</strong> Google Cloud Shell pre-exports <code>GOOGLE_CLOUD_LOCATION=us-central1</code> in the shell environment, which overrides <code>.env</code> and triggers <code>404 NOT_FOUND</code> errors on global Gemini models (<code>gemini-4-argon</code> and <code>gemini-nano-banana-2.1</code>). Always export <code>GOOGLE_CLOUD_LOCATION="global"</code> in your terminal!
+            </div>
+
+            <div class="param-box">
+              <div>
+                <strong>Choose a globally unique Cloud Storage bucket name (auto-updates commands below):</strong>
+              </div>
+              <div class="param-grid">
+                <div class="param-field">
+                  <label for="s2-project-id">GCP Project ID</label>
+                  <input type="text" id="s2-project-id" class="text-input" data-project-input placeholder="e.g. specengine-lab-123" spellcheck="false">
+                </div>
+                <div class="param-field">
+                  <label for="s2-bucket-name">GCS Bucket Name</label>
+                  <input type="text" id="s2-bucket-name" class="text-input" data-bucket-input placeholder="e.g. specengine-lab-123-specs" spellcheck="false">
+                </div>
+              </div>
+            </div>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Bind your active Google Cloud project and force <code>GOOGLE_CLOUD_LOCATION="global"</code>:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Set Project &amp; Global Location</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-project" aria-label="Copy Set Project and Global Location command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-project" role="region" aria-label="Set Project and Global Location" tabindex="0"><code>export GOOGLE_CLOUD_PROJECT="<span data-project-token>&lt;YOUR_PROJECT_ID&gt;</span>"
+export GOOGLE_CLOUD_LOCATION="global"
+gcloud config set project "$GOOGLE_CLOUD_PROJECT"
+gcloud config set run/region us-central1</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>Enable the 8 Google Cloud APIs required for Vertex AI models &amp; Search grounding, Cloud Storage Blackboard, observability, and container builds (~1 minute):</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Enable Required Google Cloud APIs</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-apis" aria-label="Copy Enable Required Google Cloud APIs command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-apis" role="region" aria-label="Enable Required Google Cloud APIs" tabindex="0"><code>gcloud services enable \
+  aiplatform.googleapis.com \
+  storage.googleapis.com \
+  logging.googleapis.com \
+  cloudtrace.googleapis.com \
+  telemetry.googleapis.com \
+  run.googleapis.com \
+  cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>Create your session-scoped Google Cloud Storage (<code>GA</code>) Blackboard bucket and verify starter files are in place:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Create GCS Bucket &amp; Verify Workspace</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s2-bucket" aria-label="Copy Create GCS Bucket command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s2-bucket" role="region" aria-label="Create GCS Bucket and Verify Workspace" tabindex="0"><code>gcloud storage buckets create gs://<span data-bucket-token>&lt;YOUR_BUCKET_NAME&gt;</span> \
+  --project="$GOOGLE_CLOUD_PROJECT" \
+  --location=us-central1
+
+ls -la ~/aidojo-specengine</code></pre>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="stage-footer-card" role="region" aria-label="Stage 2 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald">STAGE 2 CHECKLIST</span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-2" aria-pressed="false">Mark Stage 2 Complete</button>
+            </div>
+            <ul class="completed-now-list">
+              <li>Opened Cloud Shell Editor and uploaded <code>ai_spec_template.md</code> and <code>SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md</code> into <code>~/aidojo-specengine</code>.</li>
+              <li>Exported <code>GOOGLE_CLOUD_LOCATION="global"</code>, enabled all 8 Google Cloud APIs, and created <code>gs://&lt;YOUR_BUCKET_NAME&gt;</code>.</li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#stage-1" class="btn btn-ghost">&larr; Stage 1</a>
+              <a href="#stage-3" class="btn btn-primary" data-auto-complete-stage="stage-2">Complete &amp; Next: Stage 3 &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 3: ANTIGRAVITY CLI, AGENTS-CLI & LAB SKILL SETUP          -->
+        <!-- =============================================================== -->
+        <section id="stage-3" class="guide-stage" data-stage="stage-3" aria-labelledby="stage-3-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">STAGE 3 / 6</span>
+              <span class="eyebrow eyebrow--amber">PREPARATION &bull; ~5 MIN</span>
+            </div>
+            <h2 id="stage-3-heading" tabindex="-1">Stage 3: Antigravity CLI (<code>agy</code>), <code>agents-cli</code> &amp; Lab Skill Setup</h2>
+            <p class="lead-text">Install <code>uv</code>, set up <code>google-agents-cli</code> and the reusable <code>specengine-v2-builder</code> Agent Skill, authenticate Application Default Credentials (ADC), and launch <code>agy</code>.</p>
+          </div>
+
+          <figure class="nb-illustration">
+            <button type="button" class="zoom-trigger" data-zoom-src="./images/nb_cloud_cli_setup.webp" data-zoom-caption="Cloud Environment Pipeline: Verified Credit & Project -> Configured APIs & Skills -> Antigravity CLI (agy)">
+              <picture>
+                <source srcset="./images/nb_cloud_cli_setup.webp" type="image/webp" width="1280" height="714">
+                <img src="./images/nb_cloud_cli_setup.png" alt="Editorial illustration showing cloud credentials, configuration switches, and an interactive CLI terminal" width="1280" height="714" loading="lazy">
+              </picture>
+            </button>
+            <figcaption>
+              <span>Cloud CLI Setup: Verified Project &rarr; Installed Agent Skills &rarr; Interactive <code>agy</code> Session</span>
+              <span>Click to zoom</span>
+            </figcaption>
+          </figure>
+
+          <div class="content-card">
+            <h3>Part A: Install <code>uv</code>, <code>google-agents-cli</code> &amp; the Lab Builder Skill</h3>
+            <p class="lead-text">
+              Set up <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Agents CLI (<code>agents-cli</code>)</a> (<code>Public Preview</code>) and <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> so <code>agy</code> knows both the ADK lifecycle and every SpecEngine guardrail.
+            </p>
+
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Install <code>uv</code> and <code>google-agents-cli</code>, then register the Agents CLI skills for Antigravity:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Install uv &amp; google-agents-cli</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-tools" aria-label="Copy Install uv and google-agents-cli command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s3-tools" role="region" aria-label="Install uv and google-agents-cli" tabindex="0"><code># Install uv if not already present
+command -v uv &gt;/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+
+# Install google-agents-cli and register its built-in ADK skills
+uv tool install "google-agents-cli~=1.7.0"
+uvx google-agents-cli setup
+
+# Verify CLI versions
+agents-cli info
+agy --version</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>Install the <strong><code>specengine-v2-builder</code></strong> skill from the GitHub repository shared by your instructor so <code>agy</code> automatically avoids Cloud Shell region, Protobuf, and linter pitfalls:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Install specengine-v2-builder Skill</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-skill" aria-label="Copy Install specengine-v2-builder Skill command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s3-skill" role="region" aria-label="Install specengine-v2-builder Skill" tabindex="0"><code># Replace &lt;OWNER&gt;/&lt;REPO&gt; with the repository shared by your instructor
+npx skills add &lt;OWNER&gt;/&lt;REPO&gt; --skill specengine-v2-builder -g -y</code></pre>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="content-card">
+            <h3>Part B: Authenticate ADC &amp; Launch Antigravity CLI (<code>agy</code>)</h3>
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Authenticate Application Default Credentials (ADC) so ADK, Vertex AI, and Cloud Storage clients can access your project:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Authenticate Application Default Credentials</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-adc" aria-label="Copy Authenticate Application Default Credentials command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s3-adc" role="region" aria-label="Authenticate Application Default Credentials" tabindex="0"><code>gcloud auth application-default login</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>Enlarge your bottom terminal panel so the interactive setup screens display cleanly, then bind ADC quota and launch <a href="https://antigravity.google/product/antigravity-cli" target="_blank" rel="noopener noreferrer">Antigravity CLI (<code>agy</code>)</a> (<code>Public Preview</code>) inside <code>~/aidojo-specengine</code>:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Configure ADC Quota &amp; Launch agy</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s3-agy" aria-label="Copy Configure ADC Quota and Launch agy command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s3-agy" role="region" aria-label="Configure ADC Quota and Launch agy" tabindex="0"><code>cd ~/aidojo-specengine
+export AGY_ADC_AUTH=true
+export CLOUDSDK_CORE_PROJECT=$(gcloud config get project)
+export GOOGLE_CLOUD_QUOTA_PROJECT=$(gcloud config get project)
+export GOOGLE_CLOUD_LOCATION="global"
+agy</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>On first launch: (1) choose a terminal color theme and press <strong>Enter</strong>, (2) accept the Terms of Service, (3) choose <strong>Yes, I trust this folder</strong> and press <strong>Enter</strong>, and (4) confirm <code>agy</code> is ready in <code>~/aidojo-specengine</code>.</p>
+              </li>
+            </ol>
+
+            <details class="inline-disclosure">
+              <summary>View First-Launch Onboarding Screens (4 Steps)</summary>
+              <div class="disclosure-body">
+                <div class="figures-pair">
+                  <figure class="step-figure">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step1_theme.webp" data-zoom-caption="1. Select a terminal color theme and press Enter">
+                      <picture>
+                        <source srcset="./images/agy_step1_theme.webp" type="image/webp" width="1219" height="855">
+                        <img src="./images/agy_step1_theme.png" alt="Antigravity CLI first-run screen asking to select a color theme" width="1219" height="855" loading="lazy">
+                      </picture>
+                    </button>
+                    <figcaption><span>1. Select a color theme</span><span>Click to zoom</span></figcaption>
+                  </figure>
+                  <figure class="step-figure">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step2_tos.webp" data-zoom-caption="2. Accept the Terms of Service">
+                      <picture>
+                        <source srcset="./images/agy_step2_tos.webp" type="image/webp" width="1348" height="730">
+                        <img src="./images/agy_step2_tos.png" alt="Antigravity CLI Terms of Service acceptance prompt" width="1348" height="730" loading="lazy">
+                      </picture>
+                    </button>
+                    <figcaption><span>2. Accept Terms of Service</span><span>Click to zoom</span></figcaption>
+                  </figure>
+                </div>
+                <div class="figures-pair">
+                  <figure class="step-figure">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step3_trust.webp" data-zoom-caption="3. Select Yes, I trust this folder">
+                      <picture>
+                        <source srcset="./images/agy_step3_trust.webp" type="image/webp" width="1028" height="431">
+                        <img src="./images/agy_step3_trust.png" alt="Antigravity CLI folder trust prompt highlighting Yes, I trust this folder" width="1028" height="431" loading="lazy">
+                      </picture>
+                    </button>
+                    <figcaption><span>3. Select <strong>Yes, I trust this folder</strong></span><span>Click to zoom</span></figcaption>
+                  </figure>
+                  <figure class="step-figure">
+                    <button type="button" class="zoom-trigger" data-zoom-src="./images/agy_step4_ready.webp" data-zoom-caption="4. Antigravity CLI ready prompt connected via ADC">
+                      <picture>
+                        <source srcset="./images/agy_step4_ready.webp" type="image/webp" width="753" height="306">
+                        <img src="./images/agy_step4_ready.png" alt="Antigravity CLI interactive prompt connected to the Google Cloud project" width="753" height="306" loading="lazy">
+                      </picture>
+                    </button>
+                    <figcaption><span>4. Ready prompt connected via ADC</span><span>Click to zoom</span></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+
+            <div class="callout callout--tip">
+              <strong>Antigravity CLI Shortcuts:</strong> Press <code>Shift+Tab</code> to auto-approve file edits so you only confirm shell commands. Run <code>/model</code> to inspect or switch models, and if you exit with <code>/quit</code>, run <code>agy --resume</code> to pick up right where you left off.
+            </div>
+          </div>
+
+          <div class="stage-footer-card" role="region" aria-label="Stage 3 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald">STAGE 3 CHECKLIST</span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-3" aria-pressed="false">Mark Stage 3 Complete</button>
+            </div>
+            <ul class="completed-now-list">
+              <li>Installed <code>uv</code>, <code>google-agents-cli</code>, and the <code>specengine-v2-builder</code> skill.</li>
+              <li>Authenticated ADC and launched <code>agy</code> inside <code>~/aidojo-specengine</code>.</li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#stage-2" class="btn btn-ghost">&larr; Stage 2</a>
+              <a href="#stage-4" class="btn btn-primary" data-auto-complete-stage="stage-3">Complete &amp; Next: Stage 4 &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 4: BUILD SPECENGINE                                       -->
+        <!-- =============================================================== -->
+        <section id="stage-4" class="guide-stage" data-stage="stage-4" aria-labelledby="stage-4-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">STAGE 4 / 6</span>
+              <span class="eyebrow eyebrow--blue">SPEC-DRIVEN BUILD &bull; ~15 MIN</span>
+            </div>
+            <h2 id="stage-4-heading" tabindex="-1">Stage 4: Build SpecEngine</h2>
+            <p class="lead-text">Review how SpecEngine is structured, then send a single prompt to <code>agy</code> to scaffold, implement, unit-test, and lint the complete <code>specengine/</code> ADK project.</p>
+          </div>
+
+          <div class="content-card">
+            <h3>Part A: Agent Architecture Overview</h3>
+            <p class="lead-text">
+              SpecEngine is structured as a single front-door orchestrator backed by a sequential pipeline of three verification loops (each capped at 3 iterations). Every agent reads and writes shared artifacts through a session-scoped Google Cloud Storage (GCS) Blackboard:
+            </p>
+            <ul class="simple-bullets">
+              <li><strong><code>RootAgent</code> (Orchestrator):</strong> Receives user requests, declines non-spec questions immediately, resolves your session GCS bucket, and tracks run progress in <code>manifest.json</code>.</li>
+              <li><strong><code>DataGroundingLoop</code> (Research &amp; Verification):</strong> Checks past specs in GCS, extracts user-provided URLs or PDFs, runs live Google Searches (capped at 50), and verifies findings before drafting begins.</li>
+              <li><strong><code>SpecCreatorAgent</code> (Draft &amp; Review):</strong> Drafts the 6-section Markdown specification with <code>SpecAuthor</code>, runs 8 automated syntax checks with <code>SpecLinter</code>, and scores quality against a 100-point rubric (passing at <code>&ge; 85/100</code>).</li>
+              <li><strong><code>SpecPublisher</code> (Diagrams &amp; PDF):</strong> Renders architecture diagrams into PNG images using <code>gemini-nano-banana-2.1</code>, compiles a styled PDF, and verifies the final deliverables in GCS.</li>
+            </ul>
+
+            <figure class="nb-illustration">
+              <button type="button" class="zoom-trigger" data-zoom-src="./images/spec_hierarchy.webp" data-zoom-caption="Figure 1: SpecEngine Agent Hierarchy showing RootAgent, Sequential Pipeline, and the 3 bounded verification loops">
+                <picture>
+                  <source srcset="./images/spec_hierarchy.webp" type="image/webp" width="2480" height="1200">
+                  <img src="./images/spec_hierarchy.png" alt="SpecEngine agent hierarchy tree showing RootAgent, DataGroundingLoop, SpecCreatorAgent, and SpecPublisher" width="2480" height="1200" loading="lazy">
+                </picture>
+              </button>
+              <figcaption><span>Figure 1: Agent Hierarchy &amp; 3 Verification Loops</span><span>Click to zoom</span></figcaption>
+            </figure>
+
+            <figure class="nb-illustration">
+              <button type="button" class="zoom-trigger" data-zoom-src="./images/spec_workflow.webp" data-zoom-caption="Figure 2: End-to-end runtime workflow and Session GCS Blackboard reads/writes across all stages">
+                <picture>
+                  <source srcset="./images/spec_workflow.webp" type="image/webp" width="2400" height="2140">
+                  <img src="./images/spec_workflow.png" alt="Runtime workflow flowchart showing scope gate, enrichment, rubric verification, PDF publishing, and GCS Blackboard" width="2400" height="2140" loading="lazy">
+                </picture>
+              </button>
+              <figcaption><span>Figure 2: End-to-End Runtime Workflow &amp; GCS Blackboard</span><span>Click to zoom</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="content-card">
+            <h3>Part B: Prompt <code>agy</code> to Scaffold &amp; Build SpecEngine</h3>
+            <p class="lead-text">
+              Enter your <strong>GCP Project ID</strong> and <strong>GCS Bucket Name</strong> in the left sidebar to auto-fill the prompt, then paste it directly into your running <code>agy</code> session. Because the full architecture and edge cases already live in your uploaded Markdown specs, a single concise prompt drives the entire build:
+            </p>
+
+            <div class="cmd-card cmd-card--prompt">
+              <div class="cmd-bar">
+                <span class="cmd-label">Antigravity CLI (agy) &bull; Build SpecEngine</span>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="prompt-s4-build" aria-label="Copy Build SpecEngine prompt">
+                    <span class="icon-copy">Copy</span>
+                    <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre id="prompt-s4-build" role="region" aria-label="Build SpecEngine Prompt" tabindex="0"><code>Read `ai_spec_template.md` and `SpecEngine v2_ Agent Design Guideline &amp; System Architecture.md`, then scaffold and build the complete SpecEngine v2 ADK prototype project (`specengine`). The spec output should be based on `ai_spec_template.md`.
+
+Project settings:
+- GCP Project: <span data-project-token>&lt;YOUR_PROJECT_ID&gt;</span>
+- Vertex AI Location: global
+- Session GCS Blackboard Bucket: gs://<span data-bucket-token>&lt;YOUR_BUCKET_NAME&gt;</span>/specs</code></pre>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3>Part C: Inspect What <code>agy</code> Builds &amp; Why Each Guardrail Matters</h3>
+            <p class="lead-text">While <code>agy</code> scaffolds the project, writes the code, and runs unit tests and linting (you can watch files appear live in the Cloud Shell Explorer), review the agent guardrails below:</p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Agents</th>
+                    <th scope="col">Key Engineering Guardrail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>RootAgent</code></td>
+                    <td>Declines non-spec prompts at the front door with <strong>0 tool calls</strong>; resolves session GCS bucket in 3-tier priority (prompt &rarr; <code>.env</code>/session &rarr; ask once).</td>
+                  </tr>
+                  <tr>
+                    <td><code>DataGroundingLoop</code> (<code>ContextDataEnricher</code>, <code>WebDataEnricher</code>, <code>DataVerifierAgent</code>, <code>DataGroundingGate</code>)</td>
+                    <td>Isolates built-in <code>google_search</code> exclusively on <code>WebDataEnricher</code> (hard 50-search cap); enforces 3-loop exits via deterministic <code>BaseAgent</code> gates emitting <code>EventActions(escalate=True)</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>SpecAuthor</code></td>
+                    <td>Runs the <code>google-antigravity</code> Python SDK in an isolated <code>uv run --no-project --with google-antigravity</code> subprocess so <code>google-antigravity</code> (<code>protobuf&gt;=7.35</code>) and <code>google-adk</code> (<code>protobuf 6.x</code>) coexist with zero version conflicts while streaming NDJSON tokens over ADK SSE.</td>
+                  </tr>
+                  <tr>
+                    <td><code>SpecLinter</code> &amp; <code>SpecRubricVerifier</code> (<code>SpecVerifierGate</code>)</td>
+                    <td>Executes 8 zero-token syntax/traceability checks and sums the 5-criterion 100-point rubric deterministically in Python (pass requires <code>&gt;= 85/100</code> and <code>0</code> critical blockers).</td>
+                  </tr>
+                  <tr>
+                    <td><code>SpecPublisher</code> (<code>SpecOutputGenerator</code>, <code>SpecOutputVerifier</code>)</td>
+                    <td>Renders Mermaid blocks into crisp PNGs via <code>gemini-nano-banana-2.1</code>, compiles styled PDFs in pure Python (<code>fpdf2</code>—no headless Chromium needed in Cloud Shell), and verifies integrity with <code>pypdf</code>.</td>
+                  </tr>
+                  <tr>
+                    <td>Session GCS Blackboard &amp; SSRF Guard</td>
+                    <td>Persists immutable artifacts + <code>manifest.json</code> to <code>gs://&lt;bucket&gt;/specs/runs/&lt;run_id&gt;/</code> for crash resumability; blocks SSRF against private/metadata IPs when fetching user URLs/PDFs.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stage-footer-card" role="region" aria-label="Stage 4 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald">STAGE 4 CHECKLIST</span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-4" aria-pressed="false">Mark Stage 4 Complete</button>
+            </div>
+            <ul class="completed-now-list">
+              <li>Scaffolded and built the 14-agent SpecEngine ADK project inside <code>specengine/</code> with bundled <code>ai_spec_template.md</code>.</li>
+              <li>Passed deterministic offline unit tests (<code>uv run pytest tests/unit -v</code>) and <code>agents-cli lint</code> cleanly.</li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#stage-3" class="btn btn-ghost">&larr; Stage 3</a>
+              <a href="#stage-5" class="btn btn-primary" data-auto-complete-stage="stage-4">Complete &amp; Next: Stage 5 &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 5: TRAJECTORY EVALUATION                                  -->
+        <!-- =============================================================== -->
+        <section id="stage-5" class="guide-stage" data-stage="stage-5" aria-labelledby="stage-5-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">STAGE 5 / 6</span>
+              <span class="eyebrow eyebrow--blue">EVALUATION &bull; ~10 MIN</span>
+            </div>
+            <h2 id="stage-5-heading" tabindex="-1">Stage 5: Trajectory Evaluation</h2>
+            <p class="lead-text">Ask <code>agy</code> to configure and run automated agent evaluations using <code>agents-cli eval run</code>, then review the metric table.</p>
+          </div>
+
+          <div class="content-card">
+            <h3>Configure &amp; Run Trajectory Evaluations (<code>agents-cli eval run</code>)</h3>
+            <p class="lead-text">Paste the prompt below into your running <code>agy</code> session to run evaluations with Agents CLI:</p>
+
+            <div class="cmd-card cmd-card--prompt">
+              <div class="cmd-bar">
+                <span class="cmd-label">Antigravity CLI (agy) &bull; Run Agent Evaluations</span>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="prompt-s5-eval" aria-label="Copy Run Agent Evaluations prompt">
+                    <span class="icon-copy">Copy</span>
+                    <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre id="prompt-s5-eval" role="region" aria-label="Run Agent Evaluations Prompt" tabindex="0"><code>Use Agent CLI agents-cli eval run to run evals.</code></pre>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Evaluation Metric</th>
+                    <th scope="col">Target Pass Rate</th>
+                    <th scope="col">What It Verifies</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>multi_turn_trajectory_quality</code></td>
+                    <td><strong>100% (1.00)</strong></td>
+                    <td>LLM-as-judge audit of agent handoffs across <code>RootAgent</code> &rarr; <code>DataGroundingLoop</code> &rarr; <code>SpecCreatorAgent</code> &rarr; <code>SpecPublisher</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>specengine_trajectory_compliance</code></td>
+                    <td><strong>100% (1.00)</strong></td>
+                    <td>Deterministic Python verification of 0 tool calls on off-topic prompts + verified <code>specification.md</code> and <code>specification.pdf</code> on spec prompts.</td>
+                  </tr>
+                  <tr>
+                    <td><code>multi_turn_tool_use_quality</code></td>
+                    <td><strong>&ge; 90%</strong></td>
+                    <td>Validates targeted Google Search queries (within 50-search cap) and session GCS resolution tool arguments.</td>
+                  </tr>
+                  <tr>
+                    <td><code>multi_turn_task_success</code></td>
+                    <td><strong>&ge; 90%</strong></td>
+                    <td>Confirms final user summary delivers complete GCS artifact URIs and highlights Section 6 Open Questions.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stage-footer-card" role="region" aria-label="Stage 5 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald">STAGE 5 CHECKLIST</span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-5" aria-pressed="false">Mark Stage 5 Complete</button>
+            </div>
+            <ul class="completed-now-list">
+              <li>Executed agent evaluations via <code>agents-cli eval run</code> and reviewed the metric results.</li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#stage-4" class="btn btn-ghost">&larr; Stage 4</a>
+              <a href="#stage-6" class="btn btn-primary" data-auto-complete-stage="stage-5">Complete &amp; Next: Stage 6 &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STAGE 6: TEST WITH ADK WEB UI                                   -->
+        <!-- =============================================================== -->
+        <section id="stage-6" class="guide-stage" data-stage="stage-6" aria-labelledby="stage-6-heading" hidden>
+          <div class="stage-header-card">
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow--dark">STAGE 6 / 6</span>
+              <span class="eyebrow eyebrow--emerald">LIVE DEMO &bull; ~7 MIN</span>
+            </div>
+            <h2 id="stage-6-heading" tabindex="-1">Stage 6: Test with ADK Web UI</h2>
+            <p class="lead-text">Launch the <strong>ADK Web UI</strong> (<code>adk web</code>) to watch real-time stage progress banners and live Markdown tokens stream over Server-Sent Events (SSE), then inspect your published PDF and Nano Banana 2.1 diagrams in Cloud Storage.</p>
+          </div>
+
+          <div class="content-card">
+            <h3>Launch ADK Web UI (<code>adk web</code>) &amp; Stream a Live Specification</h3>
+            <ol class="step-list">
+              <li class="step-item">
+                <p>Create a new terminal by clicking on <strong>Terminal &rarr; New Terminal</strong> in the Cloud Shell Editor menu.</p>
+              </li>
+
+              <li class="step-item">
+                <p>In the terminal, type the following commands to enter your project directory, set your Google Cloud project, activate the virtual environment, and load <code>.env</code>:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Activate Environment &amp; Load .env</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s6-env" aria-label="Copy Activate Environment and Load .env command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s6-env" role="region" aria-label="Activate Environment and Load .env" tabindex="0"><code>cd ~/aidojo-specengine/specengine
+gcloud config set project "<span data-project-token>&lt;YOUR_PROJECT_ID&gt;</span>"
+source .venv/bin/activate
+source .env</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p>In the terminal, launch the ADK Web UI:</p>
+                <div class="cmd-card">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">Cloud Shell Terminal &bull; Launch ADK Web UI</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="cmd-s6-play" aria-label="Copy Launch ADK Web UI command">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="cmd-s6-play" role="region" aria-label="Launch ADK Web UI" tabindex="0"><code>adk web --allow_origins="*"</code></pre>
+                </div>
+              </li>
+
+              <li class="step-item">
+                <p><code>Ctrl+Click</code> (or <code>Cmd+Click</code> on macOS) the displayed URL, such as <code>http://127.0.0.1:8080</code>, to open the <strong>ADK Web UI</strong>.</p>
+              </li>
+
+              <li class="step-item">
+                <p>In the <strong>ADK Web UI</strong>, enter a fresh prompt below that also tests <strong>institutional GCS Blackboard discovery</strong> (reusing conventions from your earlier runs stored in <code>gs://&lt;YOUR_BUCKET_NAME&gt;/specs</code>):</p>
+                <div class="cmd-card cmd-card--prompt">
+                  <div class="cmd-bar">
+                    <span class="cmd-label">ADK Web UI &bull; Sample Spec Prompt</span>
+                    <span class="copy">
+                      <button type="button" class="copy-button" command="--copy" commandfor="prompt-s6-chat" aria-label="Copy Sample Spec Prompt">
+                        <span class="icon-copy">Copy</span>
+                        <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+                      </button>
+                      <span class="tip" role="status"></span>
+                    </span>
+                  </div>
+                  <pre id="prompt-s6-chat" role="region" aria-label="Sample Spec Prompt" tabindex="0"><code>Create a concise software specification for a student campus study-room booking web app using FastAPI and Cloud SQL.</code></pre>
+                </div>
+                <p>Watch the live SSE stream unfold in real time:</p>
+                <ul>
+                  <li><strong>Stage 1/4 (<code>ContextDataEnricher</code> &amp; <code>WebDataEnricher</code>):</strong> Discovers prior runs in your GCS bucket and executes targeted Google Searches.</li>
+                  <li><strong>Stage 2/4 (<code>DataVerifierAgent</code>):</strong> Audits currency and flags unresolved product policies for Section 6.</li>
+                  <li><strong>Stage 3/4 (<code>SpecAuthor</code> &amp; <code>SpecVerifier</code>):</strong> Streams live Markdown tokens from the isolated <code>google-antigravity</code> SDK worker, then runs <code>SpecLinter</code> + <code>SpecRubricVerifier</code>.</li>
+                  <li><strong>Stage 4/4 (<code>SpecPublisher</code>):</strong> Renders Section 5 diagrams with <code>gemini-nano-banana-2.1</code>, embeds them into a styled <code>fpdf2</code> PDF, and verifies with <code>pypdf</code>.</li>
+                </ul>
+              </li>
+
+              <li class="step-item">
+                <p>Go to <a href="https://console.cloud.google.com/storage/browser" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Storage Browser (<code>https://console.cloud.google.com/storage/browser</code>)</strong></a> in your browser and look inside your bucket (<code><span data-bucket-token>&lt;YOUR_BUCKET_NAME&gt;</span></code>) to find the created spec files (Markdown, PDF, and diagram PNGs).</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="content-card">
+            <h3>What's Next &amp; Official Resources</h3>
+            <ul class="simple-bullets">
+              <li><strong>Deploy to Cloud Run or Agent Runtime:</strong> Enhance your verified prototype anytime with <code>agents-cli scaffold enhance</code> using the <a href="https://google.github.io/agents-cli/guide/getting-started/" target="_blank" rel="noopener noreferrer">Google Agents CLI Documentation</a>.</li>
+              <li><strong>Explore Multi-Agent Patterns:</strong> Dive deeper into <code>SequentialAgent</code>, <code>LoopAgent</code>, and SSE streaming in the <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Agent Development Kit (ADK) Documentation</a>.</li>
+              <li><strong>Build Reusable Skills:</strong> Package your own team workflows into portable <code>SKILL.md</code> bundles with <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity Agent Skills</a> and <a href="https://docs.cloud.google.com/storage/docs" target="_blank" rel="noopener noreferrer">Google Cloud Storage Documentation</a>.</li>
+            </ul>
+          </div>
+
+          <div class="stage-footer-card" role="region" aria-label="Stage 6 Completion">
+            <div class="stage-footer-top">
+              <span class="eyebrow eyebrow--emerald">LAB COMPLETE &bull; 6 / 6</span>
+              <button type="button" class="btn btn-sm btn-complete-toggle" data-complete-stage="stage-6" aria-pressed="false">Mark Stage 6 Complete</button>
+            </div>
+            <ul class="completed-now-list">
+              <li>Streamed live tokens and stage banners in the <strong>ADK Web UI</strong> (<code>adk web</code>).</li>
+              <li>Verified canonical <code>specification.md</code>, styled <code>specification.pdf</code>, and Nano Banana 2.1 diagram PNGs in Google Cloud Storage!</li>
+            </ul>
+            <div class="stage-pager">
+              <a href="#stage-5" class="btn btn-ghost">&larr; Stage 5</a>
+              <a href="#overview" class="btn btn-primary" data-auto-complete-stage="stage-6">Finish Lab &amp; Return to Overview &uarr;</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>AI Dojo 2026 &bull; Spec-Driven AI Agent Development with Antigravity CLI &bull; <a href="../../../../../index.html">Back to All Blogs</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE STAGE NAVIGATION DRAWER (<dialog closedby="any">)              -->
+  <!-- ===================================================================== -->
+  <dialog class="drawer-dialog" id="mobile-drawer" closedby="any" aria-labelledby="mobile-drawer-title">
+    <div class="sidebar-top">
+      <div class="sidebar-top-row">
+        <strong id="mobile-drawer-title">Workshop Stages</strong>
+        <form method="dialog">
+          <button type="submit" class="btn btn-sm btn-ghost">Close &#10005;</button>
+        </form>
+      </div>
+      <div class="sidebar-telemetry-pills">
+        <span class="hud-pill hud-pill--strong tabular" data-hud-stage>Overview</span>
+        <span class="hud-pill tabular" data-hud-done>0 / 6 Done</span>
+      </div>
+    </div>
+
+    <nav aria-label="Mobile Workshop Stages">
+      <ul class="sidebar-stage-list">
+        <li><a href="#overview" class="step-node is-active" data-stage-nav="overview"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="overview">0</span><span class="step-node-label">Overview &amp; Architecture</span></span><span class="step-node-dur">START</span></a></li>
+        <li><a href="#stage-1" class="step-node" data-stage-nav="stage-1"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-1">1</span><span class="step-node-label">Cloud Credits &amp; Project</span></span><span class="step-node-dur">5m</span></a></li>
+        <li><a href="#stage-2" class="step-node" data-stage-nav="stage-2"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-2">2</span><span class="step-node-label">Cloud Shell &amp; APIs</span></span><span class="step-node-dur">5m</span></a></li>
+        <li><a href="#stage-3" class="step-node" data-stage-nav="stage-3"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-3">3</span><span class="step-node-label">Antigravity CLI &amp; Skill</span></span><span class="step-node-dur">5m</span></a></li>
+        <li><a href="#stage-4" class="step-node" data-stage-nav="stage-4"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-4">4</span><span class="step-node-label">Build SpecEngine</span></span><span class="step-node-dur">15m</span></a></li>
+        <li><a href="#stage-5" class="step-node" data-stage-nav="stage-5"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-5">5</span><span class="step-node-label">Tests &amp; Trajectory Eval</span></span><span class="step-node-dur">10m</span></a></li>
+        <li><a href="#stage-6" class="step-node" data-stage-nav="stage-6"><span class="step-node-left"><span class="step-node-badge" data-stage-badge="stage-6">6</span><span class="step-node-label">Test with ADK Web UI</span></span><span class="step-node-dur">7m</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="btn btn-sm btn-ghost" data-toggle-all aria-pressed="false">Show All Stages</button>
+      <a href="../../../../../index.html" class="btn btn-sm btn-ghost">&larr; All Blogs</a>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- STARTER SPECIFICATIONS INSPECTOR MODAL (<dialog closedby="any">)      -->
+  <!-- ===================================================================== -->
+  <dialog class="modal-dialog" id="files-dialog" closedby="any" aria-labelledby="files-dialog-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <h2 id="files-dialog-title">Starter Specification Preview</h2>
+        <form method="dialog">
+          <button type="submit" class="btn btn-sm btn-ghost">Close &#10005;</button>
+        </form>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="modal-tabs" role="tablist" aria-label="Lab Starter Files">
+          <button type="button" role="tab" data-file-tab="template" aria-selected="true" class="is-active">ai_spec_template.md</button>
+          <button type="button" role="tab" data-file-tab="guideline" aria-selected="false">SpecEngine v2 Guideline</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="modal-toggle-raw" aria-pressed="false">View Raw .md</button>
+          <span class="copy">
+            <button type="button" class="copy-button" id="modal-copy-btn" aria-label="Copy current Markdown file">
+              <span class="icon-copy">Copy .md</span>
+              <span class="icon-check" aria-hidden="true">Copied &#10003;</span>
+            </button>
+            <span class="tip" role="status"></span>
+          </span>
+          <button type="button" class="btn btn-sm btn-primary" id="modal-download-btn">Download .md</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta" id="files-dialog-meta">File: ai_spec_template.md</div>
+        <div class="md-preview" id="files-rendered-view"></div>
+        <pre class="md-raw" id="files-raw-view" hidden><code id="files-raw-code"></code></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- SCREENSHOT & DIAGRAM LIGHTBOX MODAL (<dialog closedby="any">)         -->
+  <!-- ===================================================================== -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" closedby="any" aria-labelledby="lightbox-dialog-title">
+    <div class="lightbox-head">
+      <h2 id="lightbox-dialog-title">Image Preview</h2>
+      <form method="dialog">
+        <button type="submit" class="btn btn-sm">Close &#10005;</button>
+      </form>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="data:," alt="" width="1280" height="720">
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption">Click outside or press Esc to close</div>
+  </dialog>
+
+  <!-- Offline-ready embedded starter files & skill data -->
+  <script src="./lab-files-data.js"></script>
+
+  <!-- Self-contained interactive runtime (works over both https:// and file://) -->
+  <script>
+    (() => {
+      'use strict';
+
+      const STAGE_ORDER = [
+        'overview',
+        'stage-1',
+        'stage-2',
+        'stage-3',
+        'stage-4',
+        'stage-5',
+        'stage-6'
+      ];
+
+      const STAGE_LABELS = {
+        'overview': 'Overview',
+        'stage-1': 'Stage 1 / 6',
+        'stage-2': 'Stage 2 / 6',
+        'stage-3': 'Stage 3 / 6',
+        'stage-4': 'Stage 4 / 6',
+        'stage-5': 'Stage 5 / 6',
+        'stage-6': 'Stage 6 / 6'
+      };
+
+      const STORAGE_KEYS = {
+        done: 'aidojo_s3_lab1_done_v1',
+        project: 'aidojo_s3_lab1_project_v1',
+        bucket: 'aidojo_s3_lab1_bucket_v1',
+        showAll: 'aidojo_s3_lab1_show_all_v1'
+      };
+
+      function safeReadStorage(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          /* Ignore private-mode storage restrictions */
+        }
+      }
+
+      // 1. State Initialization
+      let completedStages = new Set();
+      try {
+        const parsed = JSON.parse(safeReadStorage(STORAGE_KEYS.done, '[]'));
+        if (Array.isArray(parsed)) {
+          completedStages = new Set(parsed.filter((s) => STAGE_ORDER.includes(s) && s !== 'overview'));
+        }
+      } catch {
+        completedStages = new Set();
+      }
+
+      let isShowAll = safeReadStorage(STORAGE_KEYS.showAll, 'false') === 'true';
+      let currentStage = 'overview';
+
+      const initialHash = (window.location.hash || '').replace(/^#/, '');
+      if (STAGE_ORDER.includes(initialHash)) {
+        currentStage = initialHash;
+      }
+
+      // 2. Stage Visibility, Telemetry & URL Hash Routing
+      function saveCompletedStages() {
+        safeWriteStorage(STORAGE_KEYS.done, JSON.stringify([...completedStages]));
+      }
+
+      function updateProgressUI() {
+        const total = 6;
+        const doneCount = completedStages.size;
+        const pct = Math.round((doneCount / total) * 100);
+
+        document.documentElement.style.setProperty('--lab-progress', `${pct}%`);
+
+        document.querySelectorAll('[data-hud-stage]').forEach((el) => {
+          el.textContent = isShowAll ? 'All Stages' : (STAGE_LABELS[currentStage] || 'Overview');
+        });
+
+        document.querySelectorAll('[data-hud-done]').forEach((el) => {
+          el.textContent = `${doneCount} / ${total} Done`;
+        });
+
+        // Sidebar & mobile drawer nav links
+        document.querySelectorAll('[data-stage-nav]').forEach((link) => {
+          const stage = link.getAttribute('data-stage-nav');
+          const isActive = !isShowAll && stage === currentStage;
+          const isDone = completedStages.has(stage);
+
+          link.classList.toggle('is-active', isActive);
+          link.classList.toggle('is-done', isDone);
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        // Badges (number vs checkmark)
+        document.querySelectorAll('[data-stage-badge]').forEach((badge) => {
+          const stage = badge.getAttribute('data-stage-badge');
+          if (stage === 'overview') {
+            badge.textContent = '0';
+          } else {
+            const num = stage.replace('stage-', '');
+            badge.textContent = completedStages.has(stage) ? '✓' : num;
+          }
+        });
+
+        // Overview roadmap cards
+        document.querySelectorAll('[data-roadmap-stage]').forEach((card) => {
+          const stage = card.getAttribute('data-roadmap-stage');
+          const isDone = completedStages.has(stage);
+          card.classList.toggle('is-done', isDone);
+          const numEl = card.querySelector('[data-roadmap-num]');
+          if (numEl) {
+            numEl.textContent = isDone ? '✓' : stage.replace('stage-', '');
+          }
+        });
+
+        // Stage completion toggle buttons
+        document.querySelectorAll('[data-complete-stage]').forEach((btn) => {
+          const stage = btn.getAttribute('data-complete-stage');
+          const isDone = completedStages.has(stage);
+          btn.setAttribute('aria-pressed', String(isDone));
+          const num = stage.replace('stage-', '');
+          btn.textContent = isDone ? `✓ Stage ${num} Completed` : `Mark Stage ${num} Complete`;
+        });
+
+        // Show All Stages buttons
+        document.body.classList.toggle('is-all-stages', isShowAll);
+        document.querySelectorAll('[data-toggle-all]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(isShowAll));
+          btn.textContent = isShowAll ? 'Single-Stage View' : 'Show All Stages';
+        });
+      }
+
+      function applyStageDOM(targetStage, focusHeading = false) {
+        currentStage = STAGE_ORDER.includes(targetStage) ? targetStage : 'overview';
+
+        document.querySelectorAll('.guide-stage[data-stage]').forEach((sec) => {
+          const match = isShowAll || sec.getAttribute('data-stage') === currentStage;
+          sec.hidden = !match;
+        });
+
+        updateProgressUI();
+
+        const targetEl = document.getElementById(currentStage);
+        if (isShowAll && targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        if (focusHeading && targetEl) {
+          const heading = targetEl.querySelector('h1, h2');
+          if (heading) {
+            heading.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function safeUpdateHash(stage) {
+        try {
+          const url = new URL(window.location.href);
+          url.hash = stage === 'overview' ? '#overview' : `#${stage}`;
+          history.pushState({ stage }, '', url);
+        } catch {
+          window.location.hash = stage;
+        }
+      }
+
+      let activeViewTransition = null;
+
+      function skipActiveTransition() {
+        if (activeViewTransition && typeof activeViewTransition.skipTransition === 'function') {
+          try {
+            activeViewTransition.skipTransition();
+          } catch {
+            /* Ignore already-finished transition */
+          }
+          activeViewTransition = null;
+        }
+      }
+
+      function navigateToStage(targetStage, options = { updateUrl: true, focusHeading: true }) {
+        if (!STAGE_ORDER.includes(targetStage)) return;
+
+        const prevIdx = STAGE_ORDER.indexOf(currentStage);
+        const nextIdx = STAGE_ORDER.indexOf(targetStage);
+        const direction = nextIdx >= prevIdx ? 'forward' : 'backward';
+
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        if (mobileDrawer && mobileDrawer.open) {
+          mobileDrawer.close();
+        }
+
+        if (options.updateUrl) {
+          safeUpdateHash(targetStage);
+        }
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!isShowAll && typeof document.startViewTransition === 'function' && !prefersReduced && prevIdx !== nextIdx) {
+          skipActiveTransition();
+          let applied = false;
+          const runOnce = () => {
+            if (applied) return;
+            applied = true;
+            applyStageDOM(targetStage, options.focusHeading);
+          };
+          const fallbackTimer = setTimeout(runOnce, 120);
+          try {
+            const vt = document.startViewTransition({
+              update: () => {
+                clearTimeout(fallbackTimer);
+                runOnce();
+              },
+              types: [direction]
+            });
+            activeViewTransition = vt;
+            if (vt && vt.ready) vt.ready.catch(() => {});
+            if (vt && vt.finished) {
+              vt.finished.catch(() => {}).finally(() => {
+                if (activeViewTransition === vt) activeViewTransition = null;
+              });
+            }
+          } catch {
+            clearTimeout(fallbackTimer);
+            runOnce();
+          }
+        } else {
+          applyStageDOM(targetStage, options.focusHeading);
+        }
+      }
+
+      // Intercept in-page stage links
+      document.addEventListener('click', (event) => {
+        const origin = event.target instanceof Element ? event.target : event.target.parentElement;
+        if (!origin) return;
+
+        const stageLink = origin.closest('a[href^="#"]');
+        if (stageLink) {
+          const hashTarget = (stageLink.getAttribute('href') || '').slice(1);
+          if (STAGE_ORDER.includes(hashTarget)) {
+            event.preventDefault();
+            const autoDone = stageLink.getAttribute('data-auto-complete-stage');
+            if (autoDone) {
+              completedStages.add(autoDone);
+              saveCompletedStages();
+              updateProgressUI();
+            }
+            navigateToStage(hashTarget, { updateUrl: true, focusHeading: true });
+            return;
+          }
+        }
+
+        const completeBtn = origin.closest('[data-complete-stage]');
+        if (completeBtn) {
+          const stage = completeBtn.getAttribute('data-complete-stage');
+          if (completedStages.has(stage)) {
+            completedStages.delete(stage);
+          } else {
+            completedStages.add(stage);
+          }
+          saveCompletedStages();
+          updateProgressUI();
+          return;
+        }
+
+        const toggleAllBtn = origin.closest('[data-toggle-all]');
+        if (toggleAllBtn) {
+          isShowAll = !isShowAll;
+          safeWriteStorage(STORAGE_KEYS.showAll, String(isShowAll));
+          applyStageDOM(currentStage, false);
+        }
+      });
+
+      window.addEventListener('popstate', () => {
+        const hash = (window.location.hash || '').replace(/^#/, '') || 'overview';
+        if (STAGE_ORDER.includes(hash)) {
+          navigateToStage(hash, { updateUrl: false, focusHeading: false });
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = (window.location.hash || '').replace(/^#/, '') || 'overview';
+        if (STAGE_ORDER.includes(hash) && hash !== currentStage) {
+          navigateToStage(hash, { updateUrl: false, focusHeading: false });
+        }
+      });
+
+      // Alt + Left/Right keyboard stage navigation
+      document.addEventListener('keydown', (event) => {
+        if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const idx = STAGE_ORDER.indexOf(currentStage);
+        if (event.key === 'ArrowRight' && idx < STAGE_ORDER.length - 1) {
+          event.preventDefault();
+          navigateToStage(STAGE_ORDER[idx + 1], { updateUrl: true, focusHeading: true });
+        } else if (event.key === 'ArrowLeft' && idx > 0) {
+          event.preventDefault();
+          navigateToStage(STAGE_ORDER[idx - 1], { updateUrl: true, focusHeading: true });
+        }
+      });
+
+      // 3. Synchronized <YOUR_PROJECT_ID> and <YOUR_BUCKET_NAME> Inputs
+      const projectInputs = document.querySelectorAll('[data-project-input]');
+      const bucketInputs = document.querySelectorAll('[data-bucket-input]');
+
+      function syncParameters(projectVal, bucketVal) {
+        const cleanProj = (projectVal || '').trim();
+        const cleanBucket = (bucketVal || '').trim().replace(/^gs:\/\//, '').replace(/\/+$/, '');
+
+        projectInputs.forEach((inp) => {
+          if (inp.value !== projectVal) inp.value = projectVal;
+        });
+        bucketInputs.forEach((inp) => {
+          if (inp.value !== bucketVal) inp.value = bucketVal;
+        });
+
+        document.querySelectorAll('[data-project-token]').forEach((span) => {
+          span.textContent = cleanProj || '<YOUR_PROJECT_ID>';
+        });
+        document.querySelectorAll('[data-bucket-token]').forEach((span) => {
+          span.textContent = cleanBucket || '<YOUR_BUCKET_NAME>';
+        });
+
+        safeWriteStorage(STORAGE_KEYS.project, cleanProj);
+        safeWriteStorage(STORAGE_KEYS.bucket, cleanBucket);
+      }
+
+      const savedProj = safeReadStorage(STORAGE_KEYS.project, '');
+      const savedBucket = safeReadStorage(STORAGE_KEYS.bucket, '');
+      syncParameters(savedProj, savedBucket);
+
+      projectInputs.forEach((inp) => {
+        inp.addEventListener('input', () => {
+          syncParameters(inp.value, bucketInputs[0] ? bucketInputs[0].value : '');
+        });
+      });
+
+      bucketInputs.forEach((inp) => {
+        inp.addEventListener('input', () => {
+          syncParameters(projectInputs[0] ? projectInputs[0].value : '', inp.value);
+        });
+      });
+
+      // 4. Accessible Copy Button with Invoker Commands + Fallback (Modern Web Guidance)
+      const copyTimers = new WeakMap();
+      let lastCopyAnnouncement = '';
+
+      function legacyCopyText(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === 'function') {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopyFeedback(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastCopyAnnouncement) {
+          message += '\u00A0';
+        }
+        lastCopyAnnouncement = message;
+
+        if (tip) tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        if (tip) {
+          requestAnimationFrame(() => {
+            tip.textContent = message;
+          });
+        }
+
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          if (tip) tip.textContent = '';
+        }, 2000));
+      }
+
+      async function copyTextFromString(button, text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        try {
+          await navigator.clipboard.writeText(clean);
+          reportCopyFeedback(button, true);
+        } catch {
+          const ok = legacyCopyText(clean);
+          reportCopyFeedback(button, ok);
+        }
+      }
+
+      async function copyFromTargetElement(button, target) {
+        if (!target) return;
+        const text = target.matches('input, textarea') ? target.value : target.innerText;
+        await copyTextFromString(button, text);
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (event) => {
+          if (event.command && event.command.startsWith('--copy')) {
+            copyFromTargetElement(event.source, event.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const origin = event.target instanceof Element ? event.target : event.target.parentElement;
+          const button = origin && origin.closest('button[command^="--copy"]');
+          if (!button) return;
+          const targetId = button.getAttribute('commandfor');
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (target) copyFromTargetElement(button, target);
+        });
+      }
+
+      // 5. Dialog Light-Dismiss Fallback (Safari / pre-closedby browsers) & Mobile Drawer
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const drawerOpenBtn = document.getElementById('drawer-open');
+
+      if (drawerOpenBtn && mobileDrawer) {
+        drawerOpenBtn.addEventListener('click', () => {
+          skipActiveTransition();
+          mobileDrawer.showModal();
+          drawerOpenBtn.setAttribute('aria-expanded', 'true');
+        });
+        mobileDrawer.addEventListener('close', () => {
+          drawerOpenBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            const inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) dialog.close();
+          });
+        });
+      }
+
+      // 6. Starter Files & Skill Preview / 1-Click Download Modal
+      const filesDialog = document.getElementById('files-dialog');
+      const filesDialogTitle = document.getElementById('files-dialog-title');
+      const filesDialogMeta = document.getElementById('files-dialog-meta');
+      const filesRenderedView = document.getElementById('files-rendered-view');
+      const filesRawView = document.getElementById('files-raw-view');
+      const filesRawCode = document.getElementById('files-raw-code');
+      const modalToggleRawBtn = document.getElementById('modal-toggle-raw');
+      const modalCopyBtn = document.getElementById('modal-copy-btn');
+      const modalDownloadBtn = document.getElementById('modal-download-btn');
+
+      let activeFileKey = 'template';
+      let isRawModalView = false;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderSimpleMarkdown(md) {
+        const lines = String(md || '').split('\n');
+        const out = [];
+        let inCode = false;
+        let inList = false;
+
+        const inlineFmt = (s) => escapeHtml(s)
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+        for (const line of lines) {
+          if (line.trim().startsWith('```')) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            if (!inCode) {
+              out.push('<pre><code>');
+              inCode = true;
+            } else {
+              out.push('</code></pre>');
+              inCode = false;
+            }
+            continue;
+          }
+          if (inCode) {
+            out.push(escapeHtml(line) + '\n');
+            continue;
+          }
+          if (/^####\s+/.test(line)) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h4>${inlineFmt(line.replace(/^####\s+/, ''))}</h4>`);
+          } else if (/^###\s+/.test(line)) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h3>${inlineFmt(line.replace(/^###\s+/, ''))}</h3>`);
+          } else if (/^##\s+/.test(line)) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h2>${inlineFmt(line.replace(/^##\s+/, ''))}</h2>`);
+          } else if (/^#\s+/.test(line)) {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<h1>${inlineFmt(line.replace(/^#\s+/, ''))}</h1>`);
+          } else if (/^\s*[-*]\s+/.test(line)) {
+            if (!inList) { out.push('<ul>'); inList = true; }
+            out.push(`<li>${inlineFmt(line.replace(/^\s*[-*]\s+/, ''))}</li>`);
+          } else if (line.trim() === '' || /^---+$/.test(line.trim())) {
+            if (inList) { out.push('</ul>'); inList = false; }
+          } else {
+            if (inList) { out.push('</ul>'); inList = false; }
+            out.push(`<p>${inlineFmt(line)}</p>`);
+          }
+        }
+        if (inList) out.push('</ul>');
+        if (inCode) out.push('</code></pre>');
+        return out.join('\n');
+      }
+
+      function getFileEntry(key) {
+        const store = window.LAB_STARTER_FILES || {};
+        return store[key] || store.template || null;
+      }
+
+      function loadFileIntoModal(key) {
+        const entry = getFileEntry(key);
+        if (!entry) return;
+        activeFileKey = entry.key;
+
+        filesDialogTitle.textContent = entry.title || entry.filename;
+        const sizeKb = entry.bytes ? `${Math.round(entry.bytes / 102.4) / 10} KB` : '';
+        filesDialogMeta.textContent = `File: ${entry.filename}${sizeKb ? ' • ' + sizeKb : ''}`;
+
+        const previewSource = entry.previewMarkdown || entry.markdown || '';
+        filesRawCode.textContent = previewSource;
+        filesRenderedView.innerHTML = renderSimpleMarkdown(previewSource);
+
+        document.querySelectorAll('[data-file-tab]').forEach((tab) => {
+          const selected = tab.getAttribute('data-file-tab') === activeFileKey;
+          tab.classList.toggle('is-active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+        });
+      }
+
+      function downloadMarkdownFile(key) {
+        const entry = getFileEntry(key);
+        if (!entry) return;
+        const blob = new Blob([entry.markdown], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = entry.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.querySelectorAll('[data-open-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          loadFileIntoModal(btn.getAttribute('data-open-file'));
+          if (filesDialog && !filesDialog.open) {
+            skipActiveTransition();
+            filesDialog.showModal();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-file-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          loadFileIntoModal(tab.getAttribute('data-file-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-download-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          downloadMarkdownFile(btn.getAttribute('data-download-file'));
+        });
+      });
+
+      if (modalToggleRawBtn) {
+        modalToggleRawBtn.addEventListener('click', () => {
+          isRawModalView = !isRawModalView;
+          modalToggleRawBtn.setAttribute('aria-pressed', String(isRawModalView));
+          modalToggleRawBtn.textContent = isRawModalView ? 'View Formatted' : 'View Raw .md';
+          filesRenderedView.hidden = isRawModalView;
+          filesRawView.hidden = !isRawModalView;
+        });
+      }
+
+      if (modalCopyBtn) {
+        modalCopyBtn.addEventListener('click', () => {
+          const entry = getFileEntry(activeFileKey);
+          if (entry) {
+            copyTextFromString(modalCopyBtn, entry.previewMarkdown || entry.markdown);
+          }
+        });
+      }
+
+      if (modalDownloadBtn) {
+        modalDownloadBtn.addEventListener('click', () => {
+          downloadMarkdownFile(activeFileKey);
+        });
+      }
+
+      // 7. Click-to-Zoom Lightbox for Screenshots & Diagrams
+      const lightboxDialog = document.getElementById('lightbox-dialog');
+      const lightboxTitle = document.getElementById('lightbox-dialog-title');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      document.querySelectorAll('.zoom-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-zoom-src');
+          const caption = btn.getAttribute('data-zoom-caption') || 'Diagram Preview';
+          if (!src || !lightboxDialog) return;
+          lightboxImg.src = src;
+          lightboxImg.alt = caption;
+          lightboxTitle.textContent = caption;
+          lightboxCaption.textContent = caption;
+          skipActiveTransition();
+          lightboxDialog.showModal();
+        });
+      });
+
+      // 8. Privacy-Preserving Click-to-Play YouTube Video Facade (+ file:// Guard)
+      document.querySelectorAll('[data-youtube-facade]').forEach((container) => {
+        const btn = container.querySelector('.video-facade-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const videoId = container.getAttribute('data-youtube-facade');
+          const fallbackUrl = container.getAttribute('data-youtube-url') || `https://youtu.be/${encodeURIComponent(videoId || '')}`;
+          if (!videoId) return;
+          if (window.location.protocol === 'file:') {
+            window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+          iframe.title = container.getAttribute('data-youtube-title') || 'YouTube video player';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.allowFullscreen = true;
+          container.replaceChildren(iframe);
+          iframe.focus();
+        });
+      });
+
+      // Initial render
+      applyStageDOM(currentStage, false);
+    })();
+  </script>
+</body>
+</html>
