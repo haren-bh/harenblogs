@@ -2,6 +2,13 @@
 
 ## Change Log
 
+### [2026-12-06 12:18:00 +07:00]
+- Updated **Stage 5 (`#stage-5`): Create a Model Armor Template** in [handsonlabs/aidojo/2026/S3/lab4modelarmor/index.html](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab4modelarmor/index.html) (full EN/JA bilingual parity):
+  - Saved and optimized the two new Stage 5 screenshots in `handsonlabs/aidojo/2026/S3/lab4modelarmor/images/`: `template_test_button.png` / `template_test_button.webp` (`1024×235`) and `template_test_results.png` / `template_test_results.webp` (`1024×547`), with click-to-zoom lightbox support.
+  - Added **Step 7** in **Part A** instructing participants to click the **▶ Test** button in the **Template details** toolbar (`template_test_button`), paste example prompts into the **Test template** drawer, and click **Run test** to trigger Model Armor detectors.
+  - Added 3 example test prompt categories with accessible Invoker Commands Copy buttons (`#prompt-s5-test-danger-ja` / `#prompt-s5-test-danger-en` for Dangerous Content, `#prompt-s5-test-jailbreak-ja` / `#prompt-s5-test-jailbreak-en` for Prompt Injection & Jailbreak, and `#prompt-s5-test-url-ja` / `#prompt-s5-test-url-en` for Malicious URL detection), displaying English prompts in English mode (`data-lang="en"`) and **both** Japanese and English prompts in Japanese mode (`data-lang="ja"`), followed by the **Evaluation results** screenshot (`template_test_results`) showing `Template violations detected` (`Match found`).
+  - Updated **Part B (`Lab Checkpoint — Submit Screenshot of Your Template Test Results`)** and the **Stage 5 Checklist** so participants capture and submit the **Test template** evaluation screenshot showing `Template violations detected` (`Match found`) rather than the template configuration form.
+
 ### [2026-12-05 07:36:00 +08:00]
 - Added **Stage 7 (`#stage-7`): Deploy to Cloud Run** (`ステージ 7：Cloud Run へのデプロイ`, full EN/JA bilingual parity) to [handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab1specbasedagent/index.html):
   - Added numbered deployment walkthrough in `#stage-7` reminding learners to switch back to their running `agy` session, including the exact Antigravity CLI prompt card (`#prompt-s7-deploy`) with accessible Invoker Commands copy button: `Deploy this Agent to the cloud run with web UI, allow unauthenticated access`.
