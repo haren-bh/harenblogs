@@ -2,6 +2,9 @@
 
 ## Change Log
 
+### [2026-12-06 12:41:00 +07:00]
+- Added the **AI Dojo 2026 S3 Lab 4** card (**"Securing Your Agents Deployed in Cloud Run with Model Armor"**, badged `AI Dojo S3 • EN / JP`, dated `December 6, 2026`, `Open lab →`) to the top of the **Hands-On Labs** (`#hands-on-labs`) section in [index.html](file:///Users/bharen/Documents/Blogs/index.html), linking to [handsonlabs/aidojo/2026/S3/lab4modelarmor/index.html](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab4modelarmor/index.html).
+
 ### [2026-12-06 12:18:00 +07:00]
 - Updated **Stage 5 (`#stage-5`): Create a Model Armor Template** in [handsonlabs/aidojo/2026/S3/lab4modelarmor/index.html](file:///Users/bharen/Documents/Blogs/handsonlabs/aidojo/2026/S3/lab4modelarmor/index.html) (full EN/JA bilingual parity):
   - Saved and optimized the two new Stage 5 screenshots in `handsonlabs/aidojo/2026/S3/lab4modelarmor/images/`: `template_test_button.png` / `template_test_button.webp` (`1024×235`) and `template_test_results.png` / `template_test_results.webp` (`1024×547`), with click-to-zoom lightbox support.
